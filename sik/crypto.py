@@ -73,3 +73,17 @@ def verify_root(root: Any, obj: Any, signature: str) -> bool:
     if isinstance(root, Ed25519Root):
         return root.verify(obj, signature)
     return verify(root, obj, signature)
+
+
+# ---------------------------------------------------------------------------- signed envelopes
+# Every founder signature except `Self` releases covers one envelope. Purpose and system id
+# separate domains, so a signature for one action or one system is never valid for another.
+# `ref` names the object and `body_sha256` pins its exact content (audit F3, F15).
+
+def envelope(purpose: str, system_id: str, ref: str, body: Any) -> dict:
+    return {
+        "purpose": purpose,
+        "system_id": system_id,
+        "ref": ref,
+        "body_sha256": hashlib.sha256(_canonical_bytes(body)).hexdigest(),
+    }

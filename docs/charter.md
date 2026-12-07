@@ -94,7 +94,7 @@ Consequences:
 - every external protocol passes through an ingress/egress adapter in `transport/`, which is the only place mediation can happen;
 - `SIK-I0` has two probes:
   - **static**: no network code in `sik/`;
-  - **runtime**: [`transport/egress.py`](../transport/egress.py), a process-wide guard. Name lookup is allowed only for hosts of registered, non-revoked endpoints; every `socket.connect` must go to an address resolved that way. Any other lookup or connection fails before a packet is sent.
+  - **runtime**: [`transport/egress.py`](../transport/egress.py), a process-wide guard. Name lookup (`getaddrinfo`, `gethostbyname`) is allowed only for hosts of registered, non-revoked endpoints, and reverse lookups are refused. Every `connect`, `sendto` and `sendmsg` must go to an address resolved that way for a host that is *still* registered, so a revocation takes effect on the next packet. Any other lookup or connection fails before a packet is sent.
 - Native extensions and child processes are outside the runtime guard. If they are ever used, an OS-level control (container network policy, firewall rule or proxy) is required.
 
 ### 4.1 The gate (reference monitor) — the only path
@@ -485,3 +485,56 @@ Not adopted:
 - **Sigstore or cosign for the log:** SSH-signed commits are enough for `D1`.
 - **Per-project adapters with different privileges:** derived profiles that can only tighten (`SIK-I10`) already cover this.
 - **Separating trust, authority and depth into distinct scores:** a valid point, deferred to v0.3. Today trust is one scalar combining identity, attestation and history, and authority comes only from the matrix cell.
+
+---
+
+## 17. Fixes from the audit of 2026-12-07
+
+The first run of `speace-auditor` (§16) found these defects; the report is `reports/audit/2026-12-07.md` on branch `agents/speace-auditor/2026-12-07`. Probes: [`tests/test_audit_2026_12_07.py`](../tests/test_audit_2026_12_07.py).
+
+**Founder signatures are bound envelopes.** The founder signs `envelope(purpose, system_id, ref, body_sha256)` ([`sik/crypto.py`](../sik/crypto.py)) for every action except `Self` releases, which are already bound by system and version:
+- **Governance approval** (`Kernel.approval_body`): the body is the hash of the ledger entry that recorded the delta. Each kernel's genesis entry carries a fresh `instance_nonce`, so an approval cannot be replayed in another kernel or after a restart (F3).
+- **Adoption** (`DiscoveryBot.adoption_body`): the body includes the licence snapshot hash (F15).
+- **Profile release** (`KernelProfile.signing_body`).
+
+**Belief stores** are registered with the ledger entry first. A name is never reused, so a store is never silently replaced (F2).
+
+**Profiles (`SIK-I10`).**
+- A key the parent sets but the child omits counts as loosening (F8).
+- `from_json` loads a derived profile only together with its parent, and re-checks `loosenings` against it.
+- With a root key given, the founder signature over `signing_body()` must also verify. A recomputed content hash proves nothing by itself.
+
+**Transports.**
+- The egress guard covers lookups, UDP and revocation (F4, F5).
+- MQTT clients re-check the registry before every operation and close on revocation (F5). Plain `mqtt://` is accepted only on loopback (F11).
+- Catalogue redirects must stay on the same registered node (F6).
+- The catalogue User-Agent carries a contact URL, as Sensor.Community asks.
+
+**Discovery screen.** It rejects:
+- `.localhost`, `.home.arpa` and other local suffixes;
+- single-label names;
+- numeric or hex hosts;
+- wildcard-DNS names that embed an IP (F9).
+
+**Kernel.**
+- `register`, `ingest` and `governance_approve` refuse while the kernel is halted (F14).
+- Refusals for unknown deltas and unknown stores are logged (F13).
+
+**Probes.**
+- Every grant path has a fail-closed probe (F1, F7).
+- New probes cover:
+  - promotion with anomalies at the current depth;
+  - the T7 halt for capabilities at `d1` and above;
+  - revocation clearing proposals;
+  - revoked endpoints;
+  - the redirect handler;
+  - dynamic imports in `sik/`;
+  - unsafe loaders anywhere (F10, F12).
+- All 24 mutants of the audit, plus 16 new ones for the fixes, are now killed by the probes.
+
+**Still open** (founder decisions from the audit):
+- `D-C`: capability renewal at the same depth. Capabilities expire after 7 days, and `d3` needs 30 days at `d2`.
+- `D-E`: MQTT `publish` without a capability.
+- A signed contract for belief stores (`D-B`, beyond the ordering fix).
+- An inter-process channel for agent handles.
+- CI actions pinned by SHA.

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from .belief import BeliefChannel, BeliefStore
-from .crypto import sign, verify, verify_root
+from .crypto import envelope, sign, verify, verify_root
 from .ledger import Ledger
 from .policy import RESOURCES, TrustPolicy
 from .registry import NodeRegistry, RegistryError
@@ -40,6 +40,7 @@ class Kernel:
         ledger_path: Optional[Path] = None,
         kernel_secret: Optional[bytes] = None,
         now: int = 0,
+        instance_nonce: Optional[str] = None,
     ):
         self.policy = policy or TrustPolicy()
         if self_record.policy_hash != self.policy.policy_hash():
@@ -58,7 +59,11 @@ class Kernel:
         self.proposals: List[Dict[str, Any]] = []
         self.tripwires: List[Dict[str, Any]] = []
         self.halted = False
-        self._log("genesis", {"self": self._self.canonical()}, now)
+        # A fresh nonce per kernel instance makes every ledger history unique, so founder signatures
+        # bound to ledger entries (approvals) cannot be replayed in another kernel or after a restart.
+        # Pass it explicitly only to replay a recorded run.
+        self.instance_nonce = instance_nonce or os.urandom(16).hex()
+        self._log("genesis", {"self": self._self.canonical(), "instance_nonce": self.instance_nonce}, now)
 
     # ------------------------------------------------------------------ identity
     @property
@@ -86,6 +91,9 @@ class Kernel:
 
     # ------------------------------------------------------------------ registry
     def register(self, node: Node, now: int) -> None:
+        if self.halted:
+            self._log("register_refused", {"node_id": node.node_id, "reason": "kernel halted"}, now)
+            raise SIKError("kernel halted")
         try:
             self.registry.validate(node)
         except RegistryError as e:
@@ -206,9 +214,9 @@ class Kernel:
     def ingest(self, node_id: str, payload: Any, now: int) -> None:
         """Receive data from a node into its isolated buffer. Payloads are data, never commands (SIK-I8)."""
         node = self.registry.get(node_id)
-        if node.status == NodeStatus.REVOKED or node.depth == NOT_ADMITTED:
-            self._log("ingest_refused", {"node_id": node_id}, now)
-            raise SIKError("node not admitted")
+        if self.halted or node.status == NodeStatus.REVOKED or node.depth == NOT_ADMITTED:
+            self._log("ingest_refused", {"node_id": node_id, "halted": self.halted}, now)
+            raise SIKError("node not admitted or kernel halted")
         self._log("ingest", {"node_id": node_id, "digest": _digest(payload)}, now)
         self.quarantine_buffers[node_id].append({"ts": now, "data": copy.deepcopy(payload)})
 
@@ -226,13 +234,25 @@ class Kernel:
 
     # ------------------------------------------------------------------ belief channel
     def add_belief_store(self, store: BeliefStore, now: int) -> None:
-        self.belief.add_store(store)
+        """Register a belief store (closed list, §4.4). Logged before it takes effect; names are never reused."""
+        reason = None
+        if self.halted:
+            reason = "kernel halted"
+        elif store.name in self.belief.stores:
+            reason = "a belief store with this name exists; stores are never replaced (SIK-I5)"
+        if reason:
+            self._log("belief_store_refused", {"name": store.name, "reason": reason}, now)
+            raise SIKError(reason)
         self._log("belief_store", {"name": store.name, "kind": store.kind, "kappa": store.kappa, "base": _digest(store.view())}, now)
+        self.belief.add_store(store)
 
     def belief_update(self, cap: Capability, store: str, delta: Dict[str, Any], now: int) -> Tuple[str, str, float]:
         """SIK-I4: the only write path into a belief store. Above-threshold drift waits for governance."""
         if not self.authorize(cap, "update_belief", f"belief:{store}", now):
             raise SIKError("update_belief refused")
+        if store not in self.belief.stores:
+            self._log("belief_delta_refused", {"source": cap.holder, "store": store, "reason": "unknown store"}, now)
+            raise SIKError(f"unknown belief store {store}")
         status, delta_id, drift = self.belief.stage(cap.holder, store, delta)
         try:
             self._log("belief_delta", {"delta_id": delta_id, "source": cap.holder, "store": store,
@@ -243,13 +263,30 @@ class Kernel:
         self.belief.commit(delta_id)
         return status, delta_id, drift
 
+    def approval_body(self, delta_id: str) -> Dict[str, Any]:
+        """What the founder signs to approve a held delta (audit F3).
+
+        It binds the system, the delta id and the hash of the ledger entry that recorded the delta.
+        That entry hash chains the whole history before it, so a signature approves this change in
+        this kernel only: it cannot be replayed in another kernel or after a restart.
+        """
+        entries = [e for e in self.ledger.entries("belief_delta") if e["payload"]["delta_id"] == delta_id]
+        if not entries:
+            raise SIKError(f"no recorded delta {delta_id}")
+        return envelope("governance_approve", self._self.system_id, delta_id, {"entry_hash": entries[-1]["entry_hash"]})
+
     def governance_approve(self, delta_id: str, founder_signature: str, now: int) -> None:
-        if not verify_root(self._root_key, {"approve": delta_id}, founder_signature):
-            self._log("governance_refused", {"delta_id": delta_id}, now)
-            raise SIKError("approval not signed by root key")
         pending = {r["delta_id"]: r for r in self.belief.pending()}
-        if delta_id not in pending:
-            raise SIKError(f"no pending delta {delta_id}")
+        reason = None
+        if self.halted:
+            reason = "kernel halted"
+        elif delta_id not in pending:
+            reason = "no pending delta with this id"
+        elif not verify_root(self._root_key, self.approval_body(delta_id), founder_signature):
+            reason = "approval not signed by root key for this delta in this system"
+        if reason:
+            self._log("governance_refused", {"delta_id": delta_id, "reason": reason}, now)
+            raise SIKError(reason)
         self._log("governance_approve", {"delta_id": delta_id, "store": pending[delta_id]["store"]}, now)
         self.belief.approve(delta_id)
 

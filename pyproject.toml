@@ -12,7 +12,7 @@ authors = [{ name = "Roberto De Biase" }]
 dependencies = []
 
 [project.optional-dependencies]
-ed25519 = ["cryptography>=42"]
+ed25519 = ["cryptography>=42,<51"]
 
 [tool.setuptools.packages.find]
 include = ["sik*", "transport*"]
