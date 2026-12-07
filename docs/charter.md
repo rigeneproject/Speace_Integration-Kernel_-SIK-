@@ -582,3 +582,9 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 - Before this, a caller that mutated a dict after `note()` (as `DiscoveryBot.run`'s caller did) silently rewrote a hashed entry and broke `verify_chain` (SIK-I7).
 
 **Probes:** `tests/test_proxy_and_mapping.py`. They cover tunnel and absolute-form refusals, revocation through the proxy, the `extra_urls` rules, the terms helper, the catalogue corrections, ledger payload ownership, and a fixture run with no personal ids in any output file. All 9 mutants of the new code are killed.
+
+**Upstream watch.**
+- `CATALOG_UPSTREAMS` lists the repositories and docs to follow for each catalogue.
+- openSenseMap is being rewritten in `openSenseMap/openSenseMap`. That rewrite still defaults to the legacy host `api.opensensemap.org`.
+- The catalogue scout checks these sources for API, format or licence changes each run.
+- A mapping run sets `parser_drift` when the catalogue returns data that the parser cannot read.

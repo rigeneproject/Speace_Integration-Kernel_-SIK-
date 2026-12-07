@@ -316,3 +316,15 @@ TERMS_PHRASES: Dict[str, Optional[str]] = {
     "cat-opensensemap": "Public Domain Dedication and License",
     "cat-sensor-community": None,
 }
+
+# Upstream sources to watch for API, response-format or terms changes before each run (charter §18).
+# openSenseMap is being rewritten (openSenseMap/openSenseMap, which still defaults to the legacy API
+# host); a format change would make the parser return nothing, which mapping runs flag as drift.
+CATALOG_UPSTREAMS: Dict[str, Tuple[str, ...]] = {
+    "cat-opensensemap": (
+        "https://github.com/openSenseMap/openSenseMap",
+        "https://github.com/sensebox/openSenseMap-API/releases",
+        "https://docs.opensensemap.org/",
+    ),
+    "cat-sensor-community": ("https://github.com/opendata-stuttgart",),
+}

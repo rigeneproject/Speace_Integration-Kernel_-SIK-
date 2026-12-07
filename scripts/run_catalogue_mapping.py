@@ -119,7 +119,8 @@ def aggregate(spec: CatalogSpec, responses: List[Any]) -> Dict[str, Any]:
                 lon, lat = pos
                 grid[f"{(lat // GRID) * GRID:.2f},{(lon // GRID) * GRID:.2f}"] += 1
             phen.update(set(phenomena(spec, cand["raw"])))
-    return {"entries": total, "personal_flagged": personal,
+    nonempty = any(isinstance(d, list) and d for d in responses)
+    return {"entries": total, "personal_flagged": personal, "parser_drift": nonempty and total == 0,
             "grid_cells": dict(sorted(grid.items())), "phenomena": dict(phen.most_common(20))}
 
 
@@ -138,6 +139,7 @@ def write_report(out: Path, s: Dict[str, Any]) -> None:
         "## What the catalogue lists",
         "",
         f"- Entries: {agg['entries']} (possibly personal, counted only: {agg['personal_flagged']})",
+        *(["- **Parser drift:** the catalogue returned data but the parser found no entries; check `CATALOG_UPSTREAMS` for a format change."] if agg["parser_drift"] else []),
         f"- Screened: {run['screened']}; rejected: " + (", ".join(f"{k} ({v})" for k, v in run["rejected"].items()) or "none"),
         "",
         "| Phenomenon | Entries |",

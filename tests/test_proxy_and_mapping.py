@@ -159,6 +159,11 @@ class TestMappingScript(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.mod.main(["--catalog", "cat-sensor-community", "--out", str(Path(d) / "new")])
 
+    def test_format_change_is_flagged_as_drift(self):
+        spec = STARTING_CATALOGS["cat-opensensemap"]
+        self.assertTrue(self.mod.aggregate(spec, [[{"id": "renamed-field", "loc": [1, 2]}]])["parser_drift"])
+        self.assertFalse(self.mod.aggregate(spec, [[]])["parser_drift"])
+
     def test_bbox_builds_catalogue_specific_queries(self):
         bbox = self.mod.parse_bbox("9.10,45.40,9.30,45.55")
         self.assertEqual(self.mod.queries_for(STARTING_CATALOGS["cat-opensensemap"], bbox),
