@@ -13,15 +13,26 @@ import urllib.request
 from typing import Any, Callable, Dict, List, Optional
 from urllib.parse import urlsplit
 
-USER_AGENT = "SIK-discovery/0.1 (catalogue reader; read-only)"
+from sik.registry import RegistryError
+
+USER_AGENT = "SIK-discovery/0.2 (catalogue reader; read-only; +https://github.com/rigeneproject/Speace_Integration-Kernel_-SIK-)"
 
 
 class _SameEndpointRedirects(urllib.request.HTTPRedirectHandler):
-    def __init__(self, check: Callable[[str], Any]):
-        self._check = check
+    """Follow a redirect only if it stays under the *same* registered node as the original request.
+
+    Checking "some registered endpoint" is not enough: a catalogue could redirect to a registered
+    device and turn a catalogue read into a direct device contact (audit F6, charter §14.2).
+    """
+
+    def __init__(self, registry, node_id: str):
+        self._registry = registry
+        self._node_id = node_id
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        self._check(newurl)  # raises RegistryError if the redirect leaves the registered endpoint
+        target = self._registry.check_url(newurl)  # raises RegistryError if not registered at all
+        if target.node_id != self._node_id:
+            raise RegistryError(f"SIK-I9: redirect from node {self._node_id} to node {target.node_id} refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -47,7 +58,7 @@ class CatalogFetcher:
         if wait > 0:
             self._sleep(wait)
         self._last[host] = self._clock()
-        opener = urllib.request.build_opener(_SameEndpointRedirects(self.registry.check_url))
+        opener = urllib.request.build_opener(_SameEndpointRedirects(self.registry, node.node_id))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
         with opener.open(req, timeout=self.timeout_s) as resp:
             body = resp.read(self.max_bytes + 1)

@@ -131,9 +131,9 @@ class TestSIKI9Discovery(unittest.TestCase):
         bot.run(10)
         n_before = len(k.registry.nodes())
         with self.assertRaises(PermissionError):
-            bot.adopt("cat-osm:b1", sign(b"not-the-root", bot.adoption_body(bot.pending["cat-osm:b1"])), 11)
+            bot.adopt("cat-osm:b1", sign(b"not-the-root", bot.adoption_body("cat-osm:b1")), 11)
         self.assertEqual(len(k.registry.nodes()), n_before)
-        node = bot.adopt("cat-osm:b1", sign(ROOT_KEY, bot.adoption_body(bot.pending["cat-osm:b1"])), 12)
+        node = bot.adopt("cat-osm:b1", sign(ROOT_KEY, bot.adoption_body("cat-osm:b1")), 12)
         self.assertEqual((node.provenance, node.via, node.depth), (Provenance.P0, "cat-osm", NOT_ADMITTED))
         k.admit("cat-osm:b1", Function.AFFERENT, 0, 13)
         node.observed_function = Function.AFFERENT
@@ -146,10 +146,13 @@ class TestSIKI9Discovery(unittest.TestCase):
         k = make_kernel()
         bot, _ = make_bot(k)
         bot.run(10)
-        body = bot.adoption_body(bot.pending["cat-wot:urn:t1"])
-        with self.assertRaises(RegistryError):
-            bot.adopt("cat-wot:urn:t1", sign(ROOT_KEY, body), 11)
-        node = bot.adopt("cat-wot:urn:t1", sign(ROOT_KEY, body), 12, licence_snapshot_sha256=SNAP, retrieved="2026-12-07")
+        with self.assertRaises(RegistryError):  # signed, but without the licence snapshot a P1 entry is refused
+            bot.adopt("cat-wot:urn:t1", sign(ROOT_KEY, bot.adoption_body("cat-wot:urn:t1")), 11)
+        with self.assertRaises(PermissionError):  # the snapshot hash is part of what the founder signs
+            bot.adopt("cat-wot:urn:t1", sign(ROOT_KEY, bot.adoption_body("cat-wot:urn:t1")), 12,
+                      licence_snapshot_sha256=SNAP, retrieved="2026-12-07")
+        node = bot.adopt("cat-wot:urn:t1", sign(ROOT_KEY, bot.adoption_body("cat-wot:urn:t1", SNAP)), 12,
+                         licence_snapshot_sha256=SNAP, retrieved="2026-12-07")
         self.assertEqual(node.provenance, Provenance.P1)
 
     def test_check_url_respects_endpoint_boundary(self):

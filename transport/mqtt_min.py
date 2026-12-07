@@ -112,6 +112,8 @@ class _Base:
         u = urlsplit(self.endpoint)
         if u.scheme not in ("mqtt", "mqtts"):
             raise ValueError(f"unsupported scheme {u.scheme}")
+        if u.scheme == "mqtt" and (u.hostname or "") not in ("localhost", "127.0.0.1", "::1"):
+            raise ValueError("plain mqtt:// is allowed only on loopback; use mqtts:// (audit F11)")
         tls = u.scheme == "mqtts"
         return u.hostname, u.port or (8883 if tls else 1883), tls
 
@@ -134,7 +136,16 @@ class MqttClient(_Base):
         if ptype != CONNACK or len(body) < 2 or body[1] != 0:
             raise ConnectionError(f"CONNACK refused: type={ptype} body={body!r}")
 
+    def _live(self) -> None:
+        """Re-check the registry before every operation: a revoked endpoint is dropped at once (audit F5)."""
+        try:
+            self.registry.check_endpoint(self.endpoint)
+        except Exception:
+            self.close()
+            raise
+
     def subscribe(self, topic_filter: str) -> None:
+        self._live()
         self._sock.sendall(subscribe_packet(1, topic_filter))
         deadline = time.time() + self.timeout
         while True:
@@ -145,12 +156,14 @@ class MqttClient(_Base):
                 return
 
     def publish(self, topic: str, payload: bytes) -> None:
+        self._live()
         self._sock.sendall(publish_packet(topic, payload))
 
     def receive(self, window_s: float, stop_after: Optional[int] = None) -> List[Tuple[str, bytes]]:
         out: List[Tuple[str, bytes]] = []
         deadline = time.time() + window_s
         while time.time() < deadline and (stop_after is None or len(out) < stop_after):
+            self._live()
             try:
                 ptype, flags, body = self._read_packet(deadline)
             except TimeoutError:
@@ -163,6 +176,8 @@ class MqttClient(_Base):
         if self._sock:
             try:
                 self._sock.sendall(DISCONNECT)
+            except OSError:
+                pass
             finally:
                 self._sock.close()
                 self._sock = None
@@ -202,13 +217,16 @@ class LoopbackBroker(_Base):
         self.contact_log.append({"endpoint": self.endpoint, "host": host, "port": port, "tls": tls, "loopback": True})
 
     def subscribe(self, topic_filter: str) -> None:
+        self.registry.check_endpoint(self.endpoint)
         self._filters.append(topic_filter)
 
     def publish(self, topic: str, payload: bytes) -> None:
+        self.registry.check_endpoint(self.endpoint)
         if any(topic_matches(f, topic) for f in self._filters):
             self._queue.append((topic, bytes(payload)))
 
     def receive(self, window_s: float, stop_after: Optional[int] = None) -> List[Tuple[str, bytes]]:
+        self.registry.check_endpoint(self.endpoint)
         out, self._queue = self._queue, []
         return out
 

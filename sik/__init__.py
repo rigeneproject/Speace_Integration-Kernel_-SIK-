@@ -1,7 +1,4 @@
-"""SPEACE Integration Kernel (SIK) — reference implementation of charter draft v0.1.
-
-See `docs/SPEACE Integration Kernel and interconnection charter — draft v0.1.md`.
-"""
+"""SPEACE Integration Kernel (SIK): reference implementation of the charter in `docs/charter.md` (v0.2)."""
 
 from .agent import AGENT_RULES, AgentHandle
 from .belief import BeliefChannel, BeliefStore, kl_divergence

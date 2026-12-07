@@ -17,12 +17,14 @@ is injected as `fetch`, which must call `registry.check_url` first (see
 from __future__ import annotations
 
 import ipaddress
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.parse import urlsplit
 
 from .canonical import sha256_canonical
 
+from .crypto import envelope
 from .ecosystem_map import build_map
 from .types import Function, Node, NodeStatus, Provenance
 
@@ -140,6 +142,32 @@ def _has_credentials(obj: Any) -> bool:
     return False
 
 
+LOCAL_SUFFIXES = (".localhost", ".local", ".lan", ".internal", ".intranet", ".home", ".home.arpa", ".corp", ".private")
+NUMERIC_LABEL = re.compile(r"^(0x[0-9a-f]+|[0-9]+)$")
+
+
+def _host_problem(host: str) -> Optional[str]:
+    """Reject hosts that point at local networks or encode a raw IP (audit F9). Nothing is resolved."""
+    if not host:
+        return "endpoint has no host"
+    try:
+        ipaddress.ip_address(host)
+        return "bare IP endpoint (scan-index pattern; no operator declaration)"
+    except ValueError:
+        pass
+    if host == "localhost" or host.endswith(LOCAL_SUFFIXES):
+        return "local-network endpoint"
+    labels = host.split(".")
+    if len(labels) == 1:
+        return "single-label host (local name)"
+    if all(NUMERIC_LABEL.match(l) for l in labels):
+        return "numeric host (an IP in decimal, octal or hex form)"
+    for i in range(len(labels) - 3):  # wildcard-DNS names like 10.0.0.1.nip.io embed an IP
+        if all(l.isdigit() for l in labels[i:i + 4]):
+            return "host embeds an IP address (wildcard DNS)"
+    return None
+
+
 def screen(cand: Dict[str, Any], spec: CatalogSpec) -> Optional[str]:
     """Return the rejection reason, or None if the entry may become a proposal."""
     if _has_credentials(cand["raw"]):
@@ -149,14 +177,10 @@ def screen(cand: Dict[str, Any], spec: CatalogSpec) -> Optional[str]:
         return "credentials embedded in endpoint URL"
     if parts.scheme not in ALLOWED_SCHEMES:
         return f"unencrypted or unsupported scheme {parts.scheme or '(none)'}"
-    host = parts.hostname or ""
-    if host in ("localhost",) or host.endswith((".local", ".lan", ".internal")):
-        return "local-network endpoint"
-    try:
-        ipaddress.ip_address(host)
-        return "bare IP endpoint (scan-index pattern; no operator declaration)"
-    except ValueError:
-        pass
+    host = (parts.hostname or "").rstrip(".").lower()
+    reason = _host_problem(host)
+    if reason:
+        return reason
     base = spec.endpoint.rstrip("/")
     if cand["provenance"] == Provenance.P0.name and not (cand["endpoint"].startswith(base) and cand["endpoint"][len(base):][:1] in ("/", "?")):
         return "anonymous entry must be reached through its catalogue, not contacted directly"
@@ -231,9 +255,12 @@ class DiscoveryBot:
             c["score"] = score
         return sorted(cands, key=lambda c: (-c["score"], c["candidate_id"]))
 
-    @staticmethod
-    def adoption_body(candidate: Dict[str, Any]) -> Dict[str, str]:
-        return {"adopt": candidate["candidate_id"], "digest": candidate["digest"]}
+    def adoption_body(self, candidate_id: str, licence_snapshot_sha256: Optional[str] = None) -> Dict[str, str]:
+        """What the founder signs to adopt a proposal: this system, this candidate digest and, for
+        entries with their own licence, the licence snapshot hash (audit F15)."""
+        cand = self.pending[candidate_id]
+        return envelope("discovery_adopt", self.kernel.self_record.system_id, candidate_id,
+                        {"digest": cand["digest"], "licence_snapshot_sha256": licence_snapshot_sha256})
 
     def adopt(self, candidate_id: str, founder_signature: str, now: int,
               licence_snapshot_sha256: Optional[str] = None, retrieved: Optional[str] = None) -> Node:
@@ -245,7 +272,7 @@ class DiscoveryBot:
         cand = self.pending.get(candidate_id)
         if cand is None:
             raise KeyError(f"no pending proposal {candidate_id}")
-        if not self.kernel.verify_founder(self.adoption_body(cand), founder_signature):
+        if not self.kernel.verify_founder(self.adoption_body(candidate_id, licence_snapshot_sha256), founder_signature):
             self.kernel.note("discovery_adopt_refused", {"candidate_id": candidate_id, "reason": "bad founder signature"}, now)
             raise PermissionError("adoption not signed by root key")
         licence_ref = {"name": cand["licence"]["name"], "url": cand["licence"]["url"], "scope": cand["licence"]["scope"]}

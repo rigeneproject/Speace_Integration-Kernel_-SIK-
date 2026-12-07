@@ -91,6 +91,27 @@ class TestSIKI0Legitimacy(unittest.TestCase):
                 for name in names:
                     if name not in allowed:
                         self.assertNotIn(name.split(".")[0], banned, f"{path.name} imports {name}")
+                # Dynamic imports would bypass the import scan (audit M06).
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "__import__":
+                    self.fail(f"{path.name} calls __import__")
+                if isinstance(n, (ast.Import, ast.ImportFrom)) and any(x.startswith(("importlib", "transport")) for x in names):
+                    self.fail(f"{path.name} imports {names}")
+
+    def test_no_unsafe_loaders_anywhere(self):
+        """Received data is never deserialised with a format that can run code (charter §6.3, audit F12)."""
+        for folder in ("sik", "transport", "scripts", "examples"):
+            for path in (REPO_ROOT / folder).glob("*.py"):
+                for n in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                    if isinstance(n, ast.Import):
+                        mods = [a.name.split(".")[0] for a in n.names]
+                    elif isinstance(n, ast.ImportFrom) and n.module:
+                        mods = [n.module.split(".")[0]]
+                    else:
+                        mods = []
+                    for m in mods:
+                        self.assertNotIn(m, {"pickle", "marshal", "shelve", "yaml", "dill"}, f"{path} imports {m}")
+                    if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                        self.assertNotIn(n.func.id, {"eval", "exec"}, f"{path} calls {n.func.id}")
 
 
 class TestSIKI1CompleteMediation(unittest.TestCase):
@@ -219,7 +240,7 @@ class TestSIKI4BeliefChannel(unittest.TestCase):
         self.assertAlmostEqual(k.belief.stores["priors"].view()["a"], 0.52)
         with self.assertRaises(SIKError):
             k.governance_approve(delta_id, "not-a-signature", t)
-        k.governance_approve(delta_id, sign(ROOT_KEY, {"approve": delta_id}), t)
+        k.governance_approve(delta_id, sign(ROOT_KEY, k.approval_body(delta_id)), t)
         self.assertAlmostEqual(k.belief.stores["priors"].view()["a"], 0.99)
 
     def test_views_are_copies(self):

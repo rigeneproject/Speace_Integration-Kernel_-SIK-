@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .canonical import sha256_canonical
 
+from .crypto import envelope, verify_root
 from .kernel import Kernel
 from .policy import Cell, TrustPolicy
 from .types import Function, Provenance, SelfRecord
@@ -89,16 +90,39 @@ class KernelProfile:
             raise ProfileError("SIK-I10: derived profile loosens its parent: " + "; ".join(problems))
         return child
 
-    def to_json(self) -> str:
-        return json.dumps(self.canonical() | {"profile_sha256": self.sha256()}, indent=2, sort_keys=True, ensure_ascii=False)
+    def signing_body(self) -> Dict[str, Any]:
+        """What the founder signs to release this profile (audit F8)."""
+        return envelope("profile_release", self.system_id, self.profile_id, {"profile_sha256": self.sha256()})
+
+    def to_json(self, founder_signature: Optional[str] = None) -> str:
+        extra = {"profile_sha256": self.sha256()}
+        if founder_signature:
+            extra["founder_signature"] = founder_signature
+        return json.dumps(self.canonical() | extra, indent=2, sort_keys=True, ensure_ascii=False)
 
     @classmethod
-    def from_json(cls, text: str) -> "KernelProfile":
+    def from_json(cls, text: str, *, parent: Optional["KernelProfile"] = None, root: Any = None) -> "KernelProfile":
+        """Load a profile. The content hash alone proves nothing (anyone can recompute it), so:
+
+        - a derived profile (`parent_sha256` set) loads only together with its parent, and only if
+          it still tightens that parent (SIK-I10 re-checked at load time);
+        - with `root` given, the founder signature over `signing_body()` must verify.
+        """
         d = json.loads(text)
         prof = cls(d["profile_id"], d["system_id"], d["body_schema"], policy_from_dict(d["policy"]),
                    tuple(d["catalogs"]), d["max_proposals"], d["parent_sha256"])
         if d.get("profile_sha256") and d["profile_sha256"] != prof.sha256():
             raise ProfileError("profile_sha256 does not match content")
+        if prof.parent_sha256 is not None:
+            if parent is None:
+                raise ProfileError("derived profile: load it with its parent so SIK-I10 can be re-checked")
+            if parent.sha256() != prof.parent_sha256:
+                raise ProfileError("parent given is not the parent this profile names")
+            problems = loosenings(parent, prof)
+            if problems:
+                raise ProfileError("SIK-I10: profile loosens its parent: " + "; ".join(problems))
+        if root is not None and not verify_root(root, prof.signing_body(), d.get("founder_signature", "")):
+            raise ProfileError("profile not signed by the founder root key")
         return prof
 
 
@@ -109,6 +133,14 @@ def loosenings(parent: KernelProfile, child: KernelProfile) -> List[str]:
     for prov, v in cp.base_trust.items():
         if v > pp.base_trust.get(prov, 0.0):
             out.append(f"base_trust[{prov.name}] raised")
+    # A key the parent sets but the child omits falls back to a default (dwell 0, undefined trust):
+    # omission counts as loosening (audit F8).
+    for prov in pp.base_trust:
+        if prov not in cp.base_trust:
+            out.append(f"base_trust[{prov.name}] removed")
+    for depth in pp.dwell:
+        if depth not in cp.dwell:
+            out.append(f"dwell[{depth}] removed")
     if cp.unattested_factor > pp.unattested_factor:
         out.append("unattested_factor raised")
     if cp.anomaly_decay > pp.anomaly_decay:
