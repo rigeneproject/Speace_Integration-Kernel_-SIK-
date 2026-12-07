@@ -30,10 +30,12 @@ class Ledger:
             "payload": payload,
         }
         entry["entry_hash"] = sha256_canonical(entry)
-        self._entries.append(entry)
+        # Durable copy first: an entry exists in memory only if it reached the mirror (fail-closed, SIK-I7).
         if self._path:
             with open(self._path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+                f.flush()
+        self._entries.append(entry)
         return entry
 
     def entries(self, kind: Optional[str] = None) -> List[Dict[str, Any]]:

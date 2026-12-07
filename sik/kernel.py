@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from .belief import BeliefChannel, BeliefStore
-from .crypto import sign, verify
+from .crypto import sign, verify, verify_root
 from .ledger import Ledger
 from .policy import RESOURCES, TrustPolicy
 from .registry import NodeRegistry, RegistryError
@@ -35,7 +35,7 @@ class Kernel:
     def __init__(
         self,
         self_record: SelfRecord,
-        root_key: bytes,
+        root_key: Any,  # HMAC bytes or crypto.Ed25519Root
         policy: Optional[TrustPolicy] = None,
         ledger_path: Optional[Path] = None,
         kernel_secret: Optional[bytes] = None,
@@ -69,7 +69,7 @@ class Kernel:
         """SIK-I6: Self changes only through a root-signed, version-incrementing release."""
         candidate_policy = policy or self.policy
         reason = None
-        if not verify(self._root_key, new_record.canonical(), signature):
+        if not verify_root(self._root_key, new_record.canonical(), signature):
             reason = "release not signed by root key"
         elif new_record.system_id != self._self.system_id:
             reason = "system_id cannot change"
@@ -80,39 +80,43 @@ class Kernel:
         if reason:
             self._log("self_release_refused", {"reason": reason, "version": new_record.version}, now)
             raise SIKError(f"SIK-I6: {reason}")
+        self._log("self_release", {"self": new_record.canonical()}, now)
         self._self = copy.deepcopy(new_record)
         self.policy = candidate_policy
-        self._log("self_release", {"self": self._self.canonical()}, now)
 
     # ------------------------------------------------------------------ registry
     def register(self, node: Node, now: int) -> None:
         try:
-            self.registry.add(node)
+            self.registry.validate(node)
         except RegistryError as e:
             self._log("register_refused", {"node_id": node.node_id, "reason": str(e)}, now)
             raise
         self._log("register", {"node": node.record()}, now)
+        self.registry.add(node)
 
     # ------------------------------------------------------------------ the gate
     def admit(self, node_id: str, function: Function, depth: int, now: int) -> List[Capability]:
         """The only function that mints capabilities (SIK-I1)."""
         node = self.registry.get(node_id)
-        trust = self.policy.trust(node)
+        trust = self.policy.trust(node, now)
         reason = self._refusal(node, function, depth, trust, now)
         if reason:
             self._log("admit_refused", {"node_id": node_id, "function": function.value, "depth": depth, "trust": trust, "reason": reason}, now)
             raise SIKError(reason)
         cell = self.policy.cell(function, depth)
         caps = [self._mint(node, action, depth, now) for action in cell.actions]
+        # Record first, then grant: a capability exists only if its mint is in the ledger (SIK-I7).
+        self._log("admit", {
+            "node_id": node_id, "function": function.value, "depth": depth,
+            "trust": trust, "theta": cell.theta, "capabilities": [c.body() for c in caps],
+        }, now)
+        for c in caps:
+            self._caps[c.cap_id] = c
         node.depth = depth
         node.depth_since = now
         node.anomalies_at_depth = 0
         node.status = NodeStatus.QUARANTINE if depth == 0 else NodeStatus.MEMBER
         self.quarantine_buffers.setdefault(node_id, [])
-        self._log("admit", {
-            "node_id": node_id, "function": function.value, "depth": depth,
-            "trust": trust, "theta": cell.theta, "capabilities": [c.body() for c in caps],
-        }, now)
         return caps
 
     def _refusal(self, node: Node, function: Function, depth: int, trust: float, now: int) -> Optional[str]:
@@ -163,9 +167,7 @@ class Kernel:
             resource=RESOURCES[action].format(node=node.node_id), depth=depth,
             expires=now + self.policy.capability_ttl,
         )
-        cap = Capability(**body.body(), signature=sign(self._secret, body.body()))
-        self._caps[cap.cap_id] = cap
-        return cap
+        return Capability(**body.body(), signature=sign(self._secret, body.body()))
 
     # ------------------------------------------------------------------ authority checks
     def authorize(self, cap: Capability, action: str, resource: str, now: int) -> bool:
@@ -207,20 +209,20 @@ class Kernel:
         if node.status == NodeStatus.REVOKED or node.depth == NOT_ADMITTED:
             self._log("ingest_refused", {"node_id": node_id}, now)
             raise SIKError("node not admitted")
-        self.quarantine_buffers[node_id].append({"ts": now, "data": copy.deepcopy(payload)})
         self._log("ingest", {"node_id": node_id, "digest": _digest(payload)}, now)
+        self.quarantine_buffers[node_id].append({"ts": now, "data": copy.deepcopy(payload)})
 
     def write_perception(self, cap: Capability, entry: Any, now: int) -> None:
         if not self.authorize(cap, "write_perception_buffer", "perception_buffer", now):
             raise SIKError("write_perception_buffer refused")
-        self.perception_buffer.append({"source": cap.holder, "ts": now, "data": copy.deepcopy(entry)})
         self._log("perception_write", {"source": cap.holder, "digest": _digest(entry)}, now)
+        self.perception_buffer.append({"source": cap.holder, "ts": now, "data": copy.deepcopy(entry)})
 
     def propose_to_cognition(self, cap: Capability, proposal: Any, now: int) -> None:
         if not self.authorize(cap, "propose_to_cognition", "cognition:proposals", now):
             raise SIKError("propose_to_cognition refused")
-        self.proposals.append({"source": cap.holder, "ts": now, "data": copy.deepcopy(proposal)})
         self._log("proposal", {"source": cap.holder, "digest": _digest(proposal)}, now)
+        self.proposals.append({"source": cap.holder, "ts": now, "data": copy.deepcopy(proposal)})
 
     # ------------------------------------------------------------------ belief channel
     def add_belief_store(self, store: BeliefStore, now: int) -> None:
@@ -231,27 +233,36 @@ class Kernel:
         """SIK-I4: the only write path into a belief store. Above-threshold drift waits for governance."""
         if not self.authorize(cap, "update_belief", f"belief:{store}", now):
             raise SIKError("update_belief refused")
-        status, delta_id, drift = self.belief.propose(cap.holder, store, delta)
-        self._log("belief_delta", {"delta_id": delta_id, "source": cap.holder, "store": store,
-                                   "drift": drift, "status": status, "digest": _digest(delta)}, now)
+        status, delta_id, drift = self.belief.stage(cap.holder, store, delta)
+        try:
+            self._log("belief_delta", {"delta_id": delta_id, "source": cap.holder, "store": store,
+                                       "drift": drift, "status": status, "digest": _digest(delta)}, now)
+        except SIKError:
+            self.belief.discard(delta_id)
+            raise
+        self.belief.commit(delta_id)
         return status, delta_id, drift
 
     def governance_approve(self, delta_id: str, founder_signature: str, now: int) -> None:
-        if not verify(self._root_key, {"approve": delta_id}, founder_signature):
+        if not verify_root(self._root_key, {"approve": delta_id}, founder_signature):
             self._log("governance_refused", {"delta_id": delta_id}, now)
             raise SIKError("approval not signed by root key")
-        record = self.belief.approve(delta_id)
-        self._log("governance_approve", {"delta_id": delta_id, "store": record["store"]}, now)
+        pending = {r["delta_id"]: r for r in self.belief.pending()}
+        if delta_id not in pending:
+            raise SIKError(f"no pending delta {delta_id}")
+        self._log("governance_approve", {"delta_id": delta_id, "store": pending[delta_id]["store"]}, now)
+        self.belief.approve(delta_id)
 
     # ------------------------------------------------------------------ anomalies, quarantine, revocation
     def record_anomaly(self, node_id: str, reason: str, now: int) -> None:
         node = self.registry.get(node_id)
+        self._log("anomaly", {"node_id": node_id, "reason": reason, "anomalies": node.anomalies + 1}, now)
         node.anomalies += 1
         node.anomalies_at_depth += 1
-        self._log("anomaly", {"node_id": node_id, "reason": reason, "anomalies": node.anomalies}, now)
+        node.anomaly_times.append(now)
         if node.depth >= 1:
             cell = self.policy.cell(node.claimed_function, node.depth)
-            if cell is not None and self.policy.trust(node) < cell.theta:
+            if cell is not None and self.policy.trust(node, now) < cell.theta:
                 self.quarantine(node_id, "trust fell below threshold after anomaly", now)
 
     def quarantine(self, node_id: str, reason: str, now: int) -> None:
@@ -309,7 +320,7 @@ class Kernel:
         return self._log(kind, payload, now)
 
     def verify_founder(self, obj: Any, signature: str) -> bool:
-        return verify(self._root_key, obj, signature)
+        return verify_root(self._root_key, obj, signature)
 
     # ------------------------------------------------------------------ audit and tripwires
     def replay_live_capabilities(self) -> Set[str]:
@@ -337,4 +348,14 @@ class Kernel:
         self._log("tripwire", {"code": code, "detail": detail}, now)
 
     def _log(self, kind: str, payload: Dict[str, Any], now: int) -> Dict[str, Any]:
-        return self.ledger.append(kind, payload, now, self.policy.policy_hash())
+        """Fail-closed: if the ledger cannot record, the kernel halts and the caller's action does not happen.
+
+        Grants (admit, writes, belief deltas, releases) log before they take effect. Withdrawals
+        (quarantine, revoke) take effect even if the record then fails, and the kernel halts.
+        """
+        try:
+            return self.ledger.append(kind, payload, now, self.policy.policy_hash())
+        except Exception as e:  # noqa: BLE001 - any failure to record is a halt
+            self.halted = True
+            self.tripwires.append({"code": "LEDGER", "ts": now, "detail": {"kind": kind, "error": repr(e)}})
+            raise SIKError(f"SIK-I7: ledger write failed ({e!r}); kernel halted (fail-closed)") from e

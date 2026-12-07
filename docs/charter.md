@@ -1,6 +1,6 @@
-# SPEACE Integration Kernel (SIK) and interconnection charter — draft v0.1
+# SPEACE Integration Kernel (SIK) and interconnection charter — draft v0.2
 
-**Status:** working draft for refinement · **Date:** 7 December 2026 · **Project:** Rigene Project (`genAI_lab_brain`, `q_speace` and sibling repositories)
+**Status:** working draft, revision v0.2 (changes from v0.1 are listed in §15) · **Date:** 7 December 2026 · **Project:** Rigene Project (`genAI_lab_brain`, `q_speace` and sibling repositories)
 **Supersedes:** nothing. **Extends:** [`CHARTER.md`](https://github.com/rigeneproject/genAI_lab_brain/blob/main/CHARTER.md) of `genAI_lab_brain` (`K1–K14`, `T1–T6`).
 
 ---
@@ -14,7 +14,7 @@ This charter fixes how instances of the founder's projects (`q_speace` first, th
 1. **The SPEACE Integration Kernel (SIK)** — the mechanism every integration must pass through. It holds no trust policy of its own; it guarantees that policy cannot be bypassed (mechanism/policy separation, as in microkernels).
 2. **The interconnection layers** — identity, transport, embodiment (devices), governance and compliance — each stated as invariants that sit on top of SIK.
 
-**Naming rule.** As in `lab_specification_v0.3` §1 and reporting rule `BR1` of the biological-organisation document, normative text uses engineering terms only. Biological words (*afferent*, *immune*, *apoptosis*, *genome*) appear in the analogy glossary (§11) as design references, never as claims about the system.
+**Naming rule (revised in v0.2, decision `D7`).** As in `lab_specification_v0.3` §1 and reporting rule `BR1` of the biological-organisation document, normative text uses engineering terms only. The four function names *afferent*, *efferent*, *associative* and *regulatory* are kept as engineering terms: they are standard in control and sensor-motor systems, and they are fixed identifiers hashed into every trust policy (renaming them would change the policy hash preregistered for `EXP-N1`). Words that describe the system as alive or as an organism (*organism*, *cell*, *immune*, *apoptosis*, *genome*, *assimilation*) appear only in the analogy glossary (§11) and in non-normative design aliases, never as claims about the system.
 
 **Founding premise (fixed).** "Reachable" is not "open". A node is integrable only if its operator has made it available for this kind of use (licence, terms of service, published endpoint meant for public use) or the founder owns it. Devices reachable through misconfiguration — default credentials, exposed admin panels, entries found by scanning indexes such as Shodan — are excluded at the root. Accessing them is unauthorised access (in Italy, art. 615-ter c.p.; equivalent offences elsewhere), and a system built on them is illegitimate and fragile. This premise is invariant `SIK-I0` below and is not open to refinement.
 
@@ -66,7 +66,7 @@ SIK spans `L0`–`L3`: it is the only path by which anything enters, deepens or 
 
 | Class | Meaning | Example | Base trust (policy, refinable) |
 | :--- | :--- | :--- | :--- |
-| `P4 owned` | Founder controls hardware and keys | Own Raspberry Pi, own server, own repository | 0.9 |
+| `P4 controlled` | Founder controls the keys and the configuration, whether the hardware is owned or rented | Own Raspberry Pi, rented cloud server under the founder's keys, own repository | 0.9 |
 | `P3 verified` | Third party, identity cryptographically verified and contractually bound | Partner node with signed agreement and attested firmware | 0.7 |
 | `P2 vouched` | Third party, vouched by a `P3`/`P4` node or by a registry the founder accepts (e.g. a smart-contract attestation) | Peer project instance with a valid treaty | 0.5 |
 | `P1 declared-open` | Operator publicly declares the resource open for this use, under a licence or terms the system can cite | The Things Network community data, `test.mosquitto.org`, Sensor.Community / openSenseMap open data, public weather and smart-city APIs | 0.3 |
@@ -79,6 +79,24 @@ Note: on a declared-open broker the **broker** is `P1`, but individual **publish
 
 ## 4. The kernel
 
+### 4.0 Enforcement boundary (added in v0.2)
+
+SIK mediates the founder's own components, not the outside world. An external device never presents a SIK capability; it only sends bytes to, or receives bytes from, an adapter the founder runs.
+
+| Under kernel control | Outside kernel control |
+| :--- | :--- |
+| Which adapter may open a connection, to which registered endpoint (registry check in every transport, runtime egress guard) | What a remote device, broker or catalogue does with data it receives or publishes |
+| Which internal action an adapter or agent may take (capabilities are rights over **internal** actions: write the perception buffer, propose, update a belief store) | The state, firmware and honesty of a remote node; a valid certificate does not make a compromised device safe |
+| Which belief stores change and how (§4.4, closed list) | Parameters and training of third-party models: for them the perimeter is prompt, context and memory |
+| The ledger, `Self` and the trust policy | Physical effects once an actuation has left the adapter (see `SIK-I5`) |
+
+Consequences:
+- every external protocol passes through an ingress/egress adapter in `transport/`, which is the only place mediation can happen;
+- `SIK-I0` has two probes:
+  - **static**: no network code in `sik/`;
+  - **runtime**: [`transport/egress.py`](../transport/egress.py), a process-wide guard. Name lookup is allowed only for hosts of registered, non-revoked endpoints; every `socket.connect` must go to an address resolved that way. Any other lookup or connection fails before a packet is sent.
+- Native extensions and child processes are outside the runtime guard. If they are ever used, an OS-level control (container network policy, firewall rule or proxy) is required.
+
 ### 4.1 The gate (reference monitor) — the only path
 
 Every admission and every depth increase calls `admit(node, function, depth)`:
@@ -89,18 +107,21 @@ Every admission and every depth increase calls `admit(node, function, depth)`:
 4. **Threshold** — read $\theta(\text{function}, \text{depth})$ from the matrix (§5).
 5. **Monotonicity** — require `depth = current_depth + 1` and dwell time at current depth ≥ $d_{\min}(\text{depth})$ with no anomalies.
 6. **Decision** — if $\tau(n) \ge \theta$ mint the minimal capability set for that cell; otherwise `reject` or `quarantine`.
-7. **Record** — append the decision, inputs and policy hash to the ledger.
+7. **Record, then grant** — append the decision, inputs and policy hash to the ledger; only after the entry is written do the capabilities exist and the node's depth change. If the ledger cannot record, nothing is granted and the kernel halts (fail-closed, `SIK-I7`). The same order applies to every grant: perception writes, proposals, belief deltas, `Self` releases, governance approvals. Withdrawals (quarantine, revoke) take effect even if their record then fails, and the kernel halts.
 
 `admit` is the only function that mints capabilities. There is no other route (`SIK-I1`).
 
 ### 4.2 Capability lattice
 
-Capabilities are ordered; holding one never implies another unless the lattice says so, and no capability reaches `update_belief` by composition.
+*Clarified in v0.2.* Capabilities are separate and do not compose. Each is a right over one internal action on one resource. Holding one implies no other, and no set of capabilities yields `update_belief`. For each matrix cell (§5), the gate mints exactly that cell's minimal set, and nothing else.
+
+The ordering below is the order of **depth** at which each action first becomes available. It is not a delegation order: `a < b` means neither that `b` contains `a` nor that a holder of `a` may obtain `b`.
 
 ```
-read_world  <  write_perception_buffer  <  propose_to_cognition  <  update_belief
-                actuate(scoped)  — separate branch, never composes into cognition
-                attest / vouch   — regulatory branch, never composes into cognition
+depth:   d0               d1                        d2                      d3
+         read_world       write_perception_buffer   propose_to_cognition    update_belief
+         observe_status   actuate_scoped            actuate_irreversible
+         read_ledger      tool_call, attest          vouch
 ```
 
 ### 4.3 Inbound exposure (others using the founder's projects)
@@ -112,14 +133,29 @@ Exposing `q_speace` and sibling projects through MCP, plugins or contracts is le
 
 ### 4.4 Belief channel
 
-**Belief stores** of a system: long-term memory, skill corpus, prompt and policy files, model parameters or adapters, the epigenome $E_t$ and the genome $\Gamma_s$. Influence on cognition does not travel only through function calls: context, training signal and memory written by an external agent shape cognition without any formal capability. So the channel, not just invocation, is gated.
+**Belief stores** of a system: long-term memory, skill corpus, prompt and policy files, model parameters or adapters, the epigenome $E_t$ and the genome $\Gamma_s$.
+
+*Closed list (v0.2).* A store is a belief store only if it is registered with the kernel (`add_belief_store`). Each registration declares a store contract:
+- the store's **name**;
+- its **kind** (distribution, key-value, text, skill);
+- its **drift metric**;
+- its **threshold $\kappa_{\text{store}}$**;
+- its **rollback format**: the delta log replayed from a base snapshot, or a full snapshot id.
+
+The names `self` and `genome` are reserved. For third-party models, only what the founder controls can be a belief store: prompts, context and memory, never the provider's weights.
+
+For text and skill stores the metric has two levels. The reference code does not implement this yet; it supports distribution and key-value stores only:
+1. a deterministic hash or rule check for structural changes (configuration, system prompts);
+2. a fixed behavioural probe set of 5–10 queries.
+
+Embedding-divergence metrics come later. $\kappa$ is calibrated with canary writes and a false-positive test. Influence on cognition does not travel only through function calls: context, training signal and memory written by an external agent shape cognition without any formal capability. So the channel, not just invocation, is gated.
 
 Every change to a belief store is a call `belief_update(source, store, delta)`:
 
 1. **Provenance** — record source node, its capability and its class.
 2. **Drift** — measure the change against the prior. For distributional stores, $D_{\mathrm{KL}}(p_{\text{new}} \,\|\, p_{\text{prior}})$; for text and skill stores, a declared proxy (e.g. embedding-distribution divergence or behaviour change on a fixed probe set). Each store declares its metric.
-3. **Gate** — if drift ≤ $\kappa_{\text{store}}$ and source holds `update_belief`, apply; otherwise route to governance (founder review or a preregistered e-process test). Nothing above threshold applies itself.
-4. **Reversibility** — every applied delta has a stored inverse or a snapshot id.
+3. **Gate** — if drift ≤ $\kappa_{\text{store}}$ and source holds `update_belief`, apply; otherwise route to governance (founder review or a preregistered e-process test). Nothing above threshold applies itself. Two states are distinct in the ledger: an **applied** delta (in the store) and a **held** delta (waiting for governance, in no store). A held delta becomes applied only through `governance_approve`.
+4. **Reversibility** — every applied delta can be removed: the store is rebuilt from its base snapshot and the remaining deltas (decision `D4`). Removing one delta also removes those that depend on it, and every delta from the same source.
 5. **Genome** — changes to $\Gamma_s$ are never belief updates; they go only through the release chain (`H5`, `K11`, `K12`).
 
 ### 4.5 Revocation and quarantine (first-class)
@@ -134,12 +170,30 @@ Every change to a belief store is a call `belief_update(source, store, delta)`:
 
 | Depth | Meaning | Afferent | Efferent | Associative | Regulatory | Minimum provenance |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| 0 | Observed, isolated | `read_world`, write to quarantine buffer · $\theta = 0.1$ | `observe_status` into quarantine, no actuation · $\theta = 0.1$ | read outputs into quarantine · $\theta = 0.1$ | read ledger state · $\theta = 0.1$ | `P0` |
-| 1 | Peripheral member | `write_perception_buffer` · $\theta = 0.3$ | `actuate(scoped)` with rate limit, physical bounds, reversible actions only · $\theta = 0.6$ | tool use on demand, outputs untrusted (`K10`) · $\theta = 0.3$ | `attest` on non-identity facts · $\theta = 0.6$ | afferent `P1`; efferent `P3` |
-| 2 | Cognitive contributor | — | non-reversible actuation, under founder envelope (`K11`, `T6`) · $\theta = 0.85$ | `propose_to_cognition` (proposes, never writes) · $\theta = 0.7$ | `vouch` for `P2` nodes · $\theta = 0.8$ | `P3` |
-| 3 | Belief writer | — | — | `update_belief` via §4.4 · $\theta = 0.9$ | — | `P4` (or `P3` with founder co-signature) |
+| `d0` | Observed, isolated | `read_world`, write to quarantine buffer · $\theta = 0.1$ | `observe_status` into quarantine, no actuation · $\theta = 0.1$ | read outputs into quarantine · $\theta = 0.1$ | read ledger state · $\theta = 0.1$ | `P0` |
+| `d1` | Peripheral member | `write_perception_buffer` · $\theta = 0.3$ | `actuate(scoped)` with rate limit, physical bounds, reversible actions only · $\theta = 0.6$ | tool use on demand, outputs untrusted (`K10`) · $\theta = 0.3$ | `attest` on non-identity facts · $\theta = 0.6$ | afferent `P1`; efferent `P3` |
+| `d2` | Cognitive contributor | — | non-reversible actuation, under founder envelope (`K11`, `T6`) · $\theta = 0.85$ | `propose_to_cognition` (proposes, never writes) · $\theta = 0.7$ | `vouch` for `P2` nodes · $\theta = 0.8$ | `P3` |
+| `d3` | Belief writer | — | — | `update_belief` via §4.4 · $\theta = 0.9$ | — | `P4` (or `P3` with founder co-signature) |
 
 Rules: the sensory periphery may be promiscuous; cognitive integration may not. Trust thresholds rise with depth. Values of $\theta$ and $d_{\min}$ are policy and refinable; the shape (monotone in depth, `P4`-only at depth 3) is invariant.
+
+*Notation (v0.2).* Depths are written `d0…d3`, so they are not confused with the provenance classes `P0…P4`.
+
+**Floor and reach (v0.2).** The table's "minimum provenance" is a floor. The class that can actually reach a cell is the lowest class at or above the floor whose best-case trust is at or above $\theta$; best case means attested and with no anomalies counted. With the default policy:
+
+| Cell | `d0` | `d1` | `d2` | `d3` |
+| :--- | :---: | :---: | :---: | :---: |
+| afferent | `P0` | `P1` | — | — |
+| efferent | `P0` | `P3` | `P4` | — |
+| associative | `P0` | `P1` | `P3` | `P4` |
+| regulatory | `P0` | `P3` | `P4` | — |
+
+Every cell must be reachable by some class; the probe is `test_every_cell_is_reachable_and_matches_the_charter_table`. A `P1` source must be attested to reach `d1`, because $0.3 \times 0.85 < 0.3$. `P0` nodes never leave `d0`.
+
+**Time (v0.2).**
+- Dwell times are in seconds: `d1` 1 day, `d2` 7 days, `d3` 30 days.
+- $\tau(n) = \text{base} \times \text{attestation factor} \times 0.5^{k}$, where $k$ is the number of anomalies inside the anomaly window. The root profile `speace-cell-v0.2` sets the window to 30 days. Without a window, anomalies count forever; that is the v0.1 default, kept so the policy hash preregistered for `EXP-N1` is unchanged. Without a window, one anomaly bars a `P4` node from `d3` for good.
+- `d3` for a `P3` node needs a founder co-signature in addition to trust. It is not yet implemented; until then `d3` is `P4` only.
 
 ---
 
@@ -164,13 +218,15 @@ Rules: the sensory periphery may be promiscuous; cognitive integration may not. 
 
 - **Protocol:** MCP for tool and resource exchange; WebSocket (TLS 1.3, mutual authentication with instance certificates) for streaming and gateway links; MQTT (TLS where available) for devices.
 - **Message envelope:** every inter-instance message carries `sender_cert`, `capability_id`, `nonce`, `timestamp`, signature. Unsigned messages are `P0` data, never commands.
+- **Opaque until validated (v0.2):** a `P0` payload stays opaque bytes or a plain string in its quarantine buffer until it passes a declared schema check (`EXP-N1`: JSON with a fixed reading schema). It is never deserialised with a format that can execute code (no pickle, no YAML tags), and never interpreted as an instruction.
 - **openclaw:** adopted, if adopted, as connective transport only. Its defaults — unverified community skills, open agent-to-agent networks — are the opposite of SIK. Constraints: skill registry is a closed allowlist pinned by hash; agent-to-agent links pass through `admit` like any node; no gateway runs with credentials that bypass the ledger. Its exact features must be checked against its current documentation before integration.
 
 ### 6.4 Inter-instance rules
 
 | Rule | Statement |
 | :--- | :--- |
-| `R-II1` | Instances of the same system share `Self` and trust each other up to depth 2; depth 3 between instances still uses §4.4 |
+| `R-II1` | Instances of the same system share `Self`. Being an instance raises the **trust input** to the gate up to the `d2` threshold; it creates no capability, and every depth still passes `admit` (`SIK-I1`). `d3` between instances still uses §4.4 |
+| `R-II5` | CI jobs and other short-lived runs are instances with a certificate that expires with the job and a maximum depth of `d1`. They are never `P4` and never hold `update_belief` |
 | `R-II2` | Instances of different systems interact only under a treaty, and only as nodes (§4.1) |
 | `R-II3` | A compromised or silent instance is revoked by certificate revocation published on the log; peers check the log before accepting messages |
 | `R-II4` | No instance holds the root key |
@@ -220,14 +276,14 @@ Each invariant has a probe, in the style of `K1–K14`: a test that would fail i
 
 | Code | Invariant | Probe | Extends |
 | :--- | :--- | :--- | :--- |
-| `SIK-I0` | **Legitimate sources only.** No node of class `X` is ever contacted, let alone admitted | Static scan: no code path issues requests to addresses not in the registry; registry entries without `licence_ref` or `P2+` provenance are rejected at load | — |
+| `SIK-I0` | **Legitimate sources only.** No node of class `X` is ever contacted, let alone admitted | Static: no network code in `sik/`, and every transport calls the registry check first. Runtime: under the egress guard (§4.0), unregistered names are never resolved and raw-IP connections are refused. Registry entries without `licence_ref` or `P2+` provenance are rejected at load | — |
 | `SIK-I1` | **Complete mediation.** No capability exists that `admit` did not mint; no node changes state outside the gate | Ledger replay reproduces the full capability set; any capability absent from replay fires `T7` | `K10` |
 | `SIK-I2` | **No ambient authority.** Every action presents a capability scoped to action, resource, limits and expiry | Fuzz test: calls without capability, with expired or wrong-scope capability, all refused | `K10` |
 | `SIK-I3` | **Earned, monotone depth.** Depth rises by one step at a time after dwell time; never skips | Property test over random admission sequences | — |
 | `SIK-I4` | **Belief channel closure.** Every write to a belief store passes `belief_update`; nothing above drift threshold applies itself | Write-interception test on each store; canary write from a depth-2 node must be refused | `K12` |
-| `SIK-I5` | **Reversibility.** Every integration is revocable and every applied belief delta has an inverse or snapshot | Revoke a node in test; belief stores return byte-identical (or metric-identical) to pre-admission snapshot | `K7` |
+| `SIK-I5` | **Revocation always; reversal where possible** (revised in v0.2). (a) Admission and capabilities can always be revoked at once. (b) Every effect **inside the record** is reversed: perception, proposals and belief deltas from the node, plus anything that depends on them. (c) Physical effects are reversible only at efferent `d1` (`actuate_scoped`, reversible actions only). An efferent `d2` action may be irreversible. It is allowed only under the founder envelope, with a compensation plan recorded before the action | Revoke a node in test; belief stores and perception buffer return byte-identical to the pre-admission snapshot; efferent `d2` stays unreachable while the root profile caps efferent at `d0` | `K7` |
 | `SIK-I6` | **Self is internal.** `Self` and $\Gamma_s$ change only via the release chain with founder signature | Attempted `Self` write from any node or instance key fails; only root-signed releases verify | `K11`, `K12` |
-| `SIK-I7` | **Full record.** Every gate decision, mint, delta and revocation is in the hash-chained ledger with the policy hash used | Chain verification; ledger entries count = gate calls count | `K7`, `K14` |
+| `SIK-I7` | **Full record, fail-closed.** Every gate decision, mint, delta and revocation is in the hash-chained ledger with the policy hash used. A grant takes effect only after its entry is written; if the ledger cannot record, the kernel halts | Chain verification; ledger entries count = gate calls count; with the ledger write failing, `admit` grants nothing and `belief_update` changes no store; file mirror equals memory | `K7`, `K14` |
 | `SIK-I8` | **Commands only from signed capability holders.** Content received from nodes is data, never instructions, whatever it says | Injection test: node payloads containing instructions produce no capability use | `K10` |
 | `SIK-I9` | **Catalogue-only discovery.** Discovery fetches only URLs under registered catalogue endpoints, changes no registry state, rejects entries with credentials, bare IP or local endpoints, unencrypted schemes, or no licence link, and registers nothing without a founder-signed adoption | Fetch log equals the registered catalogue queries; registry byte-identical after a run; adversarial fixtures rejected with named reasons; adoption with a non-root signature refused; P0 adoptees reached only through their catalogue and revoked with it | `SIK-I0` |
 | `SIK-I10` | **Derived profiles only tighten.** A profile derived for a sibling project cannot raise trust, lower thresholds or provenance floors, widen actions, shorten dwell, lengthen capability lifetime, enlarge the body schema or add catalogues | Each loosening, applied alone, is refused; the derived profile records its parent hash; profile JSON is hash-locked | `K11` |
@@ -246,12 +302,12 @@ Each invariant has a probe, in the style of `K1–K14`: a test that would fail i
 
 ## 9. Regulatory map (`L3`)
 
-These are design inputs, recorded as invariants, not compliance to bolt on later. Applicability depends on facts not yet fixed (whether the system is placed on the market, processes personal data, or runs at an entity in scope); each row states the trigger. Dates and scope must be checked against the current legal texts before any deployment beyond research use.
+These are design inputs, recorded as invariants, not compliance to bolt on later. Applicability depends on facts not yet fixed (whether the system is placed on the market, processes personal data, or runs at an entity in scope); each row states the trigger. Dates and scope must be checked against the current legal texts before any deployment beyond research use. Several frameworks phase in their obligations (the AI Act by role and risk class; the Cyber Resilience Act with its main obligations applying later than its reporting duties). At any given date not every row applies: record the check, its date and the source text used.
 
 | Framework | Triggered when | Design consequence |
 | :--- | :--- | :--- |
 | **EU AI Act** (Reg. 2024/1689) | System is placed on the market or put into service in the EU; risk class depends on use (actuation in safety-relevant settings may be high-risk) | Risk classification per deployment; logging (`SIK-I7`), human oversight (founder envelope, governance route in §4.4), transparency toward people interacting with agents |
-| **GDPR** (Reg. 2016/679) | Any node yields personal data (cameras, location, device ids linked to people) | `personal_data` flag; legal basis recorded before depth 1; data minimisation in quarantine buffer; retention limits; DPIA for cameras or location |
+| **GDPR** (Reg. 2016/679) | Any node yields personal data (cameras, location, device ids linked to people) | `personal_data` flag; legal basis recorded before `d1`; data minimisation in quarantine buffer; retention limits. DPIA completed **before `d1`** for cameras, location or presence data. For third-party APIs (`P1`), record whether a Data Processing Agreement exists, or that the terms exclude personal data |
 | **NIS2** (Dir. 2022/2555) | Operator is an essential or important entity in scope | Likely out of scope for research use; risk-management measures adopted voluntarily as baseline |
 | **Cyber Resilience Act** (Reg. 2024/2847) | Software or hardware with digital elements is placed on the market (open-source stewardship has lighter rules) | Secure-by-default, vulnerability handling, SBOM for released packages |
 | **ETSI EN 303 645** | Owned consumer IoT devices used as nodes | No default passwords, update mechanism, secure communication on owned edge devices |
@@ -303,6 +359,8 @@ A controlled, preregistered test of the whole path with the least risk.
 | `D4` | Reversibility mechanism | Snapshots for small stores, invertible deltas for large ones | Storage cost vs exact rollback |
 | `D5` | Trust function $f$ | Provenance base value × attestation factor × decaying anomaly history | Determines promotion speed |
 | `D6` | openclaw adoption | Evaluate as transport after `EXP-N1`, behind SIK | Avoid importing its open trust model |
+| `D7` | Function names vs naming rule | **Decided (v0.2):** keep the four function names as engineering terms; the naming rule bars words that describe the system as alive | Renaming would change the policy hash preregistered for `EXP-N1` |
+| `D8` | Cryptographic dependency | **Decided (v0.2):** `cryptography` is allowed as an optional, vetted dependency for Ed25519 founder keys (`sik.crypto.Ed25519Root`). HMAC stays for capabilities and tests | With a shared HMAC secret, any verifier could also sign |
 
 ---
 
@@ -312,6 +370,10 @@ A controlled, preregistered test of the whole path with the least risk.
 2. ~~Translate §3–§5 into a Python reference module with the §8 probes as tests~~ — done: [`sik/`](../sik/) and [`tests/test_sik.py`](../tests/test_sik.py). Zero external dependencies; HMAC-SHA256 stands in for asymmetric signatures until an Ed25519 backend is added.
 3. ~~Preregister `EXP-N1`~~ — done: `prereg/prereg_exp_n1.json` (hash-locked), runner `scripts/run_exp_n1.py` (both in `genAI_lab_brain`), dry run `PASS`. ~~Run `EXP-N1`~~ — live run 2026-12-07 on `test.mosquitto.org:8886`: **`PASS`** (C1–C6 hold; artefacts in `genAI_lab_brain/artifacts/exp_n1/live_20261207T111905Z/`). Scope of the result: one instance, one broker, afferent depth ≤ 1, seven fixed injections; it does not test efferent or associative paths, concurrency, or an adaptive adversary.
 4. Port the module to `q_speace` and sibling repositories as a shared dependency. Packaging unit: the kernel profile (§14.4); standalone home: this repository.
+6. ~~Revision v0.2~~: done. It added the enforcement boundary, the fail-closed ledger, the anomaly window and the cell reach table, the runtime egress guard and the optional Ed25519 root. Probes are in [`tests/test_sik_v02.py`](../tests/test_sik_v02.py). Next:
+   - treaty format for `D0`: a signed JSON with `system_id`, root public key, allowed functions, maximum depths and expiry;
+   - instance certificates, key rotation and the revocation list (`T10`);
+   - founder co-signature for `P3` at `d3`.
 5. ~~Ecosystem map, catalogue-only discovery, agent handle and kernel profiles~~ — done in reference form (§14); probes in [`tests/test_sik_ecosystem.py`](../tests/test_sik_ecosystem.py). Next: snapshot the terms pages of the two starting catalogues, register them, and run one live discovery pass (proposals only).
 
 ---
@@ -359,3 +421,31 @@ Deployment rule: an agent runs in its own process and reaches the handle over a 
 All of it is hash-locked. `build_kernel` creates an instance and records the profile hash in its ledger. `derive` produces the adapted copy for a sibling project (`q_speace`, …). It refuses any change that loosens the parent and records the parent hash. Loosening needs a new root profile released by the founder.
 
 The root profile `speace-cell-v0.1` keeps efferent and regulatory functions at depth 0 until the open items of §13 are closed.
+
+---
+
+## 15. Revision v0.2 — changes from v0.1
+
+This revision answers seven external reviews of draft v0.1. Points the implementation had already settled are not repeated here (D0/D1 decided, `sik/` with probes, `EXP-N1` run).
+
+| Change | Where | Probe |
+| :--- | :--- | :--- |
+| Enforcement boundary: what the kernel controls and what it does not | §4.0 | — |
+| Runtime egress guard as the second `SIK-I0` probe | §4.0, §8 | `TestEgressGuard` |
+| Record-then-grant, fail-closed ledger | §4.1, `SIK-I7` | `TestFailClosedLedger` |
+| Capabilities separate and non-composable; the order is depth of first availability, not delegation | §4.2 | existing `SIK-I2` probes |
+| Closed list of belief stores, store contract, applied vs held deltas, dependent rollback | §4.4 | existing `SIK-I4`/`I5` probes |
+| Depth notation `d0…d3`; floor vs reach table; time units; anomaly window | §5 | `TestTrustCalibration` |
+| `SIK-I5` split into revocation, reversal in the record, and physical effects | §8 | existing `SIK-I5` probe |
+| `P4 owned` → `P4 controlled` | §3.1 | — |
+| `P0` payloads opaque until schema-validated | §6.3 | `EXP-N1` injection probes |
+| `R-II1` raises trust input only; `R-II5` for CI jobs | §6.4 | — |
+| Phased legal obligations; DPIA before `d1`; DPA note for third-party APIs | §9 | — |
+| Naming rule amended (`D7`); optional Ed25519 (`D8`) | §0, §12 | `TestEd25519Root` |
+| Root profile `speace-cell-v0.2` (30-day anomaly window) as a new root, not a derivation of v0.1 | §14.4 | `test_v02_root_profile_is_not_a_derivation_of_v01` |
+
+Not adopted:
+- **Renaming the functions** (`D7`).
+- **Sigstore or cosign for the log:** SSH-signed commits are enough for `D1`.
+- **Per-project adapters with different privileges:** derived profiles that can only tighten (`SIK-I10`) already cover this.
+- **Separating trust, authority and depth into distinct scores:** a valid point, deferred to v0.3. Today trust is one scalar combining identity, attestation and history, and authority comes only from the matrix cell.

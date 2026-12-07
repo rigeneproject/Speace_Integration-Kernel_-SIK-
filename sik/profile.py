@@ -34,6 +34,7 @@ def policy_to_dict(p: TrustPolicy) -> Dict[str, Any]:
         "unattested_factor": p.unattested_factor,
         "anomaly_decay": p.anomaly_decay,
         "capability_ttl": p.capability_ttl,
+        **({"anomaly_window": p.anomaly_window} if p.anomaly_window is not None else {}),
     }
 
 
@@ -46,6 +47,7 @@ def policy_from_dict(d: Dict[str, Any]) -> TrustPolicy:
         base_trust={Provenance[k]: v for k, v in d["base_trust"].items()}, matrix=matrix,
         dwell={int(k): v for k, v in d["dwell"].items()}, unattested_factor=d["unattested_factor"],
         anomaly_decay=d["anomaly_decay"], capability_ttl=d["capability_ttl"],
+        anomaly_window=d.get("anomaly_window"),
     )
 
 
@@ -113,6 +115,9 @@ def loosenings(parent: KernelProfile, child: KernelProfile) -> List[str]:
         out.append("anomaly_decay raised (anomalies forgotten faster)")
     if cp.capability_ttl > pp.capability_ttl:
         out.append("capability_ttl raised")
+    # None means anomalies count forever, the strictest setting; a finite window forgets them.
+    if cp.anomaly_window is not None and (pp.anomaly_window is None or cp.anomaly_window < pp.anomaly_window):
+        out.append("anomaly_window shortened (anomalies forgotten sooner)")
     for depth, v in cp.dwell.items():
         if v < pp.dwell.get(depth, v):
             out.append(f"dwell[{depth}] shortened")
@@ -155,4 +160,12 @@ SPEACE_CELL_V0_1 = KernelProfile(
         Function.REGULATORY.value: {"max_depth": 0, "max_nodes": 4},
     },
     catalogs=("cat-opensensemap", "cat-sensor-community"),
+)
+
+# Root profile v0.2 (charter revision v0.2). A new root, not a derivation of v0.1: its finite
+# anomaly window forgets anomalies after 30 days, which `derive` would refuse as a loosening.
+SPEACE_CELL_V0_2 = replace(
+    SPEACE_CELL_V0_1,
+    profile_id="speace-cell-v0.2",
+    policy=replace(SPEACE_CELL_V0_1.policy, anomaly_window=30 * 86_400),
 )

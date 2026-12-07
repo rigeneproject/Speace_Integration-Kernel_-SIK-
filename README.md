@@ -18,12 +18,14 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Guide code for connected AI agents | [`sik/agent.py`](sik/agent.py), [`AGENTS.md`](AGENTS.md) | `SIK-I11` |
 | Kernel profiles and adapted variants | [`sik/profile.py`](sik/profile.py), [`profiles/`](profiles/) | `SIK-I10` |
 | Minimal MQTT 3.1.1 client (TLS, QoS 0) | [`transport/mqtt_min.py`](transport/mqtt_min.py) | `SIK-I0` |
+| Runtime egress guard (whole process) | [`transport/egress.py`](transport/egress.py) | `SIK-I0` |
+| Optional Ed25519 founder key | [`sik/crypto.py`](sik/crypto.py) (`pip install .[ed25519]`) | `SIK-I6`, `D8` |
 
-The specification is [`docs/charter-v0.1.md`](docs/charter-v0.1.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
+The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
 
 ## Quickstart
 
-Python 3.10+, no dependencies.
+Python 3.10+, no required dependencies. Optional: `cryptography` for Ed25519 founder keys (`pip install .[ed25519]`); without it the Ed25519 probe is skipped.
 
 ```bash
 python -m unittest discover -s tests -t . -v   # all invariant probes
@@ -32,9 +34,9 @@ python examples/q_speace_cell.py               # derive an adapted profile, buil
 
 ## Using SIK in a sibling project (`q_speace`, …)
 
-1. Start from the root profile [`profiles/speace-cell-v0.1.json`](profiles/speace-cell-v0.1.json) (`sik.SPEACE_CELL_V0_1`).
+1. Start from the root profile [`profiles/speace-cell-v0.2.json`](profiles/speace-cell-v0.2.json) (`sik.SPEACE_CELL_V0_2`; v0.1 is kept for reproducibility).
 2. Call `derive(...)` to get the project's adapted profile. A derived profile can only be stricter than its parent; it records the parent's hash.
-3. Call `profile.build_kernel(root_key)`. Keep the root key offline (decision `D1`) and replicate the signed ledger by git.
+3. Call `profile.build_kernel(root_key)`, with `root_key=sik.crypto.Ed25519Root(public_key)`. Keep the private key offline (decision `D1`) and replicate the signed ledger by git. Run live code inside `transport.egress.EgressGuard(kernel.registry)`.
 4. Register owned nodes and declared-open catalogues, then integrate them through `Kernel.admit` one depth at a time.
 
 ## Discovery: what the bot does and does not do
@@ -56,8 +58,8 @@ The bot never:
 
 ## Status
 
-Draft v0.1, reference implementation.
-- HMAC-SHA256 stands in for Ed25519 signatures.
+Charter revision v0.2, reference implementation (changes in charter §15).
+- Founder signatures can be Ed25519 (optional dependency); capabilities stay HMAC because the kernel both mints and checks them.
 - Efferent (actuation) and regulatory functions are capped at depth 0 in the root profile.
 - `EXP-N1`, the first afferent link, passed live on 2026-12-07; it was preregistered and run in [`genAI_lab_brain`](https://github.com/rigeneproject/genAI_lab_brain).
 - The open decisions are listed in charter §12.

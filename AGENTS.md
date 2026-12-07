@@ -26,6 +26,6 @@ This file is for any AI agent (coding assistant or runtime agent) that works on 
 
 - Do not add network code under `sik/`; transports live in `transport/` and must call `registry.check_endpoint` or `registry.check_url` before opening a connection.
 - Never add discovery sources that scan, probe or query scan indexes. New sources are public catalogues added to `STARTING_CATALOGS` or to a profile's allow-list, with their terms page snapshotted.
-- A change that weakens an invariant (`SIK-I0`–`SIK-I11`) or its probe needs a charter change first ([`docs/charter-v0.1.md`](docs/charter-v0.1.md)), released by the founder.
+- A change that weakens an invariant (`SIK-I0`–`SIK-I11`) or its probe needs a charter change first ([`docs/charter.md`](docs/charter.md)), released by the founder.
 - Derived profiles may only tighten (`SIK-I10`). Loosening needs a new root profile.
 - Run `python -m unittest discover -s tests -t .` before proposing a change.

@@ -75,19 +75,39 @@ class TrustPolicy:
     unattested_factor: float = 0.85
     anomaly_decay: float = 0.5
     capability_ttl: int = 7 * DAY
+    # Seconds an anomaly keeps counting against trust. None = forever (v0.1 behaviour, kept as the
+    # default so the policy hash preregistered for EXP-N1 does not change). Profiles from v0.2 set it.
+    anomaly_window: Optional[int] = None
 
-    def trust(self, node: Node) -> float:
-        """tau(n) = base(provenance) x attestation factor x decay^anomalies (open decision D5).
+    def trust(self, node: Node, now: Optional[int] = None) -> float:
+        """tau(n) = base(provenance) x attestation factor x penalty^(anomalies in window) (decision D5).
 
         P0 nodes have no identity to attest, so their base value already prices that in and the
-        attestation factor does not apply to them.
+        attestation factor does not apply to them. `anomaly_decay` is the per-anomaly penalty factor;
+        with `anomaly_window` set, an anomaly stops counting `anomaly_window` seconds after it happened.
         """
         if node.provenance == Provenance.X:
             return 0.0
         t = self.base_trust[node.provenance]
         if not node.attested and node.provenance != Provenance.P0:
             t *= self.unattested_factor
-        return t * (self.anomaly_decay ** node.anomalies)
+        return t * (self.anomaly_decay ** self.counted_anomalies(node, now))
+
+    def counted_anomalies(self, node: Node, now: Optional[int]) -> int:
+        if self.anomaly_window is None or now is None:
+            return node.anomalies
+        return sum(1 for ts in node.anomaly_times if ts > now - self.anomaly_window)
+
+    def effective_min_provenance(self, function: Function, depth: int) -> Optional[Provenance]:
+        """Lowest provenance that can actually reach the cell: at least the cell's floor, and with
+        best-case trust (attested, no anomalies) at or above theta. None means the cell is unreachable."""
+        cell = self.cell(function, depth)
+        if cell is None:
+            return None
+        for p in sorted(self.base_trust):
+            if p >= cell.min_provenance and self.base_trust[p] >= cell.theta:
+                return p
+        return None
 
     def cell(self, function: Function, depth: int) -> Optional[Cell]:
         return self.matrix.get((function, depth))
@@ -103,4 +123,5 @@ class TrustPolicy:
             "unattested_factor": self.unattested_factor,
             "anomaly_decay": self.anomaly_decay,
             "capability_ttl": self.capability_ttl,
+            **({"anomaly_window": self.anomaly_window} if self.anomaly_window is not None else {}),
         })

@@ -81,25 +81,41 @@ class BeliefChannel:
         self.stores: Dict[str, BeliefStore] = {}
         self._applied: List[Dict[str, Any]] = []
         self._pending: Dict[str, Dict[str, Any]] = {}
+        self._staged: Dict[str, Dict[str, Any]] = {}
         self._counter = 0
 
     def add_store(self, store: BeliefStore) -> None:
         self.stores[store.name] = store
 
-    def propose(self, source: str, store_name: str, delta: Dict[str, Any]) -> Tuple[str, str, float]:
-        """Returns (status, delta_id, drift). status is 'applied' or 'pending_governance'."""
+    def stage(self, source: str, store_name: str, delta: Dict[str, Any]) -> Tuple[str, str, float]:
+        """Measure a delta without touching any store. Returns (status it will get, delta_id, drift)."""
         if store_name not in self.stores:
             raise KeyError(f"unknown belief store {store_name}")
         store = self.stores[store_name]
         self._counter += 1
         delta_id = f"delta-{self._counter:06d}"
         drift = store.drift(delta)
-        record = {"delta_id": delta_id, "source": source, "store": store_name, "delta": copy.deepcopy(delta), "drift": drift}
-        if drift <= store.kappa:
+        status = "applied" if drift <= store.kappa else "pending_governance"
+        self._staged[delta_id] = {"delta_id": delta_id, "source": source, "store": store_name,
+                                  "delta": copy.deepcopy(delta), "drift": drift, "status": status}
+        return status, delta_id, drift
+
+    def commit(self, delta_id: str) -> None:
+        """Apply (below threshold) or hold for governance (above). Called only after the ledger entry exists."""
+        record = self._staged.pop(delta_id)
+        if record.pop("status") == "applied":
             self._apply(record)
-            return "applied", delta_id, drift
-        self._pending[delta_id] = record
-        return "pending_governance", delta_id, drift
+        else:
+            self._pending[delta_id] = record
+
+    def discard(self, delta_id: str) -> None:
+        self._staged.pop(delta_id, None)
+
+    def propose(self, source: str, store_name: str, delta: Dict[str, Any]) -> Tuple[str, str, float]:
+        """stage + commit in one step (no ledger in between). Returns (status, delta_id, drift)."""
+        status, delta_id, drift = self.stage(source, store_name, delta)
+        self.commit(delta_id)
+        return status, delta_id, drift
 
     def approve(self, delta_id: str) -> Dict[str, Any]:
         record = self._pending.pop(delta_id)

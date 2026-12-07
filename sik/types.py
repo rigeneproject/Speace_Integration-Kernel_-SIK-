@@ -15,7 +15,7 @@ class Provenance(IntEnum):
     P1 = 1  # declared-open by its operator, licence or terms on record
     P2 = 2  # vouched by a P3/P4 node or an accepted registry
     P3 = 3  # verified identity, contractually bound
-    P4 = 4  # owned by the founder
+    P4 = 4  # controlled by the founder (keys and configuration), owned or rented
 
 
 class Function(str, Enum):
@@ -56,6 +56,7 @@ class Node:
     depth_since: int = 0
     anomalies: int = 0
     anomalies_at_depth: int = 0
+    anomaly_times: list = field(default_factory=list)
 
     def record(self) -> Dict[str, Any]:
         return {
