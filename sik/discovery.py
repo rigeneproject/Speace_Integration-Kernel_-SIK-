@@ -295,8 +295,9 @@ class DiscoveryBot:
 # Revised from the catalogue scout report of 2026-12-07 (charter §18):
 # - openSenseMap: the PDDL-1.0 statement is on the senseBox page, not on the API docs; full box
 #   records (no `minimal=true`) so each entry lists its sensors.
-# - Sensor.Community: the licence is unconfirmed (the operator's pages point to DbCL-1.0, not
-#   ODbL); the `box=` filter replaces `area=` as the operator asks.
+# - Sensor.Community: DbCL-1.0, not ODbL. The founder confirmed on 2026-12-07 that the footer of
+#   https://sensor.community/en/ links "DB Contents License" to the DbCL 1.0 text. The `box=`
+#   filter replaces `area=`, as the operator asks.
 STARTING_CATALOGS: Dict[str, CatalogSpec] = {
     "cat-opensensemap": CatalogSpec(
         "cat-opensensemap", "https://api.opensensemap.org", "openSenseMap (reedu GmbH / Univ. Münster)",
@@ -305,16 +306,17 @@ STARTING_CATALOGS: Dict[str, CatalogSpec] = {
     ),
     "cat-sensor-community": CatalogSpec(
         "cat-sensor-community", "https://data.sensor.community", "Sensor.Community (OK Lab Stuttgart)",
-        "unconfirmed: DbCL-1.0 likely (founder must verify before registering)", "https://sensor.community/en/",
+        "DbCL-1.0 (stated by operator)", "https://sensor.community/en/",
         "sensor_community", ("/airrohr/v1/filter/box=41.85,12.40,41.95,12.60",),
     ),
 }
 
 # Wording each terms page must contain for `transport.terms.fetch_terms` to accept the snapshot.
+# Licence URLs rather than link text where possible: they survive translation and rewording.
 # None: no confirmed wording yet, so the founder must pass one explicitly.
 TERMS_PHRASES: Dict[str, Optional[str]] = {
     "cat-opensensemap": "Public Domain Dedication and License",
-    "cat-sensor-community": None,
+    "cat-sensor-community": "opendatacommons.org/licenses/dbcl/1-0",
 }
 
 # Upstream sources to watch for API, response-format or terms changes before each run (charter §18).
