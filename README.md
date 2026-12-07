@@ -20,6 +20,8 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Kernel profiles and adapted variants | [`sik/profile.py`](sik/profile.py), [`profiles/`](profiles/) | `SIK-I10` |
 | Minimal MQTT 3.1.1 client (TLS, QoS 0) | [`transport/mqtt_min.py`](transport/mqtt_min.py) | `SIK-I0` |
 | Runtime egress guard (whole process) | [`transport/egress.py`](transport/egress.py) | `SIK-I0` |
+| Terms-page snapshot | [`transport/terms.py`](transport/terms.py) | `SIK-I0` |
+| Catalogue mapping run (proposal-only, proxy-aware) | [`scripts/run_catalogue_mapping.py`](scripts/run_catalogue_mapping.py) | `SIK-I9` |
 | Optional Ed25519 founder key | [`sik/crypto.py`](sik/crypto.py) (`pip install .[ed25519]`) | `SIK-I6`, `D8` |
 
 The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
@@ -50,7 +52,7 @@ Before scheduling them, protect `main` on GitHub so that changes arrive only thr
 
 1. Start from the root profile [`profiles/speace-cell-v0.2.json`](profiles/speace-cell-v0.2.json) (`sik.SPEACE_CELL_V0_2`; v0.1 is kept for reproducibility).
 2. Call `derive(...)` to get the project's adapted profile. A derived profile can only be stricter than its parent; it records the parent's hash.
-3. Call `profile.build_kernel(root_key)`, with `root_key=sik.crypto.Ed25519Root(public_key)`. Keep the private key offline (decision `D1`) and replicate the signed ledger by git. Run live code inside `transport.egress.EgressGuard(kernel.registry)`.
+3. Call `profile.build_kernel(root_key)`, with `root_key=sik.crypto.Ed25519Root(public_key)`. Keep the private key offline (decision `D1`) and replicate the signed ledger by git. Run live code inside `transport.egress.EgressGuard(kernel.registry)` (add `proxy="env"` behind an HTTP proxy, charter §18).
 4. Register owned nodes and declared-open catalogues, then integrate them through `Kernel.admit` one depth at a time.
 
 ## Discovery: what the bot does and does not do
