@@ -1,0 +1,63 @@
+# SPEACE Integration Kernel (SIK)
+
+The basic unit (*cellula fondamentale*) from which every SPEACE instance is built. It is a small, dependency-free kernel. Nothing becomes part of a SPEACE system, or gains more authority within it, without passing one gate. Everything that passes the gate is recorded and can be undone.
+
+**Founding premise (`SIK-I0`).** "Reachable" is not "open". SIK connects only to sources whose operator has declared them open for reuse (licence or terms on record), or that the founder owns. Devices reachable through misconfiguration are excluded at the root: default credentials, exposed panels, scan-index finds. Contacting them is unauthorised access (in Italy, art. 615-ter c.p.).
+
+## What is inside
+
+| Part | Module | Invariants |
+| :--- | :--- | :--- |
+| Gate, capabilities, depth ladder | [`sik/kernel.py`](sik/kernel.py), [`sik/policy.py`](sik/policy.py) | `SIK-I1`–`I3` |
+| Belief channel with drift hold and exact rollback | [`sik/belief.py`](sik/belief.py) | `SIK-I4`, `I5` |
+| Root-signed identity record (`Self`) | [`sik/types.py`](sik/types.py), [`sik/kernel.py`](sik/kernel.py) | `SIK-I6` |
+| Hash-chained ledger with replay audit | [`sik/ledger.py`](sik/ledger.py) | `SIK-I7`, `T7` |
+| Node registry and endpoint checks | [`sik/registry.py`](sik/registry.py) | `SIK-I0`, `I8` |
+| Ecosystem map (*mappatura organismica IoT_speace*) | [`sik/ecosystem_map.py`](sik/ecosystem_map.py) | — |
+| Catalogue-only discovery bot | [`sik/discovery.py`](sik/discovery.py), [`transport/http_catalog.py`](transport/http_catalog.py) | `SIK-I9` |
+| Guide code for connected AI agents | [`sik/agent.py`](sik/agent.py), [`AGENTS.md`](AGENTS.md) | `SIK-I11` |
+| Kernel profiles and adapted variants | [`sik/profile.py`](sik/profile.py), [`profiles/`](profiles/) | `SIK-I10` |
+| Minimal MQTT 3.1.1 client (TLS, QoS 0) | [`transport/mqtt_min.py`](transport/mqtt_min.py) | `SIK-I0` |
+
+The specification is [`docs/charter-v0.1.md`](docs/charter-v0.1.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
+
+## Quickstart
+
+Python 3.10+, no dependencies.
+
+```bash
+python -m unittest discover -s tests -t . -v   # all invariant probes
+python examples/q_speace_cell.py               # derive an adapted profile, build its kernel, read the agent guide
+```
+
+## Using SIK in a sibling project (`q_speace`, …)
+
+1. Start from the root profile [`profiles/speace-cell-v0.1.json`](profiles/speace-cell-v0.1.json) (`sik.SPEACE_CELL_V0_1`).
+2. Call `derive(...)` to get the project's adapted profile. A derived profile can only be stricter than its parent; it records the parent's hash.
+3. Call `profile.build_kernel(root_key)`. Keep the root key offline (decision `D1`) and replicate the signed ledger by git.
+4. Register owned nodes and declared-open catalogues, then integrate them through `Kernel.admit` one depth at a time.
+
+## Discovery: what the bot does and does not do
+
+The bot does:
+- read public catalogues the founder has registered (openSenseMap, Sensor.Community, W3C WoT directories);
+- reject entries that carry credentials, point at bare IP or local addresses, are unencrypted, or have no licence;
+- flag entries that may carry personal data;
+- rank what is left against gaps in the ecosystem map;
+- leave the results as **proposals**.
+
+A proposal enters the registry only with a founder signature, and then still has to climb the gate.
+
+The bot never:
+- scans ports;
+- queries scan indexes (Shodan, Censys and similar);
+- contacts devices listed in a catalogue directly;
+- uses credentials of any kind.
+
+## Status
+
+Draft v0.1, reference implementation.
+- HMAC-SHA256 stands in for Ed25519 signatures.
+- Efferent (actuation) and regulatory functions are capped at depth 0 in the root profile.
+- `EXP-N1`, the first afferent link, passed live on 2026-12-07; it was preregistered and run in [`genAI_lab_brain`](https://github.com/rigeneproject/genAI_lab_brain).
+- The open decisions are listed in charter §12.
