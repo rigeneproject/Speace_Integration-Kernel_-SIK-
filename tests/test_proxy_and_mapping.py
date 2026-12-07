@@ -116,8 +116,8 @@ class TestStartingCatalogs(unittest.TestCase):
         self.assertNotIn("minimal=true", osm.queries[0])
         self.assertTrue(osm.licence_url.startswith("https://"))
         self.assertIn("box=", sc.queries[0])
-        self.assertNotIn("ODbL", sc.licence_name)
-        self.assertIsNone(TERMS_PHRASES["cat-sensor-community"])  # unconfirmed: live run needs --phrase
+        self.assertTrue(sc.licence_name.startswith("DbCL-1.0"))  # founder-confirmed 2026-12-07
+        self.assertEqual(TERMS_PHRASES["cat-sensor-community"], "opendatacommons.org/licenses/dbcl/1-0")
 
 
 class TestMappingScript(unittest.TestCase):
@@ -156,8 +156,9 @@ class TestMappingScript(unittest.TestCase):
             (Path(d) / "x").write_text("x")
             with self.assertRaises(SystemExit):
                 self.run_fixture(Path(d))
-            with self.assertRaises(SystemExit):
-                self.mod.main(["--catalog", "cat-sensor-community", "--out", str(Path(d) / "new")])
+            with unittest.mock.patch.dict(self.mod.TERMS_PHRASES, {"cat-sensor-community": None}):
+                with self.assertRaises(SystemExit):  # unconfirmed wording: refused before any contact
+                    self.mod.main(["--catalog", "cat-sensor-community", "--out", str(Path(d) / "new")])
 
     def test_format_change_is_flagged_as_drift(self):
         spec = STARTING_CATALOGS["cat-opensensemap"]
