@@ -292,15 +292,39 @@ class DiscoveryBot:
 # ---------------------------------------------------------------------------- starting catalogues
 # Operators and licences as stated on their sites; the founder must snapshot each terms page
 # (registry rule for P1) before the catalogue can be registered. Verify before first use.
+# Revised from the catalogue scout report of 2026-12-07 (charter §18):
+# - openSenseMap: the PDDL-1.0 statement is on the senseBox page, not on the API docs; full box
+#   records (no `minimal=true`) so each entry lists its sensors.
+# - Sensor.Community: the licence is unconfirmed (the operator's pages point to DbCL-1.0, not
+#   ODbL); the `box=` filter replaces `area=` as the operator asks.
 STARTING_CATALOGS: Dict[str, CatalogSpec] = {
     "cat-opensensemap": CatalogSpec(
         "cat-opensensemap", "https://api.opensensemap.org", "openSenseMap (reedu GmbH / Univ. Münster)",
-        "PDDL-1.0 (stated by operator; verify)", "https://docs.opensensemap.org/",
-        "opensensemap", ("/boxes?bbox=12.40,41.85,12.60,41.95&minimal=true&format=json",),
+        "PDDL-1.0 (stated by operator; verify)", "https://sensebox.github.io/en/osem",
+        "opensensemap", ("/boxes?bbox=12.40,41.85,12.60,41.95&format=json",),
     ),
     "cat-sensor-community": CatalogSpec(
         "cat-sensor-community", "https://data.sensor.community", "Sensor.Community (OK Lab Stuttgart)",
-        "ODbL-1.0 (stated by operator; verify)", "https://sensor.community/en/",
-        "sensor_community", ("/airrohr/v1/filter/area=41.90,12.50,5",),
+        "unconfirmed: DbCL-1.0 likely (founder must verify before registering)", "https://sensor.community/en/",
+        "sensor_community", ("/airrohr/v1/filter/box=41.85,12.40,41.95,12.60",),
     ),
+}
+
+# Wording each terms page must contain for `transport.terms.fetch_terms` to accept the snapshot.
+# None: no confirmed wording yet, so the founder must pass one explicitly.
+TERMS_PHRASES: Dict[str, Optional[str]] = {
+    "cat-opensensemap": "Public Domain Dedication and License",
+    "cat-sensor-community": None,
+}
+
+# Upstream sources to watch for API, response-format or terms changes before each run (charter §18).
+# openSenseMap is being rewritten (openSenseMap/openSenseMap, which still defaults to the legacy API
+# host); a format change would make the parser return nothing, which mapping runs flag as drift.
+CATALOG_UPSTREAMS: Dict[str, Tuple[str, ...]] = {
+    "cat-opensensemap": (
+        "https://github.com/openSenseMap/openSenseMap",
+        "https://github.com/sensebox/openSenseMap-API/releases",
+        "https://docs.opensensemap.org/",
+    ),
+    "cat-sensor-community": ("https://github.com/opendata-stuttgart",),
 }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -27,7 +28,8 @@ class Ledger:
             "prev_hash": self._entries[-1]["entry_hash"] if self._entries else GENESIS,
             "kind": kind,
             "policy_hash": policy_hash,
-            "payload": payload,
+            # Own copy: a caller that later mutates its dict must not rewrite history (charter §18).
+            "payload": copy.deepcopy(payload),
         }
         entry["entry_hash"] = sha256_canonical(entry)
         # Durable copy first: an entry exists in memory only if it reached the mirror (fail-closed, SIK-I7).
@@ -39,7 +41,7 @@ class Ledger:
         return entry
 
     def entries(self, kind: Optional[str] = None) -> List[Dict[str, Any]]:
-        return [dict(e) for e in self._entries if kind is None or e["kind"] == kind]
+        return [copy.deepcopy(e) for e in self._entries if kind is None or e["kind"] == kind]
 
     def verify_chain(self) -> bool:
         prev = GENESIS

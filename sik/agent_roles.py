@@ -99,6 +99,7 @@ AGENT_ROLES: Dict[str, AgentRole] = {
             "For each, record: operator, API base URL, licence name and URL, rate limits, whether entries can carry personal data (indoor, mobile, cameras, location), and the parser it would need.",
             "Reject and list separately anything found through scan indexes, default credentials or unofficial mirrors (SIK-I0).",
             "Never call the catalogue API itself: reading its documentation is enough. Registration and the terms snapshot are the founder's step.",
+            "For each catalogue in `sik.discovery.CATALOG_UPSTREAMS`, read its upstream repositories and docs (commits, releases, changelogs) and report changes to API base URL, endpoints, parameters, response fields the parser reads, or data licence since the last report; propose parser or `CatalogSpec` updates as tasks.",
             "Write the proposals to the report path as `CatalogSpec(...)` snippets and open one pull request containing only that file.",
         ),
         report_path="reports/catalogues/<YYYY-MM-DD>.md",

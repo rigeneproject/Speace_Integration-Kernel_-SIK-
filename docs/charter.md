@@ -538,3 +538,53 @@ The first run of `speace-auditor` (§16) found these defects; the report is `rep
 - A signed contract for belief stores (`D-B`, beyond the ordering fix).
 - An inter-process channel for agent handles.
 - CI actions pinned by SHA.
+
+## 18. Running a node behind a proxy, terms snapshots and mapping runs (after the first MUSE run)
+
+The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) needed changes. The API was in maintenance (503), so no records came back. The run itself showed four problems:
+- the VM only reaches the internet through an HTTP proxy;
+- the terms page was fetched outside the guard;
+- the run summary listed station ids, including possibly-personal ones;
+- `minimal=true` dropped the sensor lists.
+
+**Proxy-aware egress guard** (`transport/egress.py`, §4.0):
+- `EgressGuard(registry, log, proxy="env" | url, extra_urls=[...])`.
+- The proxy is reachable at socket level only when it is configured.
+- The destination is checked one layer up, in `http.client`:
+  - the `CONNECT` target (`set_tunnel`) must be a registered, non-revoked endpoint or a declared terms page;
+  - so must the host of an absolute-form request (plain-HTTP proxying).
+- Revocation still takes effect on the next tunnel.
+- Allowing "the proxy host" is not enough, because any destination is then reachable through it. That was the gap in the MUSE run's own guard.
+- Limit: clients that bypass `http.client` (urllib3/requests, aiohttp, raw sockets) are not checked at the tunnel layer. Behind a proxy, use `urllib` only, or put an allowlist on the proxy itself.
+
+**Terms snapshot** (`transport/terms.py`):
+- `fetch_terms(url, phrase)` is HTTPS only and follows same-host redirects only.
+- It caps the size, sends the SIK User-Agent and is logged as a contact.
+- It refuses the snapshot unless the expected licence wording is on the page. A maintenance page or a changed licence therefore cannot be registered silently.
+- It runs inside the guard, with the page as the only `extra_urls` entry.
+- `TERMS_PHRASES` (in `sik/discovery.py`) holds the confirmed wording for each catalogue; `None` means unconfirmed.
+
+**Starting catalogues**, revised from the scout report:
+- openSenseMap: the PDDL-1.0 wording is on `https://sensebox.github.io/en/osem`. Queries no longer use `minimal=true`.
+- Sensor.Community: the licence is marked unconfirmed (likely DbCL-1.0, not ODbL), so a live run needs an explicit `--phrase` from the founder. Queries use `box=`.
+
+**Mapping runs** (`scripts/run_catalogue_mapping.py`):
+- One proposal-only pass per catalogue and bounding box.
+- It uses a profile derived from `SPEACE_CELL_V0_2` and an ephemeral root key, which is never stored, so nothing can be adopted from a run.
+- It writes `ledger.jsonl`, `licence_snapshot.html`, `summary.json` and `report.md`.
+- Raw responses are never written.
+- Possibly-personal entries (openSenseMap indoor/mobile boxes, Sensor.Community indoor sensors) are counted only. They are dropped before ranking, so their ids reach neither the proposals nor the ledger.
+- Other positions are reported on a 0.05° grid.
+- `--fixture` replays a saved response under a guard with an empty allowlist. It proves that the script itself makes no contact.
+
+**Ledger fix found by these probes:**
+- `Ledger.append` now stores its own deep copy of each payload, and `entries()` returns copies.
+- Before this, a caller that mutated a dict after `note()` (as `DiscoveryBot.run`'s caller did) silently rewrote a hashed entry and broke `verify_chain` (SIK-I7).
+
+**Probes:** `tests/test_proxy_and_mapping.py`. They cover tunnel and absolute-form refusals, revocation through the proxy, the `extra_urls` rules, the terms helper, the catalogue corrections, ledger payload ownership, and a fixture run with no personal ids in any output file. All 9 mutants of the new code are killed.
+
+**Upstream watch.**
+- `CATALOG_UPSTREAMS` lists the repositories and docs to follow for each catalogue.
+- openSenseMap is being rewritten in `openSenseMap/openSenseMap`. That rewrite still defaults to the legacy host `api.opensensemap.org`.
+- The catalogue scout checks these sources for API, format or licence changes each run.
+- A mapping run sets `parser_drift` when the catalogue returns data that the parser cannot read.
