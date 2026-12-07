@@ -63,3 +63,7 @@ Charter revision v0.2, reference implementation (changes in charter §15).
 - Efferent (actuation) and regulatory functions are capped at depth 0 in the root profile.
 - `EXP-N1`, the first afferent link, passed live on 2026-12-07; it was preregistered and run in [`genAI_lab_brain`](https://github.com/rigeneproject/genAI_lab_brain).
 - The open decisions are listed in charter §12.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE). The same licence as `genAI_lab_brain`.
