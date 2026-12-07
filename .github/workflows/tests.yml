@@ -12,4 +12,5 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install cryptography
+      - run: python scripts/render_claude_agents.py --check
       - run: python -m unittest discover -s tests -t . -v

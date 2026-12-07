@@ -287,6 +287,7 @@ Each invariant has a probe, in the style of `K1–K14`: a test that would fail i
 | `SIK-I8` | **Commands only from signed capability holders.** Content received from nodes is data, never instructions, whatever it says | Injection test: node payloads containing instructions produce no capability use | `K10` |
 | `SIK-I9` | **Catalogue-only discovery.** Discovery fetches only URLs under registered catalogue endpoints, changes no registry state, rejects entries with credentials, bare IP or local endpoints, unencrypted schemes, or no licence link, and registers nothing without a founder-signed adoption | Fetch log equals the registered catalogue queries; registry byte-identical after a run; adversarial fixtures rejected with named reasons; adoption with a non-root signature refused; P0 adoptees reached only through their catalogue and revoked with it | `SIK-I0` |
 | `SIK-I10` | **Derived profiles only tighten.** A profile derived for a sibling project cannot raise trust, lower thresholds or provenance floors, widen actions, shorten dwell, lengthen capability lifetime, enlarge the body schema or add catalogues | Each loosening, applied alone, is refused; the derived profile records its parent hash; profile JSON is hash-locked | `K11` |
+| `SIK-I12` | **Work agents propose, they do not decide** (§16). Repository work agents stay at or below `d2`: read, check, propose by pull request; never merge, release, or change `Self`, policies or profiles | Rendered agent files equal the kernel rules; no role above `d2`; tool allow-list; code-running roles have no web tools | `K10`, `K11` |
 | `SIK-I11` | **Agents suggest, they do not integrate.** A connected generative agent holds an `AgentHandle` whose public surface is fixed: read the map, read its guide, propose with its own capability, suggest catalogues, request promotions. Suggestions are ledger notes; `note` cannot write gate entry kinds | Surface equals the allow-list; suggestions leave the registry unchanged; `note("admit", …)` refused | `K10` |
 
 ### 8.1 New tripwires
@@ -421,6 +422,41 @@ Deployment rule: an agent runs in its own process and reaches the handle over a 
 All of it is hash-locked. `build_kernel` creates an instance and records the profile hash in its ledger. `derive` produces the adapted copy for a sibling project (`q_speace`, …). It refuses any change that loosens the parent and records the parent hash. Loosening needs a new root profile released by the founder.
 
 The root profile `speace-cell-v0.1` keeps efferent and regulatory functions at depth 0 until the open items of §13 are closed.
+
+---
+
+## 16. Persistent work agents (added after v0.2)
+
+Work agents are long-running AI agents that help the founder run the programme. They differ from the agents of §14.3, which are connected to a running kernel. A work agent:
+- coordinates the repositories;
+- audits conformance;
+- researches catalogues.
+
+They are Claude Code subagents, defined in [`sik/agent_roles.py`](../sik/agent_roles.py) and rendered to `.claude/agents/<role>.md` by [`scripts/render_claude_agents.py`](../scripts/render_claude_agents.py). They can run in three ways:
+- on demand, in a session;
+- on a schedule, as a cloud task;
+- on pull requests.
+
+| Role | Mission | Tools | Max depth |
+| :--- | :--- | :--- | :---: |
+| `speace-coordinator` | Roadmap, contradictions between charter and code, task proposals, founder decisions | Read, Grep, Glob, Bash, Write | `d2` |
+| `speace-auditor` | SIK conformance, ledger order, dependencies, mutation checks of probes | Read, Grep, Glob, Bash, Write | `d2` |
+| `speace-catalogue-scout` | Research on declared-open catalogues; proposes `CatalogSpec` entries with their terms | Read, Grep, Glob, Write, WebFetch, WebSearch | `d2` |
+
+**Mapping onto SIK.** A work agent is an `associative` node:
+- reading repositories and public documentation is `d0`;
+- running checks and writing a report on its own branch is `d1`;
+- opening a pull request or an issue is `d2` (`propose_to_cognition`);
+- merging, releasing, and changing `Self`, policies or profiles stay with the founder (governance, §4.4). No work agent reaches `d3`.
+
+**Enforcement (§4.0).** Work agents act on repositories, not inside a kernel, so the kernel cannot mediate them. Their limits rest on three things, none of which is the agent's own good behaviour alone:
+1. the rules they are given (operating rules `O1–O7` plus the SIK rules `R1–R7`);
+2. the tools they are given: the role that runs code has no web tools, and the role that reads the web cannot run code;
+3. repository settings the founder controls: `main` protected and changes only by pull request.
+
+**`SIK-I12` Work agents propose, they do not decide.** No work-agent role exceeds `d2`. Its tools stay inside the allow-list, and its rendered definition is identical to the kernel rules. Probe: [`tests/test_agent_roles.py`](../tests/test_agent_roles.py).
+
+Several agents do not form a federation. They coordinate through pull requests and reports that the founder reads. This is not an interconnection between `q_speace` instances under §6, and grants no trust between instances.
 
 ---
 

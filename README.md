@@ -16,6 +16,7 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Ecosystem map (*mappatura organismica IoT_speace*) | [`sik/ecosystem_map.py`](sik/ecosystem_map.py) | — |
 | Catalogue-only discovery bot | [`sik/discovery.py`](sik/discovery.py), [`transport/http_catalog.py`](transport/http_catalog.py) | `SIK-I9` |
 | Guide code for connected AI agents | [`sik/agent.py`](sik/agent.py), [`AGENTS.md`](AGENTS.md) | `SIK-I11` |
+| Persistent work agents (coordinator, auditor, catalogue scout) | [`sik/agent_roles.py`](sik/agent_roles.py), [`.claude/agents/`](.claude/agents/) | `SIK-I12` |
 | Kernel profiles and adapted variants | [`sik/profile.py`](sik/profile.py), [`profiles/`](profiles/) | `SIK-I10` |
 | Minimal MQTT 3.1.1 client (TLS, QoS 0) | [`transport/mqtt_min.py`](transport/mqtt_min.py) | `SIK-I0` |
 | Runtime egress guard (whole process) | [`transport/egress.py`](transport/egress.py) | `SIK-I0` |
@@ -31,6 +32,19 @@ Python 3.10+, no required dependencies. Optional: `cryptography` for Ed25519 fou
 python -m unittest discover -s tests -t . -v   # all invariant probes
 python examples/q_speace_cell.py               # derive an adapted profile, build its kernel, read the agent guide
 ```
+
+## Work agents
+
+Three Claude Code subagents help run the programme. Each reads, checks and proposes through pull requests; none merges, releases, or changes `Self`, policies or profiles (charter §16):
+- `speace-coordinator`;
+- `speace-auditor`;
+- `speace-catalogue-scout`.
+
+To use them:
+- **On demand:** open this repository in Claude Code and ask, for example, "use the speace-auditor agent on the latest commit".
+- **On a schedule:** create a cloud task whose prompt names the agent.
+
+Before scheduling them, protect `main` on GitHub so that changes arrive only through pull requests.
 
 ## Using SIK in a sibling project (`q_speace`, …)
 
