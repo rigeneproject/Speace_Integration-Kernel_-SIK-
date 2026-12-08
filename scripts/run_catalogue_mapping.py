@@ -29,10 +29,12 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import hashlib
+import http.client
 import json
 import os
 import sys
 import time
+import urllib.error
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -46,9 +48,10 @@ if str(REPO_ROOT) not in sys.path:
 from sik import SPEACE_CELL_V0_3, DiscoveryBot  # noqa: E402
 from sik.canonical import sha256_canonical  # noqa: E402
 from sik.discovery import PARSERS, STARTING_CATALOGS, TERMS_PHRASES, CatalogSpec  # noqa: E402
-from transport.egress import EgressGuard  # noqa: E402
+from sik.registry import RegistryError  # noqa: E402
+from transport.egress import EgressDenied, EgressGuard  # noqa: E402
 from transport.http_catalog import CatalogFetcher  # noqa: E402
-from transport.terms import fetch_terms  # noqa: E402
+from transport.terms import TermsError, fetch_terms  # noqa: E402
 
 GRID = 0.05  # degrees; about 5 km, coarse enough not to locate a single household
 FIXTURE_TERMS = b"fixture run: no terms page fetched\n"
@@ -187,6 +190,73 @@ def write_report(out: Path, s: Dict[str, Any]) -> None:
     (out / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def classify_failure(exc: BaseException) -> Dict[str, Any]:
+    """Name the layer that failed, so a failed run says whether to fix the proxy, the server side
+    or SIK itself. Never includes response bodies; messages are truncated."""
+    inner = exc
+    if isinstance(exc, urllib.error.URLError) and not isinstance(exc, urllib.error.HTTPError) \
+            and isinstance(exc.reason, BaseException):
+        inner = exc.reason  # urllib wraps the real cause
+    msg = str(inner)[:300]
+    out: Dict[str, Any] = {"type": type(inner).__name__, "message": msg}
+    if isinstance(inner, EgressDenied):
+        out["cause"] = "egress-guard"  # SIK refused the contact itself
+    elif isinstance(inner, TermsError):
+        out["cause"] = "terms"  # page reached, but wording missing, too big, or redirected off-host
+    elif isinstance(inner, RegistryError):
+        out["cause"] = "registry"
+    elif isinstance(inner, urllib.error.HTTPError):
+        out.update(cause="server-http-status", http_status=inner.code)
+        if inner.headers and inner.headers.get("Retry-After"):
+            out["retry_after"] = str(inner.headers.get("Retry-After"))[:40]
+    elif isinstance(inner, OSError) and msg.startswith("Tunnel connection failed"):
+        out["cause"] = "proxy-refused-tunnel"  # the egress proxy, not the catalogue, said no
+        parts = msg.split(":", 1)[1].split() if ":" in msg else []
+        if parts and parts[0].isdigit():
+            out["proxy_status"] = int(parts[0])
+    elif isinstance(inner, (http.client.RemoteDisconnected, ConnectionResetError, ConnectionAbortedError)):
+        out["cause"] = "connection-closed"  # by the server or by the proxy: compare with the contacts
+    elif isinstance(inner, TimeoutError):
+        out["cause"] = "timeout"
+    elif isinstance(inner, (ValueError, http.client.HTTPException)):
+        out["cause"] = "bad-response"  # not JSON, too large, or not HTTP
+    else:
+        out["cause"] = "other"
+    return out
+
+
+def write_failure_report(out: Path, s: Dict[str, Any]) -> None:
+    err = s["error"]
+    hints = {
+        "proxy-refused-tunnel": "The egress proxy refused the CONNECT. The catalogue was never reached: the host must be allowed by the environment's proxy. Retrying will not help.",
+        "server-http-status": "The catalogue answered with an HTTP error status. Retry later (see Retry-After if present).",
+        "connection-closed": "The connection was closed without a response. If the tunnel was allowed in the contacts, the server or proxy dropped it (often a slow query).",
+        "timeout": "No response in time. Consider a lighter query.",
+        "terms": "The terms page did not pass the check. Nothing was registered.",
+        "egress-guard": "SIK's own guard refused a contact. Check the registry and the proxy setting.",
+    }
+    lines = [
+        f"# Catalogue mapping run: {s['catalog_id']} — FAILED",
+        "",
+        f"- Mode: {s['mode']}; started {s['started_utc']}",
+        f"- Stage: {s['stage']}",
+        f"- Cause: `{err['cause']}` ({err['type']}: {err['message']})",
+        *([f"- HTTP status: {err['http_status']}"] if "http_status" in err else []),
+        *([f"- Proxy status: {err['proxy_status']}"] if "proxy_status" in err else []),
+        *([f"- Retry-After: {err['retry_after']}"] if "retry_after" in err else []),
+        f"- Terms snapshot: " + (f"`{s['licence']['snapshot_sha256']}`" if s["licence"]["snapshot_sha256"] else "none"),
+        f"- Ledger: {s['ledger']['entries']} entries, chain {'verified' if s['ledger']['chain_ok'] else 'BROKEN'}",
+        "",
+        hints.get(err["cause"], "See the error above."),
+        "",
+        "## Contacts",
+        "",
+        *[f"- `{json.dumps(c, sort_keys=True)}`" for c in s["contacts"]],
+        "",
+    ]
+    (out / "report.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--catalog", required=True, choices=sorted(STARTING_CATALOGS))
@@ -218,7 +288,17 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     responses: List[Any] = []
     proxy = None if (args.fixture or args.proxy == "none") else args.proxy
     extra = () if args.fixture else (spec.licence_url,)
-    with EgressGuard(kernel.registry, contacts, proxy=proxy, extra_urls=extra) as guard:
+    state: Dict[str, Any] = {"stage": "terms", "terms_sha": None}
+    guard = EgressGuard(kernel.registry, contacts, proxy=proxy, extra_urls=extra)
+    try:
+        run, bot = _run(args, spec, phrase, kernel, guard, contacts, responses, state, out, started, now)
+    except Exception as exc:  # report, then exit non-zero; KeyboardInterrupt still propagates
+        return _failed(args, spec, phrase, profile, kernel, guard, contacts, state, out, started, now, exc)
+    return _succeeded(args, spec, phrase, profile, kernel, guard, contacts, responses, state, out, started, run, bot)
+
+
+def _run(args, spec, phrase, kernel, guard, contacts, responses, state, out, started, now):
+    with guard:
         if args.fixture:
             terms, terms_sha = FIXTURE_TERMS, hashlib.sha256(FIXTURE_TERMS).hexdigest()
             saved = json.loads(args.fixture.read_text(encoding="utf-8"))
@@ -226,6 +306,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
             pages = list(saved["fixture_pages"]) if isinstance(saved, dict) and "fixture_pages" in saved else None
 
             def fetch(url: str) -> Any:
+                state["stage"] = f"catalogue page {len(responses) + 1}"
                 kernel.registry.check_url(url)  # same gate as the live fetcher
                 data = (pages.pop(0) if pages else {"value": []}) if pages is not None else saved
                 responses.append(data)
@@ -235,26 +316,58 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
             fetcher = CatalogFetcher(kernel.registry, contacts)
 
             def fetch(url: str) -> Any:
+                state["stage"] = f"catalogue page {len(responses) + 1}"
                 data = fetcher.get_json(url)
                 responses.append(data)
                 return data
 
+        state["terms_sha"] = terms_sha
         (out / "licence_snapshot.html").write_bytes(terms)
+        state["stage"] = "register"
         kernel.register(spec.node(terms_sha, started), now)
         bot = MappingBot(kernel, fetch, {spec.catalog_id: spec}, max_proposals=args.max_proposals)
         run = bot.run(now)
+    return run, bot
 
-    run["personal_withheld"] = bot.personal_withheld
+
+def _ledger_info(kernel) -> Dict[str, Any]:
     entries = kernel.ledger.entries()
+    return {"entries": len(entries), "chain_ok": kernel.ledger.verify_chain(),
+            "head": entries[-1]["entry_hash"] if entries else ""}
+
+
+def _failed(args, spec, phrase, profile, kernel, guard, contacts, state, out, started, now, exc) -> Dict[str, Any]:
+    error = classify_failure(exc)
+    try:  # the failure itself goes on the record, unless the ledger is what failed
+        kernel.note("discovery_run_failed", {"catalog_id": spec.catalog_id, "stage": state["stage"], **error}, now)
+    except Exception:
+        pass
     summary = {
+        "status": "failed", "stage": state["stage"], "error": error,
         "mode": "fixture" if args.fixture else "live",
         "catalog_id": spec.catalog_id, "operator": spec.operator, "started_utc": started,
         "profile_id": profile.profile_id, "profile_sha256": profile.sha256(), "policy_hash": profile.policy.policy_hash(),
-        "licence": {"name": spec.licence_name, "url": spec.licence_url, "snapshot_sha256": terms_sha, "phrase": phrase},
+        "licence": {"name": spec.licence_name, "url": spec.licence_url, "snapshot_sha256": state["terms_sha"], "phrase": phrase},
+        "queries": list(spec.queries), "proxy_used": guard.proxy is not None, "contacts": contacts,
+        "ledger": _ledger_info(kernel),
+    }
+    summary["summary_sha256"] = sha256_canonical(summary)
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    write_failure_report(out, summary)
+    return summary
+
+
+def _succeeded(args, spec, phrase, profile, kernel, guard, contacts, responses, state, out, started, run, bot) -> Dict[str, Any]:
+    run["personal_withheld"] = bot.personal_withheld
+    summary = {
+        "status": "ok",
+        "mode": "fixture" if args.fixture else "live",
+        "catalog_id": spec.catalog_id, "operator": spec.operator, "started_utc": started,
+        "profile_id": profile.profile_id, "profile_sha256": profile.sha256(), "policy_hash": profile.policy.policy_hash(),
+        "licence": {"name": spec.licence_name, "url": spec.licence_url, "snapshot_sha256": state["terms_sha"], "phrase": phrase},
         "queries": list(spec.queries), "proxy_used": guard.proxy is not None,
         "contacts": contacts, "aggregate": aggregate(spec, responses), "discovery": run,
-        "ledger": {"entries": len(entries), "chain_ok": kernel.ledger.verify_chain(),
-                   "head": entries[-1]["entry_hash"] if entries else ""},
+        "ledger": _ledger_info(kernel),
     }
     summary["summary_sha256"] = sha256_canonical(summary)
     (out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
@@ -264,5 +377,9 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     s = main()
+    if s["status"] != "ok":
+        e = s["error"]
+        print(f"{s['catalog_id']}: FAILED at {s['stage']}: {e['cause']} ({e['type']}: {e['message']})", file=sys.stderr)
+        sys.exit(2)
     print(f"{s['catalog_id']}: {s['aggregate']['entries']} entries, {len(s['discovery']['proposals'])} proposals; "
           f"ledger chain {'ok' if s['ledger']['chain_ok'] else 'BROKEN'}")

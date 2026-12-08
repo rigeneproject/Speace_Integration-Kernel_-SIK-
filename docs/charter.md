@@ -621,3 +621,28 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 - Mapping runs now derive from v0.3.
 
 *Probes.* `tests/test_hamburg_sensorthings.py`.
+
+**Failed mapping runs (2026-12-08).** Two failed live runs on MUSE left no `summary.json`: openSenseMap returned HTTP 503, and Hamburg's connection closed without a response. So nobody could tell whether the VM's egress proxy or the catalogue had refused.
+
+A failed run now writes `summary.json` with `status: "failed"`, plus a short `report.md`. Both record:
+- the stage that failed: terms page, registration, or catalogue page N;
+- the exception type and its message, truncated to 300 characters, never the response body;
+- the contacts made up to that point.
+
+The ledger gets a `discovery_run_failed` note, and the script exits with code 2.
+
+The failing layer is named with a `cause` value:
+
+| `cause` | Meaning |
+| --- | --- |
+| `proxy-refused-tunnel` | The proxy refused the CONNECT, so the catalogue was never reached. The environment must allow the host; retrying does not help. |
+| `server-http-status` | The catalogue answered with an HTTP status; `Retry-After` is recorded if present. |
+| `connection-closed` | The connection closed without a response. |
+| `timeout` | No response in time. |
+| `terms` | The terms page failed the check; nothing was registered. |
+| `egress-guard` | SIK's own guard refused the contact. |
+| `registry` | The registry refused the request. |
+| `bad-response` | The response was not JSON, too large, or not HTTP. |
+| `other` | Anything else. |
+
+Successful runs now carry `status: "ok"`. Probes: `tests/test_mapping_failures.py`.
