@@ -588,3 +588,9 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 - openSenseMap is being rewritten in `openSenseMap/openSenseMap`. That rewrite still defaults to the legacy host `api.opensensemap.org`.
 - The catalogue scout checks these sources for API, format or licence changes each run.
 - A mapping run sets `parser_drift` when the catalogue returns data that the parser cannot read.
+
+**Sensor.Community licence confirmed (founder, 2026-12-07).**
+- The footer of https://sensor.community/en/ links "DB Contents License" to https://opendatacommons.org/licenses/dbcl/1-0/.
+- `cat-sensor-community` is now `DbCL-1.0 (stated by operator)`.
+- `TERMS_PHRASES` holds the licence URL `opendatacommons.org/licenses/dbcl/1-0`, so mapping runs need no `--phrase`.
+- Each run still re-fetches the page and refuses the snapshot if that link disappears.
