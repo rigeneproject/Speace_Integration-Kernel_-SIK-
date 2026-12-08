@@ -570,7 +570,7 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 
 **Mapping runs** (`scripts/run_catalogue_mapping.py`):
 - One proposal-only pass per catalogue and bounding box.
-- It uses a profile derived from the current root profile (`SPEACE_CELL_V0_3` since the Hamburg entry) and an ephemeral root key, which is never stored, so nothing can be adopted from a run.
+- It uses a profile derived from the current root profile (`SPEACE_CELL_V0_4` since the Fintraffic entry) and an ephemeral root key, which is never stored, so nothing can be adopted from a run.
 - It writes `ledger.jsonl`, `licence_snapshot.html`, `summary.json` and `report.md`.
 - Raw responses are never written.
 - Possibly-personal entries (openSenseMap indoor/mobile boxes, Sensor.Community indoor sensors) are counted only. They are dropped before ranking, so their ids reach neither the proposals nor the ledger.
@@ -646,3 +646,30 @@ The failing layer is named with a `cause` value:
 | `other` | Anything else. |
 
 Successful runs now carry `status: "ok"`. Probes: `tests/test_mapping_failures.py`.
+
+**Fintraffic Digitraffic road weather stations (2026-12-08).**
+
+`cat-fintraffic-weather` reads the station list at `https://tie.digitraffic.fi/api/weather/v2/stations`:
+- The v1 endpoint is removed after 2027-04-13.
+- Parser `digitraffic_geojson` reads the GeoJSON FeatureCollection. It keeps only stations in collection (`collectionStatus` "GATHERING"), and only integer ids, because ids are put into a URL.
+- Stations describe road infrastructure, not people, so entries are not flagged as personal.
+
+*Licence.*
+- All Fintraffic open data is CC BY 4.0, stated on `https://www.digitraffic.fi/en/terms-of-service/`, not on the road-traffic page.
+- The expected terms wording is the required attribution string itself: "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY".
+
+*Transport changes, needed because the operator requires compression.*
+- `CatalogFetcher` now sends `Accept-Encoding: gzip`. It decodes gzip with the size cap applied *after* decompression, so a compression bomb is refused. It refuses any other content encoding.
+- Catalogues may ask for extra request headers through `CatalogSpec.request_headers`. Allowed names are listed in `ALLOWED_EXTRA_HEADERS` (today only `Digitraffic-User`), and values must be plain tokens, so a header can never carry personal data or credentials.
+- Fintraffic gets `Digitraffic-User: SIK-discovery`.
+
+*Root profile v0.4.* `SPEACE_CELL_V0_4` is v0.3 plus this catalogue, and is a new root for the same reason as v0.3.
+
+*Not included in this step:*
+- **Weathercams:** the founder has not yet decided whether official camera metadata counts as personal.
+- **DGT Spain:** its "CC BY" label conflicts with the linked legal notice.
+- **TfNSW:** it needs an API key, and SIK has no secret handling.
+- **Helium, Streamr:** no data licence was found.
+- **CommonGrid:** ODbL, confirmed. It is static context, left for later.
+
+*Probes.* `tests/test_fintraffic_weather.py`.

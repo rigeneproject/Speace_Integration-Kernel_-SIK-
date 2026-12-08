@@ -50,6 +50,9 @@ class CatalogSpec:
     # Paged catalogues (OGC SensorThings `@iot.nextLink`): how many pages one run may read. A next
     # link is followed only if it stays under `endpoint`; 1 means the first page only.
     max_pages: int = 1
+    # Request headers the operator asks for (see transport/http_catalog.ALLOWED_EXTRA_HEADERS):
+    # names from an allowlist, plain token values, never personal data or credentials.
+    request_headers: Tuple[Tuple[str, str], ...] = ()
 
     def node(self, snapshot_sha256: str, retrieved: str) -> Node:
         """The registry entry for the catalogue itself: declared-open (P1), terms on record."""
@@ -151,6 +154,28 @@ def parse_ogc_sensorthings(spec: CatalogSpec, data: Any) -> List[Dict[str, Any]]
     return out
 
 
+def parse_digitraffic_geojson(spec: CatalogSpec, data: Any) -> List[Dict[str, Any]]:
+    """Fintraffic Digitraffic station lists: a GeoJSON FeatureCollection with integer `id`s.
+
+    Only stations the operator reports as in collection (`collectionStatus` "GATHERING") become
+    entries; the rest are listed infrastructure that produces no data. Road weather stations
+    describe infrastructure, not people, so entries are not flagged as personal.
+    """
+    out = []
+    features = data.get("features") if isinstance(data, dict) and data.get("type") == "FeatureCollection" else None
+    for f in features if isinstance(features, list) else []:
+        if not isinstance(f, dict):
+            continue
+        sid, props = f.get("id"), f.get("properties") or {}
+        if isinstance(sid, bool) or not isinstance(sid, int) or sid < 0:
+            continue  # ids go into a URL: integers only
+        if not isinstance(props, dict) or props.get("collectionStatus") != "GATHERING":
+            continue
+        path = spec.queries[0].split("?", 1)[0].rstrip("/") if spec.queries else ""
+        out.append(_cand(spec, sid, props.get("name", ""), f'{spec.endpoint.rstrip("/")}{path}/{sid}', f))
+    return out
+
+
 def next_page(spec: CatalogSpec, data: Any) -> Optional[str]:
     """The `@iot.nextLink` of a SensorThings page, if it stays under the catalogue endpoint."""
     link = data.get("@iot.nextLink") if isinstance(data, dict) else None
@@ -165,6 +190,7 @@ PARSERS: Dict[str, Callable[[CatalogSpec, Any], List[Dict[str, Any]]]] = {
     "sensor_community": parse_sensor_community,
     "wot_directory": parse_wot_directory,
     "ogc_sensorthings": parse_ogc_sensorthings,
+    "digitraffic_geojson": parse_digitraffic_geojson,
 }
 
 
@@ -376,6 +402,18 @@ STARTING_CATALOGS: Dict[str, CatalogSpec] = {
         data_classes=("mobility", "energy"),
         max_pages=20,
     ),
+    # Fintraffic Digitraffic road weather stations (Finland). CC BY 4.0 for all Fintraffic open data,
+    # stated on the terms-of-service page with the required attribution string. v2 station list
+    # (v1 is removed after 2027-04-13). The operator requires gzip and recommends `Digitraffic-User`,
+    # which must carry no personal data. Cameras are deliberately not included (founder decision pending).
+    "cat-fintraffic-weather": CatalogSpec(
+        "cat-fintraffic-weather", "https://tie.digitraffic.fi", "Fintraffic (Digitraffic)",
+        "CC-BY-4.0 (stated by operator; attribution: Source: Fintraffic / digitraffic.fi, license CC 4.0 BY)",
+        "https://www.digitraffic.fi/en/terms-of-service/",
+        "digitraffic_geojson", ("/api/weather/v2/stations",),
+        data_classes=("environmental", "road-weather"),
+        request_headers=(("Digitraffic-User", "SIK-discovery"),),
+    ),
 }
 
 # Wording each terms page must contain for `transport.terms.fetch_terms` to accept the snapshot.
@@ -385,6 +423,7 @@ TERMS_PHRASES: Dict[str, Optional[str]] = {
     "cat-opensensemap": "Public Domain Dedication and License",
     "cat-sensor-community": "opendatacommons.org/licenses/dbcl/1-0",
     "cat-hamburg-e-charging": "govdata.de/dl-de/by-2-0",
+    "cat-fintraffic-weather": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
 }
 
 # Upstream sources to watch for API, response-format or terms changes before each run (charter §18).
@@ -403,5 +442,11 @@ CATALOG_UPSTREAMS: Dict[str, Tuple[str, ...]] = {
         "https://suche.transparenz.hamburg.de/dataset/elektro-ladestandorte-hamburg40",
         "https://metaver.de/trefferanzeige?docuuid=07302A1A-3250-4F0F-9F6E-96C508288D03",
         "https://metaver.de/trefferanzeige?docuuid=19A339AE-FD6E-4551-9AD7-F9624C8A55FF",
+    ),
+    "cat-fintraffic-weather": (
+        "https://www.digitraffic.fi/en/terms-of-service/",
+        "https://www.digitraffic.fi/en/road-traffic/",
+        "https://www.digitraffic.fi/en/support/instructions/",
+        "https://tie.digitraffic.fi/swagger/",
     ),
 }

@@ -32,7 +32,7 @@ def fake_terms(url, phrase, contact_log=None, **kw):
 
 def failing_fetcher(exc):
     class Fetcher:
-        def __init__(self, registry, contacts):
+        def __init__(self, registry, contacts, **kw):
             self.registry = registry
 
         def get_json(self, url):
