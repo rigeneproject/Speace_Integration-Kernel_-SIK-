@@ -209,3 +209,10 @@ SPEACE_CELL_V0_3 = replace(
     profile_id="speace-cell-v0.3",
     catalogs=SPEACE_CELL_V0_2.catalogs + ("cat-hamburg-e-charging",),
 )
+
+# Root profile v0.4: v0.3 plus Fintraffic road weather stations. New root for the same reason as v0.3.
+SPEACE_CELL_V0_4 = replace(
+    SPEACE_CELL_V0_3,
+    profile_id="speace-cell-v0.4",
+    catalogs=SPEACE_CELL_V0_3.catalogs + ("cat-fintraffic-weather",),
+)

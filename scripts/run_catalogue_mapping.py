@@ -6,7 +6,7 @@
 
 What a run does, in order:
 
-1. derives a mapping profile from `SPEACE_CELL_V0_3` (only this catalogue) and builds a kernel
+1. derives a mapping profile from `SPEACE_CELL_V0_4` (only this catalogue) and builds a kernel
    with an *ephemeral* root key: the run can propose, it can never adopt or admit anything;
 2. activates the egress guard (proxy-aware: `--proxy env` by default, so `HTTPS_PROXY` is honoured
    and the CONNECT target is checked) with the terms page as the only extra destination;
@@ -45,7 +45,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from sik import SPEACE_CELL_V0_3, DiscoveryBot  # noqa: E402
+from sik import SPEACE_CELL_V0_4, DiscoveryBot  # noqa: E402
 from sik.canonical import sha256_canonical  # noqa: E402
 from sik.discovery import PARSERS, STARTING_CATALOGS, TERMS_PHRASES, CatalogSpec  # noqa: E402
 from sik.registry import RegistryError  # noqa: E402
@@ -97,6 +97,7 @@ def queries_for(spec: CatalogSpec, bbox: Optional[Tuple[float, float, float, flo
             else:
                 out.append(q + ("&" if "?" in q else "?") + "$filter=" + quote(geo))
         return tuple(out)
+    # digitraffic_geojson: the station list has no spatial filter; one request covers Finland.
     raise SystemExit(f"--bbox is not supported for parser {spec.parser}")
 
 
@@ -109,6 +110,8 @@ def position(spec: CatalogSpec, raw: Any) -> Optional[Tuple[float, float]]:
             lon, lat = raw["location"]["longitude"], raw["location"]["latitude"]
         elif spec.parser == "ogc_sensorthings":
             lon, lat = raw["Locations"][0]["location"]["coordinates"][:2]
+        elif spec.parser == "digitraffic_geojson":
+            lon, lat = raw["geometry"]["coordinates"][:2]
         else:
             return None
         return float(lon), float(lat)
@@ -141,7 +144,8 @@ def aggregate(spec: CatalogSpec, responses: List[Any]) -> Dict[str, Any]:
                 lon, lat = pos
                 grid[f"{(lat // GRID) * GRID:.2f},{(lon // GRID) * GRID:.2f}"] += 1
             phen.update(set(phenomena(spec, cand["raw"])))
-    nonempty = any((isinstance(d, list) and d) or (isinstance(d, dict) and d.get("value")) for d in responses)
+    nonempty = any((isinstance(d, list) and d) or (isinstance(d, dict) and (d.get("value") or d.get("features")))
+                   for d in responses)
     return {"entries": total, "personal_flagged": personal, "parser_drift": nonempty and total == 0,
             "grid_cells": dict(sorted(grid.items())), "phenomena": dict(phen.most_common(20))}
 
@@ -277,7 +281,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         raise SystemExit(f"no confirmed licence wording for {args.catalog}; check its terms page and pass --phrase")
     out.mkdir(parents=True, exist_ok=True)
 
-    profile = SPEACE_CELL_V0_3.derive(f"{args.catalog}-mapping", "speace-mapping",
+    profile = SPEACE_CELL_V0_4.derive(f"{args.catalog}-mapping", "speace-mapping",
                                       catalogs=(args.catalog,), max_proposals=args.max_proposals)
     now = int(time.time())
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -313,7 +317,7 @@ def _run(args, spec, phrase, kernel, guard, contacts, responses, state, out, sta
                 return data
         else:
             terms, terms_sha = fetch_terms(spec.licence_url, phrase, contact_log=contacts)
-            fetcher = CatalogFetcher(kernel.registry, contacts)
+            fetcher = CatalogFetcher(kernel.registry, contacts, extra_headers=dict(spec.request_headers))
 
             def fetch(url: str) -> Any:
                 state["stage"] = f"catalogue page {len(responses) + 1}"
