@@ -8,13 +8,13 @@ from .ecosystem_map import build_map, to_mermaid
 from .kernel import Kernel, SIKError
 from .ledger import Ledger
 from .policy import DEFAULT_MATRIX, RESOURCES, Cell, TrustPolicy
-from .profile import SPEACE_CELL_V0_1, SPEACE_CELL_V0_2, KernelProfile, ProfileError
+from .profile import SPEACE_CELL_V0_1, SPEACE_CELL_V0_2, SPEACE_CELL_V0_3, KernelProfile, ProfileError
 from .registry import NodeRegistry, RegistryError
 from .types import Capability, Function, Node, NodeStatus, Provenance, SelfRecord
 
 __all__ = [
     "AGENT_RULES", "AgentHandle", "CatalogSpec", "DiscoveryBot", "KernelProfile", "ProfileError",
-    "SPEACE_CELL_V0_1", "SPEACE_CELL_V0_2", "STARTING_CATALOGS", "build_map", "to_mermaid",
+    "SPEACE_CELL_V0_1", "SPEACE_CELL_V0_2", "SPEACE_CELL_V0_3", "STARTING_CATALOGS", "build_map", "to_mermaid",
     "BeliefChannel", "BeliefStore", "Capability", "Cell", "DEFAULT_MATRIX", "Function", "Kernel",
     "Ledger", "Node", "NodeRegistry", "NodeStatus", "Provenance", "RESOURCES", "RegistryError",
     "SIKError", "SelfRecord", "TrustPolicy", "kl_divergence", "sign", "verify",

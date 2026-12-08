@@ -201,3 +201,11 @@ SPEACE_CELL_V0_2 = replace(
     profile_id="speace-cell-v0.2",
     policy=replace(SPEACE_CELL_V0_1.policy, anomaly_window=30 * 86_400),
 )
+
+# Root profile v0.3 (charter §18): v0.2 plus the Hamburg EV-charging catalogue. Adding a catalogue is
+# a loosening (SIK-I10), so this is a new root; v0.2 and its hash are unchanged.
+SPEACE_CELL_V0_3 = replace(
+    SPEACE_CELL_V0_2,
+    profile_id="speace-cell-v0.3",
+    catalogs=SPEACE_CELL_V0_2.catalogs + ("cat-hamburg-e-charging",),
+)

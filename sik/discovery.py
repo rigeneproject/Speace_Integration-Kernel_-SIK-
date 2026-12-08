@@ -47,6 +47,9 @@ class CatalogSpec:
     parser: str  # key into PARSERS
     queries: Tuple[str, ...]  # paths (with query strings) appended to `endpoint`
     data_classes: Tuple[str, ...] = ("environmental",)
+    # Paged catalogues (OGC SensorThings `@iot.nextLink`): how many pages one run may read. A next
+    # link is followed only if it stays under `endpoint`; 1 means the first page only.
+    max_pages: int = 1
 
     def node(self, snapshot_sha256: str, retrieved: str) -> Node:
         """The registry entry for the catalogue itself: declared-open (P1), terms on record."""
@@ -122,10 +125,46 @@ def parse_wot_directory(spec: CatalogSpec, data: Any) -> List[Dict[str, Any]]:
     return out
 
 
+PRIVATE_HINTS = ("privat", "private", "wallbox", "home")
+
+
+def parse_ogc_sensorthings(spec: CatalogSpec, data: Any) -> List[Dict[str, Any]]:
+    """OGC SensorThings API (v1.0/v1.1) `Things` collection: `{"value": [...], "@iot.nextLink": ...}`.
+
+    The catalogue operator publishes each Thing for reuse under the catalogue's licence, so entries
+    are P0 and reached through the catalogue (`/Things(<id>)`). Things whose name or properties
+    suggest a private installation are flagged as possibly personal.
+    """
+    out = []
+    things = data.get("value") if isinstance(data, dict) else None
+    for thing in things if isinstance(things, list) else []:
+        if not isinstance(thing, dict) or "@iot.id" not in thing:
+            continue
+        tid = thing["@iot.id"]
+        if not isinstance(tid, (int, str)) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,64}", str(tid)):
+            continue  # ids are interpolated into a URL: accept only plain tokens
+        ref = str(tid) if isinstance(tid, int) else "'" + str(tid) + "'"
+        text = (str(thing.get("name", "")) + " " + str(thing.get("description", "")) + " "
+                + str(thing.get("properties") or "")).lower()
+        out.append(_cand(spec, tid, thing.get("name", ""), f'{spec.endpoint.rstrip("/")}/Things({ref})', thing,
+                         personal=any(h in text for h in PRIVATE_HINTS)))
+    return out
+
+
+def next_page(spec: CatalogSpec, data: Any) -> Optional[str]:
+    """The `@iot.nextLink` of a SensorThings page, if it stays under the catalogue endpoint."""
+    link = data.get("@iot.nextLink") if isinstance(data, dict) else None
+    base = spec.endpoint.rstrip("/")
+    if isinstance(link, str) and link.startswith(base) and link[len(base):][:1] in ("/", "?"):
+        return link
+    return None
+
+
 PARSERS: Dict[str, Callable[[CatalogSpec, Any], List[Dict[str, Any]]]] = {
     "opensensemap": parse_opensensemap,
     "sensor_community": parse_sensor_community,
     "wot_directory": parse_wot_directory,
+    "ogc_sensorthings": parse_ogc_sensorthings,
 }
 
 
@@ -216,15 +255,13 @@ class DiscoveryBot:
                 skipped_catalogs[cid] = "catalogue revoked, below P1, or endpoint differs from registry"
                 continue
             for q in spec.queries:
-                data = self.fetch(spec.endpoint.rstrip("/") + q)
-                for cand in PARSERS[spec.parser](spec, data):
-                    reason = screen(cand, spec)
-                    if reason is None and cand["endpoint"] in known:
-                        reason = "already registered"
-                    if reason:
-                        rejected[reason] = rejected.get(reason, 0) + 1
-                        continue
-                    survivors.append(cand)
+                url: Optional[str] = spec.endpoint.rstrip("/") + q
+                pages = 0
+                while url is not None and pages < max(1, spec.max_pages):
+                    data = self.fetch(url)
+                    pages += 1
+                    url = next_page(spec, data)
+                    survivors.extend(self._screen_page(spec, data, known, rejected))
 
         ranked = self.rank(survivors)[: self.max_proposals]
         self.pending = {}
@@ -240,6 +277,19 @@ class DiscoveryBot:
         }
         self.kernel.note("discovery_run", summary, now)
         return summary
+
+    @staticmethod
+    def _screen_page(spec: CatalogSpec, data: Any, known: set, rejected: Dict[str, int]) -> List[Dict[str, Any]]:
+        out = []
+        for cand in PARSERS[spec.parser](spec, data):
+            reason = screen(cand, spec)
+            if reason is None and cand["endpoint"] in known:
+                reason = "already registered"
+            if reason:
+                rejected[reason] = rejected.get(reason, 0) + 1
+                continue
+            out.append(cand)
+        return out
 
     def rank(self, cands: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Prefer entries that fill gaps in the ecosystem map; penalise personal data."""
@@ -309,6 +359,23 @@ STARTING_CATALOGS: Dict[str, CatalogSpec] = {
         "DbCL-1.0 (stated by operator)", "https://sensor.community/en/",
         "sensor_community", ("/airrohr/v1/filter/box=41.85,12.40,41.95,12.60",),
     ),
+    # Hamburg Urban Data Platform (OGC SensorThings v1.1, FROST server run by LGV). The licence is
+    # per dataset, so each dataset is its own catalogue entry (founder decision 3 of the scout report).
+    # This one: public EV charging sites, one Thing per site, one Datastream per charging point. The
+    # Things are selected through their Datastreams' `serviceName`, as in the operator's own links
+    # (MetaVer 07302A1A-3250-4F0F-9F6E-96C508288D03). Attribution required by DL-DE-BY-2.0:
+    # "Freie und Hansestadt Hamburg, Behörde für Wirtschaft und Innovation".
+    "cat-hamburg-e-charging": CatalogSpec(
+        "cat-hamburg-e-charging", "https://iot.hamburg.de/v1.1",
+        "Freie und Hansestadt Hamburg (BWAI; Urban Data Platform, LGV)",
+        "DL-DE-BY-2.0 (stated by operator; attribution: Freie und Hansestadt Hamburg, Behörde für Wirtschaft und Innovation)",
+        "https://suche.transparenz.hamburg.de/dataset/elektro-ladestandorte-hamburg40",
+        "ogc_sensorthings",
+        ("/Things?$filter=Datastreams/properties/serviceName%20eq%20%27HH_STA_E-Ladestationen%27"
+         "&$expand=Locations,Datastreams($expand=ObservedProperty)&$top=100",),
+        data_classes=("mobility", "energy"),
+        max_pages=20,
+    ),
 }
 
 # Wording each terms page must contain for `transport.terms.fetch_terms` to accept the snapshot.
@@ -317,6 +384,7 @@ STARTING_CATALOGS: Dict[str, CatalogSpec] = {
 TERMS_PHRASES: Dict[str, Optional[str]] = {
     "cat-opensensemap": "Public Domain Dedication and License",
     "cat-sensor-community": "opendatacommons.org/licenses/dbcl/1-0",
+    "cat-hamburg-e-charging": "govdata.de/dl-de/by-2-0",
 }
 
 # Upstream sources to watch for API, response-format or terms changes before each run (charter §18).
@@ -329,4 +397,11 @@ CATALOG_UPSTREAMS: Dict[str, Tuple[str, ...]] = {
         "https://docs.opensensemap.org/",
     ),
     "cat-sensor-community": ("https://github.com/opendata-stuttgart",),
+    # The dataset id ends in a version number (…hamburg40): a new version means a new terms URL,
+    # and the old page may disappear, which makes the terms snapshot fail closed.
+    "cat-hamburg-e-charging": (
+        "https://suche.transparenz.hamburg.de/dataset/elektro-ladestandorte-hamburg40",
+        "https://metaver.de/trefferanzeige?docuuid=07302A1A-3250-4F0F-9F6E-96C508288D03",
+        "https://metaver.de/trefferanzeige?docuuid=19A339AE-FD6E-4551-9AD7-F9624C8A55FF",
+    ),
 }

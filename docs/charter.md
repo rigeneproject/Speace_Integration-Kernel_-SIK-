@@ -570,7 +570,7 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 
 **Mapping runs** (`scripts/run_catalogue_mapping.py`):
 - One proposal-only pass per catalogue and bounding box.
-- It uses a profile derived from `SPEACE_CELL_V0_2` and an ephemeral root key, which is never stored, so nothing can be adopted from a run.
+- It uses a profile derived from the current root profile (`SPEACE_CELL_V0_3` since the Hamburg entry) and an ephemeral root key, which is never stored, so nothing can be adopted from a run.
 - It writes `ledger.jsonl`, `licence_snapshot.html`, `summary.json` and `report.md`.
 - Raw responses are never written.
 - Possibly-personal entries (openSenseMap indoor/mobile boxes, Sensor.Community indoor sensors) are counted only. They are dropped before ranking, so their ids reach neither the proposals nor the ledger.
@@ -594,3 +594,30 @@ The first hosted run (a SIK node on muse.ai against openSenseMap, 2026-12-07) ne
 - `cat-sensor-community` is now `DbCL-1.0 (stated by operator)`.
 - `TERMS_PHRASES` holds the licence URL `opendatacommons.org/licenses/dbcl/1-0`, so mapping runs need no `--phrase`.
 - Each run still re-fetches the page and refuses the snapshot if that link disappears.
+
+**Hamburg EV-charging catalogue and OGC SensorThings (2026-12-08).**
+
+*Parser.* `ogc_sensorthings` reads a SensorThings `Things` collection (`{"value": [...]}`):
+- each Thing is a P0 entry reached through the catalogue at `/Things(<id>)`;
+- ids that are not plain tokens are dropped, because they are put into a URL;
+- Things whose name or properties suggest a private installation are flagged as possibly personal.
+
+*Paging.* `CatalogSpec.max_pages` (default 1) lets `DiscoveryBot` follow `@iot.nextLink`:
+- only while the link stays under the catalogue endpoint;
+- for at most that many pages per query.
+
+*Catalogue entry.* `cat-hamburg-e-charging` covers public EV-charging sites from the Hamburg Urban Data Platform (`https://iot.hamburg.de/v1.1`, FROST server run by LGV):
+- Things are selected through their Datastreams' `serviceName` `HH_STA_E-Ladestationen`, as in the operator's own links;
+- licence: DL-DE-BY-2.0 per dataset, stated in static HTML on `https://suche.transparenz.hamburg.de/dataset/elektro-ladestandorte-hamburg40`;
+- terms wording: `govdata.de/dl-de/by-2-0`;
+- required attribution: "Freie und Hansestadt Hamburg, Behörde für Wirtschaft und Innovation";
+- one entry per dataset, per the scout report's default.
+
+*Dataset version.* The dataset id carries a version number (`…hamburg40`). When Hamburg publishes a new version, the old page may go away. The terms snapshot then fails closed until the entry is updated. `CATALOG_UPSTREAMS` lists the page and its MetaVer records so the scout can catch this.
+
+*Root profile v0.3.* `SPEACE_CELL_V0_3` (`profiles/speace-cell-v0.3.json`) is a new root profile: v0.2 plus this catalogue.
+- Adding a catalogue is a loosening (SIK-I10), so it cannot be derived from v0.2.
+- v0.2 and its hash are unchanged.
+- Mapping runs now derive from v0.3.
+
+*Probes.* `tests/test_hamburg_sensorthings.py`.

@@ -6,7 +6,7 @@
 
 What a run does, in order:
 
-1. derives a mapping profile from `SPEACE_CELL_V0_2` (only this catalogue) and builds a kernel
+1. derives a mapping profile from `SPEACE_CELL_V0_3` (only this catalogue) and builds a kernel
    with an *ephemeral* root key: the run can propose, it can never adopt or admit anything;
 2. activates the egress guard (proxy-aware: `--proxy env` by default, so `HTTPS_PROXY` is honoured
    and the CONNECT target is checked) with the terms page as the only extra destination;
@@ -36,13 +36,14 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from sik import SPEACE_CELL_V0_2, DiscoveryBot  # noqa: E402
+from sik import SPEACE_CELL_V0_3, DiscoveryBot  # noqa: E402
 from sik.canonical import sha256_canonical  # noqa: E402
 from sik.discovery import PARSERS, STARTING_CATALOGS, TERMS_PHRASES, CatalogSpec  # noqa: E402
 from transport.egress import EgressGuard  # noqa: E402
@@ -80,6 +81,19 @@ def queries_for(spec: CatalogSpec, bbox: Optional[Tuple[float, float, float, flo
         return (f"/boxes?bbox={w},{s},{e},{n}&format=json",)
     if spec.parser == "sensor_community":
         return (f"/airrohr/v1/filter/box={s},{w},{n},{e}",)
+    if spec.parser == "ogc_sensorthings":
+        # Keep the catalogue's own selection ($filter on the dataset) and add a spatial clause.
+        poly = f"POLYGON(({w} {s},{e} {s},{e} {n},{w} {n},{w} {s}))"
+        geo = f"st_within(Locations/location,geography'{poly}')"
+        out = []
+        for q in spec.queries:
+            if "$filter=" in q:
+                head, _, rest = q.partition("$filter=")
+                flt, amp, tail = rest.partition("&")
+                out.append(f"{head}$filter={quote('(')}{flt}{quote(') and ')}{quote(geo)}{amp}{tail}")
+            else:
+                out.append(q + ("&" if "?" in q else "?") + "$filter=" + quote(geo))
+        return tuple(out)
     raise SystemExit(f"--bbox is not supported for parser {spec.parser}")
 
 
@@ -90,6 +104,8 @@ def position(spec: CatalogSpec, raw: Any) -> Optional[Tuple[float, float]]:
             lon, lat = raw["currentLocation"]["coordinates"][:2]
         elif spec.parser == "sensor_community":
             lon, lat = raw["location"]["longitude"], raw["location"]["latitude"]
+        elif spec.parser == "ogc_sensorthings":
+            lon, lat = raw["Locations"][0]["location"]["coordinates"][:2]
         else:
             return None
         return float(lon), float(lat)
@@ -102,6 +118,9 @@ def phenomena(spec: CatalogSpec, raw: Any) -> List[str]:
         return [str(s.get("title", "?")) for s in raw.get("sensors") or [] if isinstance(s, dict)]
     if spec.parser == "sensor_community":
         return [str(v.get("value_type", "?")) for v in raw.get("sensordatavalues") or [] if isinstance(v, dict)]
+    if spec.parser == "ogc_sensorthings":
+        return [str((d.get("ObservedProperty") or {}).get("name") or d.get("name", "?"))
+                for d in raw.get("Datastreams") or [] if isinstance(d, dict)]
     return []
 
 
@@ -119,7 +138,7 @@ def aggregate(spec: CatalogSpec, responses: List[Any]) -> Dict[str, Any]:
                 lon, lat = pos
                 grid[f"{(lat // GRID) * GRID:.2f},{(lon // GRID) * GRID:.2f}"] += 1
             phen.update(set(phenomena(spec, cand["raw"])))
-    nonempty = any(isinstance(d, list) and d for d in responses)
+    nonempty = any((isinstance(d, list) and d) or (isinstance(d, dict) and d.get("value")) for d in responses)
     return {"entries": total, "personal_flagged": personal, "parser_drift": nonempty and total == 0,
             "grid_cells": dict(sorted(grid.items())), "phenomena": dict(phen.most_common(20))}
 
@@ -188,7 +207,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         raise SystemExit(f"no confirmed licence wording for {args.catalog}; check its terms page and pass --phrase")
     out.mkdir(parents=True, exist_ok=True)
 
-    profile = SPEACE_CELL_V0_2.derive(f"{args.catalog}-mapping", "speace-mapping",
+    profile = SPEACE_CELL_V0_3.derive(f"{args.catalog}-mapping", "speace-mapping",
                                       catalogs=(args.catalog,), max_proposals=args.max_proposals)
     now = int(time.time())
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -203,11 +222,14 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         if args.fixture:
             terms, terms_sha = FIXTURE_TERMS, hashlib.sha256(FIXTURE_TERMS).hexdigest()
             saved = json.loads(args.fixture.read_text(encoding="utf-8"))
+            # A paged fixture is {"fixture_pages": [page, page, ...]}, served in order.
+            pages = list(saved["fixture_pages"]) if isinstance(saved, dict) and "fixture_pages" in saved else None
 
             def fetch(url: str) -> Any:
                 kernel.registry.check_url(url)  # same gate as the live fetcher
-                responses.append(saved)
-                return saved
+                data = (pages.pop(0) if pages else {"value": []}) if pages is not None else saved
+                responses.append(data)
+                return data
         else:
             terms, terms_sha = fetch_terms(spec.licence_url, phrase, contact_log=contacts)
             fetcher = CatalogFetcher(kernel.registry, contacts)
