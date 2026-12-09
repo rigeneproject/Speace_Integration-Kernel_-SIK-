@@ -3,6 +3,8 @@
 **Status:** proposed. **Base:** SIK `main` at `8e002ce`, charter §6, §16,
 §19–§20 and SREIL. This document changes no charter text, `Self`, policy,
 profile, role or authorisation. It is a developmental plan for founder review.
+The staged implementation sequence, including the safe Phase 2.5
+morphogenetic priority layer, is in [`roadmap.md`](roadmap.md).
 
 ## 1. Answer in one sentence
 
