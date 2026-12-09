@@ -25,6 +25,7 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Optional Ed25519 founder key | [`sik/crypto.py`](sik/crypto.py) (`pip install .[ed25519]`) | `SIK-I6`, `D8` |
 | Regulatory and industrial alignment register; DLT stages `S0`–`S3` (proposed) | [`sik/regulatory_register.py`](sik/regulatory_register.py), [`scripts/run_alignment_report.py`](scripts/run_alignment_report.py) | `SIK-I13` |
 | Offline simulator of SREIL stage `E0` (proposed; outside the kernel, no authority) | [`sreil/e0.py`](sreil/e0.py), [`docs/sreil/`](docs/sreil/) | — |
+| Offline SPEACE Macro record validators (proposed; outside the kernel, no authority) | [`spece_macro/offline.py`](spece_macro/offline.py), [`docs/spece_macro_offline.md`](docs/spece_macro_offline.md) | — |
 
 The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
 
