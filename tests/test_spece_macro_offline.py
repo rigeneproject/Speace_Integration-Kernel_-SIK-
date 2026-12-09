@@ -104,6 +104,47 @@ class SpeceMacroOfflineTests(unittest.TestCase):
         self.assertFalse(validate_integration_task(replace(task, stop_rule="")).ok)
         self.assertFalse(validate_integration_task(replace(task, licence_or_consent="")).ok)
 
+    def test_validators_return_issues_instead_of_crashing(self):
+        m = manifest()
+        epi = Epigenome(
+            epigenome_id="epi-1", manifest_digest=m.digest(), jurisdiction="IT",
+            domain="iot", restrictions=(["proposal_only"],), budgets={},
+            issued_at=100, expires_at=180, approver_id="founder",
+            signature_ref="sig:fixture",
+        )
+        self.assertFalse(validate_epigenome(epi, m, now=150).ok)
+        self.assertFalse(validate_epigenome(replace(epi, restrictions=None), m, now=150).ok)
+        self.assertFalse(validate_epigenome(replace(epi, restrictions=("proposal_only",), issued_at=0), m, now=150).ok)
+        budgets = {"max_messages_per_day": 3}
+        frozen = replace(epi, restrictions=("proposal_only",), budgets=budgets)
+        budgets["max_messages_per_day"] = 10**9
+        self.assertEqual(frozen.budgets["max_messages_per_day"], 3)
+        with self.assertRaises(TypeError):
+            frozen.budgets["max_messages_per_day"] = 10**9
+
+    def test_objective_rejects_float_sdg_mismatched_target_and_bad_date(self):
+        objective = Objective(
+            objective_id="obj-1", source="Agenda 2030", source_version="2015",
+            sdg=11.0, target="13.1", problem="x", affected_parties=("a",),
+            lawful_basis="x", baseline_value=1, baseline_unit="x", indicator="x",
+            uncertainty="x", trade_offs=("x",), accountable_person="x",
+            review_date="banana", evidence_refs=("x",),
+        )
+        self.assertFalse(validate_objective(objective).ok)
+
+    def test_replay_guard_rejects_nonce_reuse_and_missing_now(self):
+        envelope = SwarmEnvelope(
+            message_id="msg-1", kind=SwarmMessageKind.ANNOUNCE,
+            sender_id="cell-a", recipient_id="cell-b", treaty_id="treaty-1",
+            scope=("catalogue:read",), payload_sha256=H, nonce="nonce-1",
+            issued_at=100, expires_at=200, signature_ref="sig:fixture",
+        )
+        self.assertFalse(validate_swarm_envelope(replace(envelope, scope=None), now=150).ok)
+        guard = ReplayGuard()
+        self.assertFalse(guard.check_and_record(envelope).ok)
+        self.assertTrue(guard.check_and_record(envelope, now=150).ok)
+        self.assertFalse(guard.check_and_record(replace(envelope, message_id="msg-2"), now=150).ok)
+
 
 if __name__ == "__main__":
     unittest.main()

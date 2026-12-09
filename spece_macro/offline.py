@@ -20,8 +20,10 @@ claim to verify signatures or legal applicability.
 
 from __future__ import annotations
 
+import datetime
 import math
 import re
+from types import MappingProxyType
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Dict, FrozenSet, Mapping, Optional, Tuple
@@ -84,6 +86,15 @@ def _check_window(issues, issued_at: int, expires_at: int, now: Optional[int]) -
         issues.append("record is not valid at now")
 
 
+def _check_date(issues, name: str, value: str) -> None:
+    _check_text(issues, name, value)
+    if isinstance(value, str):
+        try:
+            datetime.date.fromisoformat(value)
+        except ValueError:
+            issues.append(f"{name} must be an ISO date")
+
+
 def _check_items(issues, name: str, values: Tuple[str, ...], *, required: bool = True) -> None:
     if not isinstance(values, tuple) or len(values) > _MAX_ITEMS or (required and not values):
         issues.append(f"{name} must be a tuple of at most {_MAX_ITEMS} items")
@@ -140,6 +151,10 @@ class Epigenome:
     approver_id: str = ""
     signature_ref: str = ""
 
+    def __post_init__(self) -> None:
+        if isinstance(self.budgets, Mapping):
+            object.__setattr__(self, "budgets", MappingProxyType(dict(self.budgets)))
+
 
 def validate_epigenome(epigenome: Epigenome, manifest: GenomeManifest,
                        *, now: Optional[int] = None) -> ValidationResult:
@@ -151,11 +166,12 @@ def validate_epigenome(epigenome: Epigenome, manifest: GenomeManifest,
     _check_id(issues, "jurisdiction", epigenome.jurisdiction)
     _check_id(issues, "domain", epigenome.domain)
     _check_items(issues, "restrictions", epigenome.restrictions)
-    unknown = set(epigenome.restrictions) - ALLOWED_RESTRICTIONS
-    if unknown:
-        issues.append(f"unknown or widening restrictions: {sorted(unknown)}")
-    if len(set(epigenome.restrictions)) != len(epigenome.restrictions):
-        issues.append("restrictions must be unique")
+    if isinstance(epigenome.restrictions, tuple) and all(isinstance(r, str) for r in epigenome.restrictions):
+        unknown = set(epigenome.restrictions) - ALLOWED_RESTRICTIONS
+        if unknown:
+            issues.append(f"unknown or widening restrictions: {sorted(unknown)}")
+        if len(set(epigenome.restrictions)) != len(epigenome.restrictions):
+            issues.append("restrictions must be unique")
     if not isinstance(epigenome.budgets, Mapping) or len(epigenome.budgets) > len(ALLOWED_BUDGETS):
         issues.append("budgets must be a bounded mapping")
     else:
@@ -166,7 +182,9 @@ def validate_epigenome(epigenome: Epigenome, manifest: GenomeManifest,
             if not isinstance(value, int) or isinstance(value, bool) or value < 0:
                 issues.append(f"budget {name} must be a non-negative integer")
     _check_window(issues, epigenome.issued_at, epigenome.expires_at, now)
-    if epigenome.expires_at > manifest.expires_at:
+    if isinstance(epigenome.issued_at, int) and not isinstance(epigenome.issued_at, bool) and isinstance(manifest.issued_at, int) and epigenome.issued_at < manifest.issued_at:
+        issues.append("epigenome must not predate its genome manifest")
+    if isinstance(epigenome.expires_at, int) and isinstance(manifest.expires_at, int) and epigenome.expires_at > manifest.expires_at:
         issues.append("epigenome must not outlive its genome manifest")
     _check_id(issues, "approver_id", epigenome.approver_id)
     _check_text(issues, "signature_ref", epigenome.signature_ref)
@@ -198,11 +216,14 @@ def validate_objective(objective: Objective) -> ValidationResult:
     _check_id(issues, "objective_id", objective.objective_id)
     _check_text(issues, "source", objective.source)
     _check_id(issues, "source_version", objective.source_version)
-    if objective.sdg is not None and (isinstance(objective.sdg, bool) or objective.sdg not in range(1, 18)):
+    if objective.sdg is not None and (type(objective.sdg) is not int or objective.sdg not in range(1, 18)):
         issues.append("sdg must be between 1 and 17 or None")
+    elif objective.sdg is not None and isinstance(objective.target, str) and not objective.target.startswith(f"{objective.sdg}."):
+        issues.append("target must belong to the declared sdg")
     for name in ("target", "problem", "lawful_basis", "baseline_unit", "indicator",
-                 "uncertainty", "accountable_person", "review_date"):
+                 "uncertainty", "accountable_person"):
         _check_text(issues, name, getattr(objective, name))
+    _check_date(issues, "review_date", objective.review_date)
     if not isinstance(objective.baseline_value, (int, float)) or isinstance(objective.baseline_value, bool) or not math.isfinite(objective.baseline_value):
         issues.append("baseline_value must be numeric")
     _check_items(issues, "affected_parties", objective.affected_parties)
@@ -224,6 +245,10 @@ class ImpactAssessment:
     dimensions: Mapping[str, ImpactDirection]
     evidence_refs: Tuple[str, ...]
     uncertainty: str
+
+    def __post_init__(self) -> None:
+        if isinstance(self.dimensions, Mapping):
+            object.__setattr__(self, "dimensions", MappingProxyType(dict(self.dimensions)))
 
 
 def validate_impact(impact: ImpactAssessment) -> ValidationResult:
@@ -274,8 +299,11 @@ def validate_swarm_envelope(envelope: SwarmEnvelope, *, now: Optional[int] = Non
         issues.append("sender and recipient must differ")
     _check_id(issues, "treaty_id", envelope.treaty_id)
     _check_items(issues, "scope", envelope.scope)
-    for item in envelope.scope:
-        _check_id(issues, "scope item", item)
+    if isinstance(envelope.scope, tuple):
+        for item in envelope.scope:
+            _check_id(issues, "scope item", item)
+        if all(isinstance(item, str) for item in envelope.scope) and len(set(envelope.scope)) != len(envelope.scope):
+            issues.append("scope items must be unique")
     _check_hash(issues, "payload_sha256", envelope.payload_sha256)
     _check_id(issues, "nonce", envelope.nonce)
     _check_window(issues, envelope.issued_at, envelope.expires_at, now)
@@ -290,13 +318,17 @@ class ReplayGuard:
         self._seen = set()
 
     def check_and_record(self, envelope: SwarmEnvelope, *, now: Optional[int] = None) -> ValidationResult:
+        if now is None:
+            return _result(("replay check requires now",))
         result = validate_swarm_envelope(envelope, now=now)
         if not result.ok:
             return result
         key = (envelope.sender_id, envelope.message_id, envelope.nonce)
-        if key in self._seen:
+        nonce_key = (envelope.sender_id, envelope.nonce)
+        if key in self._seen or nonce_key in self._seen:
             return _result(("replayed swarm envelope",))
         self._seen.add(key)
+        self._seen.add(nonce_key)
         return result
 
 
@@ -321,8 +353,9 @@ def validate_integration_task(task: IntegrationTask) -> ValidationResult:
     issues = []
     _check_id(issues, "task_id", task.task_id)
     for name in ("problem", "lawful_basis", "licence_or_consent", "interface", "baseline",
-                 "expected_effect", "uncertainty", "accountable_person", "stop_rule", "review_date"):
+                 "expected_effect", "uncertainty", "accountable_person", "stop_rule"):
         _check_text(issues, name, getattr(task, name))
+    _check_date(issues, "review_date", task.review_date)
     _check_items(issues, "affected_parties", task.affected_parties)
     _check_items(issues, "risks_and_trade_offs", task.risks_and_trade_offs)
     return _result(issues)
