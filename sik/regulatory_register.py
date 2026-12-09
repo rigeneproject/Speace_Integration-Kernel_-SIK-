@@ -73,6 +73,7 @@ class Trigger(str, Enum):
     TOKENISED_FINANCIAL_INSTRUMENT = "tokenised_financial_instrument"
     PAYMENT = "payment"                                # any movement of value, fees included
     AUTONOMOUS_AGENT_TRANSACTION = "autonomous_agent_transaction"
+    INTERNAL_CREDITS = "internal_credits"              # SREIL E0 service credits recorded in the SIK ledger
     US_NEXUS = "us_nexus"
 
 
@@ -87,6 +88,7 @@ class Domain(str, Enum):
     DATA = "data"
     CYBER = "cyber"
     CRIMINAL = "criminal"
+    PAYMENTS = "payments"
 
 
 class Kind(str, Enum):
@@ -216,6 +218,8 @@ CONTROLS: Dict[str, Control] = {c.control_id: c for c in (
     Control("C-ICT-RISK", "ICT risk management and resilience testing", "—", _M),
     Control("C-CONFORMITY", "Conformity assessment and CE marking of products", "—", _M),
     Control("C-SAFETY-FUNCTIONS", "Functional safety of robots and machinery", "—", _M),
+    Control("C-CREDIT-SCOPE", "Internal credits resource-denominated, non-transferable outside founder-controlled "
+            "instances, non-convertible, capped, expiring, voidable", "SREIL E0 (proposed)", _M),
 )}
 
 
@@ -303,13 +307,41 @@ REGISTER: Tuple[Framework, ...] = (
     # ---------------------------------------------------------------- DLT, crypto-assets, tokenisation
     Framework(
         "eu-mica", "Markets in Crypto-Assets Regulation, Reg. (EU) 2023/1114", "EU", K.LAW,
-        (D.DLT, D.TOKENISATION), (T.CRYPTO_ASSET_ISSUANCE, T.CRYPTO_ASSET_SERVICE, T.STABLECOIN_PAYMENT),
+        (D.DLT, D.TOKENISATION),
+        (T.CRYPTO_ASSET_ISSUANCE, T.CRYPTO_ASSET_SERVICE, T.STABLECOIN_PAYMENT, T.INTERNAL_CREDITS),
         "Fully applicable from 2024-12-30; national transitional periods for service providers up to 2026-07-01",
         "Reg. (EU) 2023/1114", (
-            _r("Titles II-IV", "White paper for crypto-assets, ARTs and EMTs", "C-TOKEN-DISCLOSURE", "C-ACCOUNTABLE-PERSON"),
-            _r("Title V", "Authorisation of crypto-asset service providers", "C-AUTHORISATION"),
-            _r("Art. 75", "Custody and segregation of clients' crypto-assets", "C-KEY-CUSTODY"),
+            _r("Titles II-IV", "White paper for crypto-assets, ARTs and EMTs", "C-TOKEN-DISCLOSURE", "C-ACCOUNTABLE-PERSON",
+               when=(T.CRYPTO_ASSET_ISSUANCE, T.STABLECOIN_PAYMENT)),
+            _r("Title V", "Authorisation of crypto-asset service providers", "C-AUTHORISATION",
+               when=(T.CRYPTO_ASSET_SERVICE,)),
+            _r("Art. 75", "Custody and segregation of clients' crypto-assets", "C-KEY-CUSTODY",
+               when=(T.CRYPTO_ASSET_SERVICE,)),
+            _r("Art. 4(3)", "Scope and exemptions for credits recorded on a DLT (free offers, existing services, "
+               "limited networks): check whether internal credits stay outside", "C-CREDIT-SCOPE",
+               when=(T.INTERNAL_CREDITS,)),
         ), url=_eli("reg", 2023, 1114)),
+    Framework(
+        "eu-psd2", "Payment Services Directive (EU) 2015/2366 (Italy: D.Lgs. 218/2017)", "EU", K.LAW,
+        (D.PAYMENTS, D.TOKENISATION), (T.PAYMENT, T.INTERNAL_CREDITS),
+        "In force; replacement by PSD3 and a Payment Services Regulation in progress: check",
+        "Dir. (EU) 2015/2366", (
+            _r("Art. 3(k)", "Limited-network exclusion: instruments usable only within a limited network or for a "
+               "limited range of goods or services", "C-CREDIT-SCOPE", when=(T.INTERNAL_CREDITS,)),
+            _r("Art. 37(2)", "Notification to the authority when limited-network transactions exceed the threshold",
+               "C-CREDIT-SCOPE", "C-LEDGER", when=(T.INTERNAL_CREDITS,)),
+            _r("Title II", "Authorisation of payment service providers", "C-AUTHORISATION", when=(T.PAYMENT,)),
+            _r("Art. 97", "Strong customer authentication", "C-ACCOUNTABLE-PERSON", "C-KEY-CUSTODY", when=(T.PAYMENT,)),
+        ), url=_eli("dir", 2015, 2366)),
+    Framework(
+        "eu-emd2", "Electronic Money Directive 2009/110/EC", "EU", K.LAW,
+        (D.PAYMENTS, D.TOKENISATION), (T.PAYMENT, T.INTERNAL_CREDITS),
+        "In force; to be merged into the PSD3 framework: check", "Dir. 2009/110/EC", (
+            _r("Art. 2(2)", "E-money is monetary value issued on receipt of funds and accepted by third parties: "
+               "credits issued without funds and not accepted outside the issuer stay outside", "C-CREDIT-SCOPE",
+               when=(T.INTERNAL_CREDITS,)),
+            _r("Title II", "Authorisation of electronic money institutions", "C-AUTHORISATION", when=(T.PAYMENT,)),
+        ), url=_eli("dir", 2009, 110)),
     Framework(
         "it-dlgs-129-2024", "D.Lgs. 5 settembre 2024, n. 129 (adeguamento a MiCA)", "IT", K.LAW,
         (D.DLT, D.TOKENISATION), (T.CRYPTO_ASSET_ISSUANCE, T.CRYPTO_ASSET_SERVICE),

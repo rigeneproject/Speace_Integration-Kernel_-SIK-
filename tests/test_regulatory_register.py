@@ -158,6 +158,20 @@ class TestAssessment(unittest.TestCase):
                                                   frozenset({al.Trigger.EU_MARKET, al.Trigger.HIGH_RISK_AI})))
         self.assertIn("eu-ai-act Art. 73", high["C-INCIDENT-REPORTING"])
 
+    def test_internal_credits_select_payment_and_crypto_scope_rules(self):
+        # SREIL E0: the rules that decide whether an internal credit stays a unit of account.
+        use = al.Deployment("sreil-e0", Function.REGULATORY, 2, frozenset({al.Trigger.INTERNAL_CREDITS, al.Trigger.ITALY}))
+        a = al.assess(use)
+        applicable = {f["framework_id"] for f in a["applicable"]}
+        self.assertTrue({"eu-psd2", "eu-emd2", "eu-mica"} <= applicable)
+        self.assertIn("C-CREDIT-SCOPE", {b["control"] for b in a["blocking"]})
+        # Scope rules only: no white paper, CASP licence or payment authorisation for credits alone.
+        for c in ("C-TOKEN-DISCLOSURE", "C-AUTHORISATION", "C-KEY-CUSTODY"):
+            self.assertNotIn(c, a["required_controls"])
+        paid = al.required_controls(al.Deployment("u", Function.EFFERENT, 1,
+                                                  frozenset({al.Trigger.INTERNAL_CREDITS, al.Trigger.PAYMENT})))
+        self.assertIn("eu-psd2 Title II", paid["C-AUTHORISATION"])
+
     def test_smart_contract_data_sharing_maps_data_act_article_36(self):
         a = al.assess(al.Deployment("u", Function.REGULATORY, 1, frozenset({al.Trigger.SMART_CONTRACT_DATA_SHARING})))
         self.assertTrue({"C-SC-TERMINATION", "C-SC-ACCESS-CONTROL", "C-SC-ARCHIVING", "C-SC-AUDIT"}
