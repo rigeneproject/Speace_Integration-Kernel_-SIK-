@@ -302,6 +302,9 @@ def assess_alignment(
         blockers.append("credentials or API keys are not an authorised discovery/access path")
     if request.provenance == Provenance.X:
         blockers.append("provenance X is never admitted (SIK-I0)")
+    if request.provenance == Provenance.P4 and not request.founder_owned:
+        blockers.append("provenance P4 means founder-controlled keys and configuration; "
+                        "a source not founder-owned cannot claim it (charter section 3.1)")
     if request.provenance == Provenance.P0 and request.requested_depth > 0:
         blockers.append("P0 sources remain at depth 0")
 
