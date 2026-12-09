@@ -870,7 +870,7 @@ Under `speace-cell-v0.4` no stage is ready. `S0` waits only for its decision. [`
 
 ### 20.6 Harmonised baseline (first reading, 2026-12-09)
 
-The register holds 40 frameworks and 46 controls: 16 implemented, 13 specified, 17 missing. The baseline holds 18 controls. Eight of them are implemented already: the ledger (`SIK-I7`, asked for by twelve frameworks), the egress guard and the gate (`SIK-I0`–`I2`), human governance (§4.4), no default credentials and legitimate sources (`SIK-I0`, `R1`), the root-signed identity (`SIK-I6`) and revocation (`SIK-I5`). Four are specified and not built: ISMS, recorded risk assessment, evidence records (`EGK-E7`) and risk bands (`D10`).
+The register holds 42 frameworks and 47 controls: 16 implemented, 13 specified, 18 missing. PSD2, the Electronic Money Directive and MiCA art. 4(3) were added for the internal service credits of SREIL stage E0 (`docs/sreil/`), with the control `C-CREDIT-SCOPE`; they decide when a credit stops being a unit of account. The baseline holds 18 controls. Eight of them are implemented already: the ledger (`SIK-I7`, asked for by twelve frameworks), the egress guard and the gate (`SIK-I0`–`I2`), human governance (§4.4), no default credentials and legitimate sources (`SIK-I0`, `R1`), the root-signed identity (`SIK-I6`) and revocation (`SIK-I5`). Four are specified and not built: ISMS, recorded risk assessment, evidence records (`EGK-E7`) and risk bands (`D10`).
 
 The missing controls asked for by most regimes are:
 - an accountable person for each economic act (nine frameworks);

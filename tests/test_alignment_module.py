@@ -194,6 +194,14 @@ class AlignmentIntegrationProbes(unittest.TestCase):
         none = assess_alignment(token_transfer(jurisdictions=()))
         self.assertTrue(any("name the jurisdictions" in e for e in none.required_evidence))
 
+    def test_p4_needs_founder_ownership(self):
+        claimed = assess_alignment(catalogue_request(provenance=Provenance.P4))
+        self.assertEqual(claimed.status, AlignmentStatus.BLOCKED)
+        self.assertTrue(any("cannot claim it" in b for b in claimed.blockers))
+        owned = assess_alignment(catalogue_request(provenance=Provenance.P4, founder_owned=True,
+                                                   operator_declared_open=False))
+        self.assertFalse(any("cannot claim it" in b for b in owned.blockers))
+
     def test_risk_facts_never_reduce_blockers_or_band(self):
         # SIK-I13 for the process grammar: adding a risk fact never removes a requirement.
         facts = ("personal_data", "direct_device_contact", "scan_or_probe", "credentials_required",

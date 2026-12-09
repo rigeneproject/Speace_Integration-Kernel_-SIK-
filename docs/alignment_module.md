@@ -151,7 +151,9 @@ Domain packs add evidence; they never lower SIK requirements.
 - `P2`: vouched by a `P3`/`P4` node or a founder-accepted registry. A smart
   contract does not create `P2` until D2 and a specific registry are approved.
 - `P3`: verified identity and contractual binding.
-- `P4`: founder-controlled keys/configuration, owned or rented.
+- `P4`: founder-controlled keys/configuration, owned or rented. A request that
+  claims `P4` without `founder_owned` is blocked: the class with the highest base
+  trust, and the only one that reaches `d3`, cannot rest on a claim alone.
 
 The active profile caps depth. Under `speace-cell-v0.4`: afferent `d1`,
 associative `d2`, efferent `d0`, regulatory `d0`. A request above the cap is
