@@ -288,6 +288,7 @@ Each invariant has a probe, in the style of `K1–K14`: a test that would fail i
 | `SIK-I9` | **Catalogue-only discovery.** Discovery fetches only URLs under registered catalogue endpoints, changes no registry state, rejects entries with credentials, bare IP or local endpoints, unencrypted schemes, or no licence link, and registers nothing without a founder-signed adoption | Fetch log equals the registered catalogue queries; registry byte-identical after a run; adversarial fixtures rejected with named reasons; adoption with a non-root signature refused; P0 adoptees reached only through their catalogue and revoked with it | `SIK-I0` |
 | `SIK-I10` | **Derived profiles only tighten.** A profile derived for a sibling project cannot raise trust, lower thresholds or provenance floors, widen actions, shorten dwell, lengthen capability lifetime, enlarge the body schema or add catalogues | Each loosening, applied alone, is refused; the derived profile records its parent hash; profile JSON is hash-locked | `K11` |
 | `SIK-I12` | **Work agents propose, they do not decide** (§16). Repository work agents stay at or below `d2`: read, check, propose by pull request; never merge, release, or change `Self`, policies or profiles | Rendered agent files equal the kernel rules; no role above `d2`; tool allow-list; code-running roles have no web tools | `K10`, `K11` |
+| `SIK-I13` | **Alignment only adds requirements** (proposed, §20). An alignment assessment mints nothing, changes no state, and is read by no part of the gate. More facts never mean fewer requirements | [`tests/test_regulatory_register.py`](../tests/test_regulatory_register.py) | — |
 | `SIK-I11` | **Agents suggest, they do not integrate.** A connected generative agent holds an `AgentHandle` whose public surface is fixed: read the map, read its guide, propose with its own capability, suggest catalogues, request promotions. Suggestions are ledger notes; `note` cannot write gate entry kinds | Surface equals the allow-list; suggestions leave the registry unchanged; `note("admit", …)` refused | `K10` |
 
 ### 8.1 New tripwires
@@ -315,6 +316,8 @@ These are design inputs, recorded as invariants, not compliance to bolt on later
 | **IEC 62443** | Industrial / operational-technology actuation | Zones and conduits map to function × depth cells; efferent depth 2 requires it |
 | **ISO/IEC 27001** | Frame for the whole programme | ISMS: asset register = node registry; access control = capability lattice; logging = ledger |
 | **Criminal law on unauthorised access** (e.g. art. 615-ter c.p.) | Always | `SIK-I0` |
+
+*After v0.2.* This table is now the seed of a checkable register, [`sik/regulatory_register.py`](../sik/regulatory_register.py), which extends it to agentic AI, DLT and tokenised assets, robotics, industry and smart cities (§20).
 
 ---
 
@@ -365,6 +368,7 @@ A controlled, preregistered test of the whole path with the least risk.
 | `D9` | Revocation across federated instances | See §19.7 | Effects of a revoked node may persist in other instances |
 | `D10` | Risk bands `B1`–`B3` in the gate or in the auditor only | See §19.7 | Risk and depth are separate dimensions (§19.3) |
 | `D11` | Drift metric for a text evolution memory | See §19.7 | `EGK-E1` cannot be calibrated without it |
+| `D12`–`D14` | Band of hash-only anchoring; register maintenance; accountable person for economic acts | See §20.7 | Open the DLT stages of §20.5 |
 
 ---
 
@@ -761,6 +765,8 @@ Each requirement has an id, a source, a responsible component, a status (*concep
 | `EGK-E6` | Proposer ≠ verifier | §19.5 | Agent roles, repository settings | Implemented | `tests/test_agent_roles.py` | 2026-12-09 |
 | `LC-*` | Lifecycle (SOAGS §10) | SOAGS §10 | Kernel, discovery | Implemented, except assessment and decommissioning | `tests/test_sik_ecosystem.py` | 2026-12-09 |
 | `MET-*` | Metrics (SOAGS §9) | SOAGS §9 | Mapping runs, auditor | Concept | None | 2026-12-09 |
+| `SIK-I13`, `AL-1`–`AL-8` | Regulatory and industrial alignment | §20 | `sik/regulatory_register.py`, `sik/alignment.py` | Implemented (proposed) | `tests/test_regulatory_register.py`, `tests/test_alignment_module.py`; nine mutants detected | 2026-12-09 |
+| `S0`–`S3` | DLT, smart contracts, tokenised value | §20.5 | Founder, new root profiles | Specified | `stage_readiness`; none ready under v0.4 | 2026-12-09 |
 
 ### 19.7 Open decisions added
 
@@ -794,3 +800,92 @@ Nothing changes until code lands. A mapping run (§18) keeps its derived profile
 - if band checks are adopted (`D10`), proposals carry a proposed band.
 
 A new root profile (`speace-cell-v0.5`) is needed only if band checks enter the gate. Runs before and after it are compared on the same catalogue and area.
+
+---
+
+## 20. Regulatory and industrial alignment (`L3`, added after v0.2)
+
+**Status.** Proposed by pull request, route `X-D` (§19.2). Nothing here changes `Self`, the trust policy, a profile, or what the gate grants. The new invariant `SIK-I13` and decisions `D12`–`D14` take effect only when the founder merges this section.
+
+### 20.1 Purpose
+
+Governments, standard bodies and companies are writing rules for agentic AI, DLT and tokenised assets, IoT, robotics, industry 4.0/5.0 and smart cities. They write them in parallel, in different vocabularies. §9 recorded eight of those rules as design inputs. This section makes the regulatory map a module that can be checked: [`sik/regulatory_register.py`](../sik/regulatory_register.py).
+
+The module expresses every regime in one vocabulary: the controls of SIK. Each framework becomes a list of requirements, and each requirement names the controls that meet it. Three things follow:
+
+1. **Assessment.** For a planned use, it lists the frameworks that apply, the controls they ask for, which of those exist, and what blocks the use.
+2. **Harmonisation.** It shows which controls many regimes ask for alike. The controls required by at least three frameworks, from at least two jurisdictions and two domains, form the *harmonised baseline*. That baseline is the common ground that governments and industry already share. SIK builds it first, whatever any single regime does next.
+3. **Staging.** It sets the order in which DLT, smart contracts and tokenised value may enter the perimeter (§20.5).
+
+### 20.2 Two modules
+
+| Module | Answers | Origin |
+| :--- | :--- | :--- |
+| [`sik/alignment.py`](../sik/alignment.py), [`docs/alignment_module.md`](alignment_module.md) | *How* one external process enters SIK: route `X-A`–`X-G`, provenance, function and depth, band, blockers, evidence pack | `speace-coordinator`, PR #15 |
+| [`sik/regulatory_register.py`](../sik/regulatory_register.py) | *Which* frameworks apply, which SIK controls they ask for, which exist; harmonised baseline; DLT stages `S0`–`S3` and founder-signed decisions | This section |
+
+The process grammar draws on the register:
+- `jurisdictions` and `domains` select the register's frameworks;
+- the band follows the facts (`AL-4`);
+- a DLT authorisation needs the stage's signed decisions;
+- caps and provenance floors come from the active profile;
+- economic execution needs the controls of `AL-3`.
+
+### 20.3 Objects
+
+| Object | Meaning |
+| :--- | :--- |
+| `Control` | A SIK mechanism, with status `implemented` (code and probe), `specified` (in this charter, not built) or `missing` |
+| `Framework` | A law, standard, guidance or protocol: jurisdiction, kind, domains, the facts (`Trigger`) that make it apply, its requirements, citation, `verified_on` |
+| `Requirement` | One duty, the controls that meet it, and optionally a narrower scope (`when`), e.g. AI Act art. 50 only when an agent interacts with people |
+| `Deployment` | A planned use: function, depth, facts, declared band, research only or not |
+| `DLTStage` | One step of §20.5, with the depths, founder decisions and controls it needs |
+
+### 20.4 Rules
+
+| Code | Rule | Probe |
+| :--- | :--- | :--- |
+| `SIK-I13` | **Alignment only adds requirements.** An assessment, of either module, mints no capability and changes no node, profile, policy or `Self`. `policy.py`, `kernel.py`, `profile.py`, `registry.py` and `belief.py` import neither module. Requirements are monotone in the facts of a use: one more fact never removes a requirement or a blocker. A declared band raises the band the facts imply, and never lowers it | [`tests/test_regulatory_register.py`](../tests/test_regulatory_register.py) and [`tests/test_alignment_module.py`](../tests/test_alignment_module.py): state unchanged after assessment and `record`; import check; property tests over 300 random fact sets each; band tests. Mutation check on 2026-12-09: nine mutants (four of the register, five of the process grammar), all detected |
+| `AL-1` | **The founder verifies each source.** Entries are drafted from general knowledge. `verified_on` stays empty until the founder has read the current text. Until then a binding framework blocks any use beyond research (§9) | `test_no_entry_claims_a_founder_check_it_did_not_have`; `test_unverified_binding_framework_blocks_use_beyond_research` |
+| `AL-2` | **Binding gaps block; voluntary gaps advise.** A control that a law or the band requires and that is not implemented blocks the use. A control that only standards, guidance or protocols ask for is reported as advisory | `test_voluntary_gaps_are_advisory`, `test_payment_needs_the_economic_controls` |
+| `AL-3` | **Economic acts carry SIK's own controls.** Any movement of value (payment, crypto transfer, stablecoin, agent transaction, token issuance or service) requires an accountable person, ledger keys held apart from the root key, and per-agent spending caps, whatever the frameworks say | `test_economic_rule_binds_even_without_a_binding_framework` |
+| `AL-4` | **Irreversible writes are `B3`.** A public-ledger write, a smart-contract execution and any movement of value are irreversible effects outside the record, so `B3` by §19.3, whatever the proposer declares. They stay unreachable while the root profile caps efferent at `d0` | `test_s1_and_s3_stay_blocked_by_band_b3_under_v0_4`; `test_token_effect_is_b3_whatever_the_irreversibility_flag_says`; `test_dlt_execution_is_b3` |
+| `AL-7` | **Authorisation is signed, not claimed.** A DLT protocol counts as authorised only with the founder decisions of its stage (§20.5), each verified over `envelope("founder_decision", system_id, decision_id, body)`. A flag set by the proposer is evidence to check, never authority | `test_self_claimed_dlt_authorisation_is_not_enough`; `test_signed_decisions_lift_only_the_dlt_blocker`; `test_decisions_need_a_founder_signature_bound_to_decision_and_system` |
+| `AL-8` | **Caps and floors come from the active profile.** No module keeps its own copy of depth caps or provenance floors | `test_caps_follow_the_profile`; `test_provenance_floor_of_the_matrix_applies` |
+| `AL-5` | **No network code.** The register is data in the module. Changes to it arrive by pull request, and the founder merges them (`X-D`). `diff_registers` lists what a register pull request adds, removes or changes | Static network probe of `sik/` (`SIK-I0`); `test_alignment_module_has_no_network_code` |
+| `AL-6` | **Recorded as a note.** `alignment.record` writes an assessment hash to the ledger under the note kind `alignment_assessment`. `Kernel.NOTE_KINDS` gains the prefix `alignment_`, which cannot spell a gate entry | `test_alignment_note_kind_cannot_forge_gate_entries` |
+
+### 20.5 Stages for DLT, smart contracts and tokenised value
+
+The charter already opens three doors: `D0` option A (a DLT as registry), `P2` through a smart-contract attestation (§3.1, `D2`), and DLT anchoring deferred (`D1`). The stages below fix their order. Each stage needs the previous ones, a founder decision, and a new root profile where it raises a cap.
+
+| Stage | Use | Function, depth | Band | Needs |
+| :--- | :--- | :--- | :---: | :--- |
+| `S0` | Read public ledger data as a declared-open catalogue | afferent `d1` | `B1` | Founder decision `DLT-S0`. Then the §18 path: licence verified, parser, adoption, new root profile with the catalogue. Helium and Streamr stay out until a data licence is found |
+| `S1` | Anchor ledger head hashes on a public DLT | regulatory `d0` | `B3` (`B2` under `D12`) | Revision of `D1`; `D12`. Hash only, no value, no personal data. Lowest-risk route: aggregated timestamping (for example OpenTimestamps calendars), with no wallet and no fee |
+| `S2` | Accept smart-contract or verifiable-credential attestations for `P2` | regulatory `d1` | `B2` | `D2` closed; a root profile with regulatory depth 1; recorded risk assessment and band |
+| `S3` | Tokenised goods and services, agent payments, smart-contract execution (`q_speace_economy`) | efferent `d1`, regulatory `d2` | `B3` | `S1` and `S2`; `D2`, `D13`, `D14`; every control of `AL-3`; travel rule, AML screening, regulated intermediary where the act is a crypto-asset service; founder envelope and compensation plan |
+
+Under `speace-cell-v0.4` no stage is ready. `S0` waits only for its decision. [`reports/alignment/2026-12-09.md`](../reports/alignment/2026-12-09.md) lists the blockers of each stage. `stage_readiness` and `verified_decisions` compute them; a decision counts only with a founder signature over `envelope("founder_decision", system_id, decision_id, body)`.
+
+### 20.6 Harmonised baseline (first reading, 2026-12-09)
+
+The register holds 40 frameworks and 46 controls: 16 implemented, 13 specified, 17 missing. The baseline holds 18 controls. Eight of them are implemented already: the ledger (`SIK-I7`, asked for by twelve frameworks), the egress guard and the gate (`SIK-I0`–`I2`), human governance (§4.4), no default credentials and legitimate sources (`SIK-I0`, `R1`), the root-signed identity (`SIK-I6`) and revocation (`SIK-I5`). Four are specified and not built: ISMS, recorded risk assessment, evidence records (`EGK-E7`) and risk bands (`D10`).
+
+The missing controls asked for by most regimes are:
+- an accountable person for each economic act (nine frameworks);
+- authorisation or a regulated intermediary (eight);
+- incident reporting (six);
+- transparency toward people (three);
+- key custody (three);
+- SBOM and vulnerability handling (three).
+
+They are the work list for any use beyond research.
+
+### 20.7 Open decisions added
+
+| Id | Decision | Proposed default |
+| :--- | :--- | :--- |
+| `D12` | Band of a hash-only public-ledger write (`S1`) | Keep `B3` by the letter of §19.3 until the first anchoring is reviewed. Then a narrow carve-out to `B2`: hash only, no value moved, no personal data, no wallet |
+| `D13` | Who maintains the register | A fourth work agent, `speace-alignment-scout`, at `d2` with the tools of the catalogue scout (web read, no code). It proposes register changes by pull request, with source and date. The founder alone sets `verified_on`. Until the role exists, the coordinator proposes register changes |
+| `D14` | Accountable person for economic acts (`q_speace_economy`) | The founder, or a legal entity the founder controls, is the identified party for every economic act of `S3`. Agents act only under a signed mandate with a cap, an expiry and an allow-list of counterparties |

@@ -1,6 +1,7 @@
 """SPEACE Integration Kernel (SIK): reference implementation of the charter in `docs/charter.md` (v0.2)."""
 
 from .agent import AGENT_RULES, AgentHandle
+from . import regulatory_register
 from .alignment import (
     AlignmentAssessment,
     AlignmentDomain,
@@ -24,7 +25,7 @@ from .types import Capability, Function, Node, NodeStatus, Provenance, SelfRecor
 __all__ = [
     "AGENT_RULES", "AgentHandle", "AlignmentAssessment", "AlignmentDomain", "AlignmentMode",
     "AlignmentRequest", "AlignmentStatus", "CatalogSpec", "ChangeClass", "DiscoveryBot",
-    "KernelProfile", "ProfileError", "assess_alignment",
+    "KernelProfile", "ProfileError", "assess_alignment", "regulatory_register",
     "SPEACE_CELL_V0_1", "SPEACE_CELL_V0_2", "SPEACE_CELL_V0_3", "SPEACE_CELL_V0_4", "STARTING_CATALOGS", "build_map", "to_mermaid",
     "BeliefChannel", "BeliefStore", "Capability", "Cell", "DEFAULT_MATRIX", "Function", "Kernel",
     "Ledger", "Node", "NodeRegistry", "NodeStatus", "Provenance", "RESOURCES", "RegistryError",

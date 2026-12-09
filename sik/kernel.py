@@ -344,13 +344,14 @@ class Kernel:
         self._log("cap_revoke", {"cap_ids": sorted(cap_ids), "reason": reason}, now)
 
     # ------------------------------------------------------------------ observations and founder checks
-    NOTE_KINDS = ("discovery_", "agent_")
+    NOTE_KINDS = ("discovery_", "agent_", "alignment_")
 
     def note(self, kind: str, payload: Dict[str, Any], now: int) -> Dict[str, Any]:
-        """Record an observation that changes no kernel state (discovery runs, agent requests).
+        """Record an observation that changes no kernel state (discovery runs, agent requests,
+        alignment assessments of §20).
 
-        Only the `discovery_` and `agent_` kinds are accepted, so this path cannot forge a gate
-        entry such as `admit` or `cap_revoke` that ledger replay would trust.
+        Only the `discovery_`, `agent_` and `alignment_` kinds are accepted, so this path cannot
+        forge a gate entry such as `admit` or `cap_revoke` that ledger replay would trust.
         """
         if not kind.startswith(self.NOTE_KINDS):
             raise SIKError(f"note kind {kind!r} not allowed")

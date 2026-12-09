@@ -23,6 +23,7 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Terms-page snapshot | [`transport/terms.py`](transport/terms.py) | `SIK-I0` |
 | Catalogue mapping run (proposal-only, proxy-aware) | [`scripts/run_catalogue_mapping.py`](scripts/run_catalogue_mapping.py) | `SIK-I9` |
 | Optional Ed25519 founder key | [`sik/crypto.py`](sik/crypto.py) (`pip install .[ed25519]`) | `SIK-I6`, `D8` |
+| Regulatory and industrial alignment register; DLT stages `S0`–`S3` (proposed) | [`sik/regulatory_register.py`](sik/regulatory_register.py), [`scripts/run_alignment_report.py`](scripts/run_alignment_report.py) | `SIK-I13` |
 
 The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
 
@@ -83,6 +84,8 @@ Charter revision v0.2, reference implementation (changes in charter §15).
 - Efferent (actuation) and regulatory functions are capped at depth 0 in the root profile.
 - `EXP-N1`, the first afferent link, passed live on 2026-12-07; it was preregistered and run in [`genAI_lab_brain`](https://github.com/rigeneproject/genAI_lab_brain).
 - The open decisions are listed in charter §12.
+- Alignment (charter §20, proposed): 40 frameworks on agentic AI, DLT and tokenised assets, IoT, robotics, industry and smart cities, mapped onto SIK controls. No smart contract, blockchain or tokenised value is inside the perimeter yet; §20.5 sets the order in which they may enter, and [`reports/alignment/`](reports/alignment/) lists what each stage still needs.
+- The newest root profile is `speace-cell-v0.4` (charter §18), with four catalogues: openSenseMap, Sensor.Community, Hamburg EV charging and Fintraffic road weather.
 
 ## Licence
 
