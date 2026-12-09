@@ -200,8 +200,8 @@ credits unless the founder decision expressly permits that conversion.
 
 1. **E0 design:** approve/reject resource-denominated internal credits;
    legal review; specify X-B policy/profile changes and probes.
-2. **E0 local simulation:** described here, not executed in this discovery;
-   future offline fixtures must prove replay, no double spend and exact void.
+2. **E0 local simulation:** [`sreil/e0.py`](../../sreil/e0.py), with probes in
+   [`tests/test_sreil_e0.py`](../../tests/test_sreil_e0.py); see §11.
 3. **E1 treaty pilot:** two founder-controlled instances, no external value.
 4. **S0 catalogue candidate:** only a source with verified data licence/terms.
 5. **S1 anchoring:** decide D1-anchor and D12; OpenTimestamps is the lightest
@@ -232,3 +232,31 @@ Rollback is disabling new issues/reservations, expiring or voiding lots by
 compensating entries, revoking adapter capabilities and retaining the ledger
 for audit. External S3 settlement cannot promise equivalent rollback; that is
 why it remains B3.
+
+## 11. Offline E0 simulator
+
+**Implemented as a design probe; E0 itself remains proposed.** The package
+`sreil/` sits outside `sik/`: the kernel does not import it, it imports only
+`sik.canonical`, opens no connection and mints no capability. Each action of
+§4.3 must be listed for the actor in an explicit `permits` table; the default
+table is empty, so nothing runs. Enabling E0 in a kernel still needs route X-B
+and the legal review of `C-CREDIT-SCOPE`.
+
+What the simulator fixes as design, each with a probe:
+
+| Rule | How | Probe class |
+| :--- | :--- | :--- |
+| Unit of account, not money | lots name one resource class; no price, no conversion; consumed credits go to a sink account the provider cannot spend; no transfer/export/redeem operation exists | `ScopeProbes`, `AuthorityProbes` |
+| Scope | actor, holder, consumer and provider must be founder-controlled instances | `ScopeProbes` |
+| Double entry, no negative balance | every transition posts lines that sum to zero per class; a dry run refuses a posting before anything is written | `ReplayProbes`, `MutationProbes` |
+| Idempotency | same key and request returns the first result; same key, other request, is refused | `RefusalProbes` |
+| Caps and expiry | cap per holder, class and period counts voided lots too; every lot expires; reservations expire with the agreement | `RefusalProbes` |
+| Exact void | compensating entry restores every balance; earlier journal entries keep their hashes | `CompensationProbes` |
+| Revocation | `freeze_holder` blocks issue, reserve, consume and release; void stays possible for founder policy | `RevocationProbes` |
+| Replay | hash-chained journal; `replay()` rebuilds lots, balances, agreements and obligations; 40 random scenarios | `ReplayProbes` |
+| Mutation check | removing the cap, expiry, idempotency, holder scope, actor scope, evidence or negative-balance check makes a probe fail | `MutationProbes` |
+
+Two additions to §4.3 to decide in the X-B release: `freeze_holder` (the
+simulator's name for applying a SIK revocation to lots) and the rule that
+consumed credits are a sink. `metrics()` gives totals per class and status,
+the data a future `MET-*` report on E0 would read.
