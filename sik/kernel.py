@@ -41,6 +41,7 @@ class Kernel:
         kernel_secret: Optional[bytes] = None,
         now: int = 0,
         instance_nonce: Optional[str] = None,
+        epigenome_guard: Any = None,
     ):
         self.policy = policy or TrustPolicy()
         if self_record.policy_hash != self.policy.policy_hash():
@@ -59,6 +60,7 @@ class Kernel:
         self.proposals: List[Dict[str, Any]] = []
         self.tripwires: List[Dict[str, Any]] = []
         self.halted = False
+        self.epigenome_guard = epigenome_guard
         # A fresh nonce per kernel instance makes every ledger history unique, so founder signatures
         # bound to ledger entries (approvals) cannot be replayed in another kernel or after a restart.
         # Pass it explicitly only to replay a recorded run.
@@ -128,6 +130,10 @@ class Kernel:
         return caps
 
     def _refusal(self, node: Node, function: Function, depth: int, trust: float, now: int) -> Optional[str]:
+        if self.epigenome_guard is not None:
+            reason = self.epigenome_guard.check_admit(now)
+            if reason:
+                return reason
         if self.halted:
             return "T7 halt in force"
         if self.policy.policy_hash() != self._self.policy_hash:
@@ -199,6 +205,8 @@ class Kernel:
             reason = "capability expired"
         elif self.registry.get(cap.holder).status == NodeStatus.REVOKED:
             reason = "holder revoked"
+        elif self.epigenome_guard is not None:
+            reason = self.epigenome_guard.check_authorize(action, resource, now)
         if reason:
             self._log("authorize_refused", {"cap_id": cap.cap_id, "action": action, "resource": resource, "reason": reason}, now)
             return False
@@ -214,6 +222,11 @@ class Kernel:
     def ingest(self, node_id: str, payload: Any, now: int) -> None:
         """Receive data from a node into its isolated buffer. Payloads are data, never commands (SIK-I8)."""
         node = self.registry.get(node_id)
+        if self.epigenome_guard is not None:
+            reason = self.epigenome_guard.check_ingest(payload, now)
+            if reason:
+                self._log("ingest_refused", {"node_id": node_id, "reason": reason}, now)
+                raise SIKError(reason)
         if self.halted or node.status == NodeStatus.REVOKED or node.depth == NOT_ADMITTED:
             self._log("ingest_refused", {"node_id": node_id, "halted": self.halted}, now)
             raise SIKError("node not admitted or kernel halted")
@@ -227,6 +240,11 @@ class Kernel:
         self.perception_buffer.append({"source": cap.holder, "ts": now, "data": copy.deepcopy(entry)})
 
     def propose_to_cognition(self, cap: Capability, proposal: Any, now: int) -> None:
+        if self.epigenome_guard is not None:
+            reason = self.epigenome_guard.check_proposal(proposal, now)
+            if reason:
+                self._log("proposal_refused", {"source": cap.holder, "reason": reason}, now)
+                raise SIKError(reason)
         if not self.authorize(cap, "propose_to_cognition", "cognition:proposals", now):
             raise SIKError("propose_to_cognition refused")
         self._log("proposal", {"source": cap.holder, "digest": _digest(proposal)}, now)
