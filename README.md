@@ -28,6 +28,8 @@ The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a
 
 The reference architecture of the SPEACE programme is [SOAGS v0.2](docs/soags_v0.2.md). Its normative rules are charter §19 (*Evolution governance*); rules there marked *probe pending* are not enforced yet.
 
+The proposed [SIK Alignment Module](docs/alignment_module.md) maps external public/enterprise governance and technology processes to SIK provenance, depth, risk bands, transformation routes and evidence requirements. It is an offline assessment aid: it never authorises execution or a smart-contract/blockchain/DLT protocol.
+
 ## Quickstart
 
 Python 3.10+, no required dependencies. Optional: `cryptography` for Ed25519 founder keys (`pip install .[ed25519]`); without it the Ed25519 probe is skipped.
