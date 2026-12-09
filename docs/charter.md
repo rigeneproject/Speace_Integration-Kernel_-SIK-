@@ -1,6 +1,6 @@
 # SPEACE Integration Kernel (SIK) and interconnection charter — draft v0.2
 
-**Status:** working draft, revision v0.2 (changes from v0.1 are listed in §15) · **Date:** 7 December 2026 · **Project:** Rigene Project (`genAI_lab_brain`, `q_speace` and sibling repositories)
+**Status:** working draft, revision v0.2 (changes from v0.1 are listed in §15; evolution governance added in §19 with SOAGS v0.2) · **Date:** 7 December 2026 · **Project:** Rigene Project (`genAI_lab_brain`, `q_speace` and sibling repositories)
 **Supersedes:** nothing. **Extends:** [`CHARTER.md`](https://github.com/rigeneproject/genAI_lab_brain/blob/main/CHARTER.md) of `genAI_lab_brain` (`K1–K14`, `T1–T6`).
 
 ---
@@ -362,6 +362,9 @@ A controlled, preregistered test of the whole path with the least risk.
 | `D6` | openclaw adoption | Evaluate as transport after `EXP-N1`, behind SIK | Avoid importing its open trust model |
 | `D7` | Function names vs naming rule | **Decided (v0.2):** keep the four function names as engineering terms; the naming rule bars words that describe the system as alive | Renaming would change the policy hash preregistered for `EXP-N1` |
 | `D8` | Cryptographic dependency | **Decided (v0.2):** `cryptography` is allowed as an optional, vetted dependency for Ed25519 founder keys (`sik.crypto.Ed25519Root`). HMAC stays for capabilities and tests | With a shared HMAC secret, any verifier could also sign |
+| `D9` | Revocation across federated instances | See §19.7 | Effects of a revoked node may persist in other instances |
+| `D10` | Risk bands `B1`–`B3` in the gate or in the auditor only | See §19.7 | Risk and depth are separate dimensions (§19.3) |
+| `D11` | Drift metric for a text evolution memory | See §19.7 | `EGK-E1` cannot be calibrated without it |
 
 ---
 
@@ -673,3 +676,121 @@ Successful runs now carry `status: "ok"`. Probes: `tests/test_mapping_failures.p
 - **CommonGrid:** ODbL, confirmed. It is static context, left for later.
 
 *Probes.* `tests/test_fintraffic_weather.py`.
+
+---
+
+## 19. Evolution governance (added with SOAGS v0.2)
+
+This section is the normative part of [SOAGS v0.2](soags_v0.2.md). SOAGS is the vision and reference architecture; this section holds the rules. Where they disagree, this section wins.
+
+**Status.** Specified. A rule marked *probe pending* is not enforced yet. It becomes enforced when its probe is merged, as for every other invariant (§8). Until then, agents and contributors follow it as a rule for proposals, and the auditor reports breaches.
+
+### 19.1 Three layers
+
+| Layer | Does | Never does |
+| :--- | :--- | :--- |
+| **SIK** (mechanism) | Enforces identity, provenance, capabilities, belief channel, ledger, revocation | Holds policy of its own (§0) |
+| **EGK** (process) | Decides who may propose, assess, approve and verify a transformation, with which evidence, inside which envelope. Its policy lives in founder-signed profiles and in this section | Changes state by any path other than the SIK calls in §19.2. EGK is not a kernel and has no enforcement code of its own |
+| **Agents** (connected §14.3, work §16) | Observe, interpret, propose, and run checks they are given | Approve, merge, release, or change the rules that set their own privileges or the criteria used to verify them |
+
+### 19.2 Transformation routes
+
+Every transformation belongs to exactly one class. Each class has one route; there is no other.
+
+| Class | Transformation | Route | Who approves |
+| :--- | :--- | :--- | :--- |
+| `X-A` | Write to a registered belief store (memory, context, prompt, skill corpus) | `belief_update`; above $\kappa$ the delta is *held* until `governance_approve` (§4.4) | Kernel below $\kappa$; founder above |
+| `X-B` | `Self`, root trust policy, root profile | `release_self` or a new root profile, founder-signed (`SIK-I6`) | Founder |
+| `X-C` | Derived profile | Derived profile that only tightens (`SIK-I10`), founder-signed | Founder |
+| `X-D` | Code, tests or documents of this repository | Pull request; CI runs `python -m unittest discover -s tests -t .`; the auditor's report; founder merge (`SIK-I12`) | Founder |
+| `X-E` | Node registration, admission, promotion, quarantine, revocation | Founder-signed adoption, then `register`, `admit` one depth at a time after dwell, `quarantine`, `revoke` (§5, §14.2) | Kernel, on founder-signed input |
+| `X-F` | Weights of a model the founder controls; change of third-party model or provider | Founder decision only, recorded as a ledger note. Not an agent proposal route. Provider weights are never a belief store (§4.4) | Founder |
+| `X-G` | Change that weakens an invariant or its probe | Charter change released by the founder first, then the code (AGENTS.md) | Founder |
+
+A proposal may come from any agent or contributor. The proposer of a change is never its verifier (`EGK-E6`).
+
+### 19.3 Risk bands
+
+Risk bands `B1`–`B3` classify a **use** by impact and reversibility. They are independent of depth and provenance. Effective authorisation is the combination of function, depth, provenance, band and the active profile. A band only adds requirements; it never grants anything.
+
+| Band | Use | Before `d1` |
+| :--- | :--- | :--- |
+| `B1` | Read-only; no personal data; effects inside the record only | Nothing beyond §5 |
+| `B2` | Possible personal data (agent rule R5), or reversible writes outside the record | Recorded assessment (security, privacy, dependencies); GDPR basis; DPIA where its conditions apply (§9) |
+| `B3` | Physical actuation, safety-relevant settings, irreversible effects, biological material | Founder envelope; compensation plan recorded before action (`SIK-I5`c); hardware interlocks and actuator allow-lists; dual-use screening. Unreachable while the root profile caps efferent depth at `d0` |
+
+Assignment: proposed by an agent or contributor, approved by the founder, recorded as a ledger note `risk_band` with node id, band and reason. A node without a recorded band is treated as `B2` at the gate once band checks are implemented. *Status:* not implemented. `Node` has no band field and `admit` does not read one; this is decision `D10`.
+
+### 19.4 Evolution cycle
+
+A transformation that is meant to improve the system runs one cycle:
+
+1. **Observe**: collect events, anomalies, failures and results of SIK instances and runs (ledgers, `summary.json`).
+2. **Interpret**: look for patterns and gaps, on **exploration** data only.
+3. **Hypothesise**: write the proposal with a refutable hypothesis, the expected result, the metric, the stop rule and the cost budget, and hash it before confirmation data are read.
+4. **Verify**: test independently on **confirmation** data, with simulations, fixtures, mutation checks and adversarial inputs. Run it in a sandbox with resource limits.
+5. **Govern**: approval through the route of its class (§19.2) and band (§19.3).
+6. **Apply**: through SIK only, versioned, with rollback.
+7. **Evaluate**: compare the observed with the expected result. Record the outcome, including null results, in the evolution memory.
+
+The Verify and Govern steps are the selection that an update rule needs to be evolution rather than a random walk (SOAGS v0.2 §5.4).
+
+### 19.5 Rules `EGK-E1`–`EGK-E7`
+
+| Code | Rule | Probe | Status |
+| :--- | :--- | :--- | :--- |
+| `EGK-E1` | **Evolution memory is a belief store.** Any memory that carries results between cycles is registered with `add_belief_store` (kind, drift metric, $\kappa$, rollback format), and every write passes `belief_update`. At first every delta is *held* ($\kappa = 0$) until calibrated with canary writes | A write that bypasses `belief_update` is refused; a canary write from a `d2` agent is held | Probe pending |
+| `EGK-E2` | **Hypotheses before data.** Exploration and confirmation data are disjoint. The proposal hash is in the ledger before the first confirmation read. Reuse of a holdout is controlled (`lab_specification_v0.3` App. B, Thresholdout) | A confirmation read whose timestamp precedes its proposal hash fails the check | Probe pending |
+| `EGK-E3` | **Learning orders proposals, never admissions.** What an agent learns may rank its proposals. It never enters trust $\tau$, thresholds $\theta$, dwell, anomaly window, provenance floors or any profile field | Profile and policy hashes unchanged after an agent run; static check that `sik/policy.py` reads no agent output | Probe pending |
+| `EGK-E4` | **Observed content stays data.** Third-party text (station names, catalogue descriptions, payloads) is stored in typed fields, quoted, and capped at a fixed length. It is never written as free text into an agent's prompt, instructions or memory | Fixtures with hostile names produce no change in proposals beyond the quoted field; no observed string appears unquoted in a rendered agent context | Probe pending (kernel side: `SIK-I8`) |
+| `EGK-E5` | **Criteria fixed before the cycle.** Utility, metric, cost budget (requests, wall time, tokens; energy where hardware is claimed) and baseline are fixed in the hypothesis. Improvement claims use an equal-budget baseline and an anytime-valid e-process ($\alpha_{rel} = 0.05$). Agreement between agents is not evidence | Promotion record without a hypothesis hash, baseline or test statistic is refused by the auditor's check | Probe pending |
+| `EGK-E6` | **The proposer does not verify or set its own rules.** The proposer of a change is not its verifier. No agent can change the rules that set its privileges (`sik/agent_roles.py`, profiles, this charter) or the criteria used to verify it (tests, auditor) without a founder merge | Extends `SIK-I11`, `SIK-I12`: PR author ≠ approver; agent tool allow-lists unchanged | Partly enforced (`SIK-I11`, `SIK-I12`; branch protection) |
+| `EGK-E7` | **Every decision cites evidence.** A promotion, approval or release has a ledger entry or PR text with: the test run id, the statistic or check result, the hypothesis hash and the commit | Auditor check over the ledger and merged PRs | Probe pending |
+
+### 19.6 Traceability matrix
+
+Each requirement has an id, a source, a responsible component, a status (*concept* → *specified* → *implemented* → *verified*), its probe or evidence, and the date of the last check. The first rows cover this repository; phase 0 of SOAGS v0.2 §13 extends the matrix to `q_speace`, `cellular_speace`, `b_speace` and the other repositories.
+
+| Id | Requirement | Source | Component | Status | Probe / evidence | Checked |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `GGF-P1` | Reachable is not open | §0, SOAGS §7.1 | `transport/egress.py`, `sik/registry.py` | Verified | `SIK-I0` probes | 2026-12-09 |
+| `SIK-I1`–`SIK-I12` | Kernel invariants | §8 | `sik/` | Verified | `tests/`; §17 mutants | 2026-12-09 |
+| `X-A`–`X-G` | Transformation routes | §19.2 | Kernel + founder | Specified | Existing calls; no route check yet | 2026-12-09 |
+| `B1`–`B3` | Risk bands | §19.3 | `sik/types.py`, `sik/kernel.py` | Specified | None | 2026-12-09 |
+| `EGK-E1`–`EGK-E5`, `EGK-E7` | Evolution rules | §19.5 | Auditor, kernel | Specified | Probe pending | 2026-12-09 |
+| `EGK-E6` | Proposer ≠ verifier | §19.5 | Agent roles, repository settings | Implemented | `tests/test_agent_roles.py` | 2026-12-09 |
+| `LC-*` | Lifecycle (SOAGS §10) | SOAGS §10 | Kernel, discovery | Implemented, except assessment and decommissioning | `tests/test_sik_ecosystem.py` | 2026-12-09 |
+| `MET-*` | Metrics (SOAGS §9) | SOAGS §9 | Mapping runs, auditor | Concept | None | 2026-12-09 |
+
+### 19.7 Open decisions added
+
+| Id | Decision | Proposed default |
+| :--- | :--- | :--- |
+| `D9` | Revocation across federated instances: how a revocation in one kernel reaches instances that consumed the node's data | Signed revocation list per system (`T10`), pulled at each start and every 24 h; dependent deltas held until checked |
+| `D10` | Risk bands in the kernel: a `band` field on `Node` and a gate check, or ledger notes read by the auditor only | Ledger notes first; gate check after one study |
+| `D11` | Drift metric for an evolution memory of text records | Two levels as in §4.4 (structural hash, then a fixed probe set); $\kappa = 0$ until calibrated |
+
+`D2` (who may vouch for `P2`), `D-C` (capability renewal) and `D3` (static or adaptive $\kappa$) stay open and bear directly on this section.
+
+### 19.8 Order of work and first tasks for agents
+
+Order: inventory (phase 0) → this section (phase 1) → probes for `EGK-E1`–`EGK-E7` using the existing verification (phase 2) → evolution memory as a registered belief store with held deltas only (phase 3) → any extension of the agent interface, only by charter change (phase 4).
+
+Tasks inside the existing roles (§16, all at or below `d2`, each delivered as a pull request):
+
+| Role | Task |
+| :--- | :--- |
+| `speace-coordinator` | Fill the §19.6 matrix for this repository, and list contradictions between this section, SOAGS v0.2 and the code in `reports/coordination/` |
+| `speace-auditor` | Write the probes for `EGK-E3` and `EGK-E4` first (no new kernel API needed), run the mutation check on them, report in `reports/audit/` |
+| `speace-catalogue-scout` | No change. Mapping runs keep the §18 procedure. A proposed band for each proposed catalogue is optional |
+
+No task above admits, promotes, adopts, contacts a new device, or changes a profile. Those stay with the founder.
+
+### 19.9 What changes for a running mapping instance
+
+Nothing changes until code lands. A mapping run (§18) keeps its derived profile, its ephemeral root key and its proposal-only pass. When the §19 probes are merged:
+- reports gain cost figures and rejection counts by reason (`MET-*`);
+- third-party strings in reports are quoted and length-capped (`EGK-E4`);
+- if band checks are adopted (`D10`), proposals carry a proposed band.
+
+A new root profile (`speace-cell-v0.5`) is needed only if band checks enter the gate. Runs before and after it are compared on the same catalogue and area.
