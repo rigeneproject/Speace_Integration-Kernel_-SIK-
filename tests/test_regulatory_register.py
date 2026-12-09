@@ -105,7 +105,7 @@ class TestSIKI13OnlyAddsRequirements(unittest.TestCase):
                     mods.update(a.name for a in node.names)
                 elif isinstance(node, ast.Import):
                     mods.update(a.name for a in node.names)
-            self.assertFalse({m for m in mods if "regulatory_register" in m}, name)
+            self.assertFalse({m for m in mods if "alignment" in m or "regulatory_register" in m}, name)
 
     def test_alignment_module_has_no_network_code(self):
         tree = ast.parse((REPO_ROOT / "sik" / "regulatory_register.py").read_text(encoding="utf-8"))

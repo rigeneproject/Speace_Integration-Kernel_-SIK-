@@ -134,7 +134,7 @@ Domain packs add evidence; they never lower SIK requirements.
 | Agentic AI | role, autonomy envelope, human oversight, logging, evaluation, model/provider change | associative depth cap; model/provider route `X-F`; proposer ≠ verifier |
 | Smart contracts | contract identity/version, audit, upgrade/pause authority, finality, replay, key custody | no execution until a protocol is founder-authorised; attestation is not admission |
 | Blockchain/DLT | validator/operator governance, identity, finality, privacy/erasure conflicts, exit | D1/D2 founder decisions; public ledger ≠ declared-open device source |
-| Tokenised systems | token rights, issuer/operator role, custody, settlement, consumer/financial applicability, loss allocation | at least `B2`; irreversible/financial effects may require `B3` controls |
+| Tokenised systems | token rights, issuer/operator role, custody, settlement, consumer/financial applicability, loss allocation | `B3` for any token or financial effect; rule `AL-3` controls before execution |
 | IoT | operator declaration, licence/terms, device identity, firmware/update, credentials, vulnerability handling | catalogue-only discovery; entries remain proposals/P0 through catalogue |
 | Robotics | safety case, operating envelope, interlocks, emergency stop, supervision, incidents | `B3`; unreachable for actuation while efferent depth is capped at `d0` |
 | Industry 4.0/5.0 | OT/IT zones and conduits, safety/availability, worker impact, change management | function/depth cells plus sector assessment; no direct OT access by alignment |
@@ -160,10 +160,14 @@ blocked under that profile; it is not silently reinterpreted.
 ### 5.2 Risk bands
 
 - `B1`: read-only, no personal data, effects inside the record.
-- `B2`: possible personal data or reversible external/financial/token effects;
+- `B2`: possible personal data, or reversible writes outside the record;
   recorded assessment and applicable legal basis before progression.
 - `B3`: safety-relevant, physical, irreversible or biological effects; founder
-  envelope, compensation/rollback plan, interlocks and allow-lists.
+  envelope, compensation/rollback plan, interlocks and allow-lists. Any token or
+  financial effect, and any DLT or smart-contract execution, is irreversible and
+  therefore `B3` (charter §19.3, §20 rule `AL-4`), whatever the proposer declares.
+
+The band follows the facts. A declared flag can raise it, never lower it.
 
 A band adds requirements. It never grants depth or capability.
 
@@ -199,6 +203,14 @@ execution. Before any execution proposal can leave `founder_decision` or
 8. token/financial rights, custody, settlement and loss allocation;
 9. audit, tests, monitoring and exit/migration plan;
 10. the founder decision under D1/D2 and any new root profile required.
+
+The flag `dlt_protocol_authorised` is a claim. It counts only together with the
+founder decisions of the stage (charter §20.5): `D2`, `D13` and `D14` for an
+economic act (stage `S3`); `D1-anchor` and `D12` for any other ledger write
+(stage `S1`). They are passed as `decisions`, the output of
+`regulatory_register.verified_decisions`, which checks each founder signature.
+Without them the evidence pack names the missing decisions and execution stays
+blocked.
 
 Read-only research may be proposed as observation. It does not authorise a
 wallet, transaction, payment, on-chain identity, attestation or device contact.
@@ -260,12 +272,22 @@ result, commit/profile and approver (`EGK-E7`).
 - `AlignmentDomain`, `AlignmentMode`, `ChangeClass`, `AlignmentStatus`;
 - `AlignmentRequest`, a typed offline input;
 - `AlignmentAssessment`, with route, band, blockers, evidence and controls;
-- `assess_alignment(request, depth_caps=None)`, defaulting to v0.4 caps.
+- `assess_alignment(request, depth_caps=None, *, profile=None, decisions=frozenset())`.
+  Caps and provenance floors come from `profile` (default: the newest root,
+  `speace-cell-v0.4`); `depth_caps` still overrides the caps. `decisions` are
+  founder decision ids whose signatures verified;
+- `applicable_frameworks(request)`: the frameworks of the register in
+  [`sik/regulatory_register.py`](../sik/regulatory_register.py) for the request's
+  jurisdictions (plus international ones) and domains, listed in the assessment;
+- `record(kernel, assessment, now)`: ledger note `alignment_process`, no state change.
 
 `authorises_execution` is always `False`. Tests in
 `tests/test_alignment_module.py` cover catalogue proposals, prohibited
 discovery, personal data, profile caps, B3 actuation and unauthorised DLT
-execution.
+execution. Integration probes (charter §20) cover the band of token effects,
+self-claimed authorisation, signed decisions, caps from the profile, provenance
+floors, jurisdictions, monotonicity in risk facts and the absence of state
+changes; five mutants of the fixes were all detected on 2026-12-09.
 
 ## 11. Founder decisions required
 
@@ -274,7 +296,7 @@ execution.
 | `D-ALIGN-1` | Make this module normative in the charter or keep it a proposal aid | Proposal aid first; charter amendment only after one assessed pilot |
 | `D-ALIGN-2` | Who may approve source/applicability records | Named human owner plus independent verifier; agents propose only |
 | `D-ALIGN-3` | Whether B2/B3 checks enter the gate | Follow D10: ledger/auditor first, gate after evidence |
-| `D-ALIGN-4` | Any authorised DLT/smart-contract protocol | None until D1/D2 and a protocol-specific evidence pack are approved |
+| `D-ALIGN-4` | Any authorised DLT/smart-contract protocol | None until the decisions of the stage (charter §20.5: `S1` `D1-anchor`, `D12`; `S2` `D2`; `S3` `D2`, `D13`, `D14`) are signed and a protocol-specific evidence pack is approved |
 | `D-ALIGN-5` | Public/enterprise pilot scope | One read-only catalogue or governance process; no actuation, token movement or direct device contact |
 
 ## 12. Roadmap

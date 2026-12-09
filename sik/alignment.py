@@ -5,14 +5,28 @@ and evidence requirements. It deliberately has no network code and no authority:
 an assessment never admits a node, grants a capability, approves a change or
 authorises execution. Those decisions remain with the SIK gate and the founder
 (charter sections 14, 19.1 and 19.2).
+
+Integration with the regulatory register (charter section 20):
+
+- the risk band follows the facts by the letter of section 19.3: any token or
+  financial effect, and any DLT or smart-contract execution, is irreversible and
+  therefore B3; a declared flag can raise the band, never lower it;
+- a DLT authorisation counts only when the founder decisions it needs are in
+  `decisions`, the output of `regulatory_register.verified_decisions` (founder
+  signatures). The `dlt_protocol_authorised` flag alone is a claim, not proof;
+- depth caps and provenance floors come from the active profile, not constants;
+- `jurisdictions` and `domains` select the applicable frameworks of the register;
+- economic execution needs the controls of rule AL-3 to be implemented.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, Iterable, List, Tuple
+from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Tuple
 
+from . import regulatory_register as rr
+from .profile import SPEACE_CELL_V0_4, KernelProfile
 from .types import Function, Provenance
 
 
@@ -53,15 +67,25 @@ class AlignmentStatus(str, Enum):
     BLOCKED = "blocked"
 
 
-# Current root-profile caps (speace-cell-v0.4). They are inputs, not constants of
-# nature: a caller assessing another released profile must pass that profile's
-# caps explicitly.
-V0_4_DEPTH_CAPS: Dict[Function, int] = {
-    Function.AFFERENT: 1,
-    Function.EFFERENT: 0,
-    Function.ASSOCIATIVE: 2,
-    Function.REGULATORY: 0,
-}
+DEFAULT_PROFILE: KernelProfile = SPEACE_CELL_V0_4
+
+
+def profile_depth_caps(profile: KernelProfile) -> Dict[Function, int]:
+    """Depth caps of a released profile, read from its body schema."""
+    return {f: profile.body_schema.get(f.value, {}).get("max_depth", -1) for f in Function}
+
+
+# Caps of speace-cell-v0.4, kept for callers of the first version. Read from the profile, so
+# they cannot drift from it.
+V0_4_DEPTH_CAPS: Dict[Function, int] = profile_depth_caps(SPEACE_CELL_V0_4)
+
+# Register domains each alignment domain draws its frameworks from.
+_REGISTER_DOMAINS: Dict["AlignmentDomain", Tuple[rr.Domain, ...]] = {}
+
+# Founder decisions a DLT execution needs (charter section 20.5): economic acts are stage S3,
+# any other ledger write is stage S1.
+DLT_ECONOMIC_DECISIONS: FrozenSet[str] = frozenset({"D2", "D13", "D14"})
+DLT_WRITE_DECISIONS: FrozenSet[str] = frozenset({"D1-anchor", "D12"})
 
 _ROUTE_BY_CHANGE: Dict[ChangeClass, str] = {
     ChangeClass.OBSERVATION: "proposal-only",
@@ -119,6 +143,32 @@ _DOMAIN_EVIDENCE: Dict[AlignmentDomain, Tuple[str, ...]] = {
 }
 
 
+_REGISTER_DOMAINS.update({
+    AlignmentDomain.AGENTIC_AI: (rr.Domain.AGENTIC_AI,),
+    AlignmentDomain.SMART_CONTRACT: (rr.Domain.DLT,),
+    AlignmentDomain.BLOCKCHAIN_DLT: (rr.Domain.DLT,),
+    AlignmentDomain.TOKENISED_SYSTEM: (rr.Domain.TOKENISATION,),
+    AlignmentDomain.IOT: (rr.Domain.IOT,),
+    AlignmentDomain.ROBOTICS: (rr.Domain.ROBOTICS,),
+    AlignmentDomain.INDUSTRY_4_0_5_0: (rr.Domain.INDUSTRY,),
+    AlignmentDomain.SMART_CITY: (rr.Domain.SMART_CITY,),
+    AlignmentDomain.PUBLIC_GOVERNANCE: (rr.Domain.DATA, rr.Domain.CRIMINAL),
+    AlignmentDomain.ENTERPRISE_GOVERNANCE: (rr.Domain.CYBER,),
+})
+
+# Register entries that apply wherever the process runs.
+_GLOBAL_JURISDICTIONS = frozenset({"international", "open protocol"})
+
+
+def applicable_frameworks(request: "AlignmentRequest",
+                          register: Tuple[rr.Framework, ...] = rr.REGISTER) -> Tuple[str, ...]:
+    """Register frameworks of the request's jurisdictions (plus international ones) and domains."""
+    wanted = {j.strip().lower() for j in request.jurisdictions} | _GLOBAL_JURISDICTIONS
+    domains = {d for a in request.domains for d in _REGISTER_DOMAINS[a]}
+    return tuple(sorted(f.framework_id for f in register
+                        if f.jurisdiction.lower() in wanted and domains & set(f.domains)))
+
+
 @dataclass(frozen=True)
 class AlignmentRequest:
     """A typed description of an external process to align with SIK.
@@ -171,6 +221,7 @@ class AlignmentAssessment:
     controls: Tuple[str, ...]
     next_step: str
     authorises_execution: bool = False
+    frameworks: Tuple[str, ...] = ()
 
     def record(self) -> Dict[str, object]:
         return {
@@ -183,6 +234,7 @@ class AlignmentAssessment:
             "controls": list(self.controls),
             "next_step": self.next_step,
             "authorises_execution": self.authorises_execution,
+            "frameworks": list(self.frameworks),
         }
 
 
@@ -198,9 +250,17 @@ def _unique(items: Iterable[str]) -> Tuple[str, ...]:
 
 def assess_alignment(
     request: AlignmentRequest,
-    depth_caps: Dict[Function, int] | None = None,
+    depth_caps: Optional[Dict[Function, int]] = None,
+    *,
+    profile: Optional[KernelProfile] = None,
+    decisions: FrozenSet[str] = frozenset(),
 ) -> AlignmentAssessment:
-    """Assess alignment without granting authority or contacting any system."""
+    """Assess alignment without granting authority or contacting any system.
+
+    `profile` is the active profile (default: the newest root, speace-cell-v0.4); its caps and
+    trust policy apply unless `depth_caps` overrides the caps. `decisions` holds the founder
+    decision ids whose signatures verified (`regulatory_register.verified_decisions`).
+    """
 
     if not request.process_id or any(ch.isspace() for ch in request.process_id):
         raise ValueError("process_id must be a non-empty token without whitespace")
@@ -209,7 +269,8 @@ def assess_alignment(
     if request.requested_depth < 0 or request.requested_depth > 3:
         raise ValueError("requested_depth must be between 0 and 3")
 
-    caps = dict(V0_4_DEPTH_CAPS if depth_caps is None else depth_caps)
+    active = profile if profile is not None else DEFAULT_PROFILE
+    caps = dict(profile_depth_caps(active) if depth_caps is None else depth_caps)
     blockers: List[str] = []
     conditions: List[str] = []
     founder_decisions: List[str] = []
@@ -228,6 +289,12 @@ def assess_alignment(
 
     for domain in request.domains:
         evidence.extend(_DOMAIN_EVIDENCE[domain])
+
+    frameworks = applicable_frameworks(request)
+    if not request.jurisdictions:
+        conditions.append("name the jurisdictions where the process runs, so its frameworks can be selected")
+    elif frameworks:
+        evidence.append("applicability check against register frameworks: " + ", ".join(frameworks))
 
     if request.scan_or_probe:
         blockers.append("scans, probes and scan-index discovery are prohibited (SIK-I0/SIK-I9)")
@@ -259,11 +326,22 @@ def assess_alignment(
             f"requested {request.requested_function.value} depth {request.requested_depth} "
             f"exceeds active profile cap {cap}; a founder-released profile change is required"
         )
+    floor = active.policy.effective_min_provenance(request.requested_function, request.requested_depth)
+    if floor is None:
+        blockers.append(f"{request.requested_function.value} depth {request.requested_depth} is "
+                        f"unreachable under the trust policy of {active.profile_id}")
+    elif request.provenance != Provenance.X and request.provenance < floor:
+        blockers.append(f"{request.requested_function.value} depth {request.requested_depth} needs "
+                        f"provenance {floor.name} or higher; request has {request.provenance.name} (charter section 5)")
 
+    # Band from the facts (charter section 19.3). A token or financial effect moves value, and a
+    # DLT or smart-contract execution writes a public record: both are irreversible, so B3.
+    dlt_execution = request.smart_contract_or_dlt and request.mode == AlignmentMode.EXECUTE
     risk_band = "B1"
-    if request.personal_data or request.financial_or_token_effect:
+    if request.personal_data:
         risk_band = "B2"
-    if request.safety_relevant or request.physical_actuation or request.irreversible_effect:
+    if (request.safety_relevant or request.physical_actuation or request.irreversible_effect
+            or request.financial_or_token_effect or dlt_execution):
         risk_band = "B3"
 
     if request.personal_data:
@@ -285,6 +363,18 @@ def assess_alignment(
             blockers.append("B3 execution requires a recorded founder envelope")
         elif request.mode != AlignmentMode.OBSERVE:
             founder_decisions.append("approve the B3 envelope, safety case and compensation plan")
+        if request.mode == AlignmentMode.EXECUTE and caps.get(Function.EFFERENT, -1) < 1:
+            blockers.append(f"B3 execution is unreachable while {active.profile_id} caps efferent "
+                            f"at d{caps.get(Function.EFFERENT, -1)} (charter section 19.3)")
+
+    if request.financial_or_token_effect:
+        controls.append("AL-3: accountable person, ledger keys apart from the root key, per-agent spending caps")
+        evidence.append("signed mandate naming the accountable person, cap, expiry and allowed counterparties")
+        if request.mode == AlignmentMode.EXECUTE:
+            missing = [c for c in rr.ECONOMIC_CONTROLS
+                       if rr.CONTROLS[c].status != rr.ControlStatus.IMPLEMENTED]
+            if missing:
+                blockers.append("economic execution needs controls not yet implemented (AL-3): " + ", ".join(missing))
 
     dlt_in_scope = request.smart_contract_or_dlt or any(
         domain in {
@@ -294,7 +384,12 @@ def assess_alignment(
         }
         for domain in request.domains
     )
-    if dlt_in_scope and not request.dlt_protocol_authorised:
+    needed = DLT_ECONOMIC_DECISIONS if request.financial_or_token_effect else DLT_WRITE_DECISIONS
+    dlt_authorised = request.dlt_protocol_authorised and needed <= decisions
+    if dlt_in_scope and request.dlt_protocol_authorised and not dlt_authorised:
+        evidence.append("claimed DLT authorisation is not backed by founder-signed decisions: "
+                        + ", ".join(sorted(needed - decisions)))
+    if dlt_in_scope and not dlt_authorised:
         if request.mode == AlignmentMode.EXECUTE:
             blockers.append("no smart-contract/blockchain/DLT protocol is authorised for execution")
         else:
@@ -336,4 +431,10 @@ def assess_alignment(
         controls=_unique(controls),
         next_step=next_step,
         authorises_execution=False,
+        frameworks=frameworks,
     )
+
+
+def record(kernel: Any, assessment: AlignmentAssessment, now: int) -> Dict[str, Any]:
+    """Write an assessment to the ledger as a note. It grants nothing and changes no kernel state."""
+    return kernel.note("alignment_process", assessment.record(), now)
