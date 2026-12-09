@@ -84,8 +84,7 @@ def main() -> None:
     text = render(PROFILES[args.profile], args.date)
     out = Path(args.out) if args.out else REPO_ROOT / "reports" / "alignment" / f"{args.date}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8", newline="
-")
+    out.write_text(text, encoding="utf-8", newline="\n")
     print(out)
 
 

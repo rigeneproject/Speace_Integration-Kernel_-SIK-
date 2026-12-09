@@ -204,5 +204,17 @@ class TestDLTStages(unittest.TestCase):
         self.assertEqual(al.verified_decisions(b"not-the-root", "speace", [(d2, good)]), frozenset())
 
 
+class TestReportScript(unittest.TestCase):
+    def test_report_renders_with_lf_and_names_every_stage(self):
+        import sys
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import run_alignment_report as report
+        text = report.render(SPEACE_CELL_V0_4, "2026-12-09")
+        self.assertNotIn("\r", text)
+        for stage in al.DLT_STAGES:
+            self.assertIn(f"### {stage.stage_id}:", text)
+        self.assertIn(al.register_sha256(), text)
+
+
 if __name__ == "__main__":
     unittest.main()
