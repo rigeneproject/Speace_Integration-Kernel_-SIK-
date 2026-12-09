@@ -70,8 +70,13 @@ class AgentHandle:
     # -------------------------------------------------------------- suggestions (founder reviews)
     def suggest_catalog(self, spec: Dict[str, Any], now: int) -> Dict[str, Any]:
         """Suggest a public catalogue for discovery. Refused unless HTTPS with a licence link."""
-        spec = self._bounded(spec)
-        endpoint, licence = str(spec.get("endpoint", "")), str(spec.get("licence_url", ""))
+        bounded = self._bounded(spec)
+        # EGK-E4: retain only typed catalogue fields; observed free text is not stored in notes.
+        spec = {
+            "endpoint": str(bounded.get("endpoint", ""))[:512],
+            "licence_url": str(bounded.get("licence_url", ""))[:512],
+        }
+        endpoint, licence = spec["endpoint"], spec["licence_url"]
         reason = None
         if urlsplit(endpoint).scheme != "https" or urlsplit(endpoint).username:
             reason = "catalogue endpoint must be plain https without credentials"

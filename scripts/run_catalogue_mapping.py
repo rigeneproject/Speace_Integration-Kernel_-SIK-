@@ -120,14 +120,17 @@ def position(spec: CatalogSpec, raw: Any) -> Optional[Tuple[float, float]]:
 
 
 def phenomena(spec: CatalogSpec, raw: Any) -> List[str]:
+    # EGK-E4: observed labels are capped data, never free-form instructions.
     if spec.parser == "opensensemap":
-        return [str(s.get("title", "?")) for s in raw.get("sensors") or [] if isinstance(s, dict)]
-    if spec.parser == "sensor_community":
-        return [str(v.get("value_type", "?")) for v in raw.get("sensordatavalues") or [] if isinstance(v, dict)]
-    if spec.parser == "ogc_sensorthings":
-        return [str((d.get("ObservedProperty") or {}).get("name") or d.get("name", "?"))
-                for d in raw.get("Datastreams") or [] if isinstance(d, dict)]
-    return []
+        values = [str(s.get("title", "?")) for s in raw.get("sensors") or [] if isinstance(s, dict)]
+    elif spec.parser == "sensor_community":
+        values = [str(v.get("value_type", "?")) for v in raw.get("sensordatavalues") or [] if isinstance(v, dict)]
+    elif spec.parser == "ogc_sensorthings":
+        values = [str((d.get("ObservedProperty") or {}).get("name") or d.get("name", "?"))
+                  for d in raw.get("Datastreams") or [] if isinstance(d, dict)]
+    else:
+        values = []
+    return [value[:120] for value in values]
 
 
 def aggregate(spec: CatalogSpec, responses: List[Any]) -> Dict[str, Any]:
@@ -170,7 +173,7 @@ def write_report(out: Path, s: Dict[str, Any]) -> None:
         "",
         "| Phenomenon | Entries |",
         "| --- | --- |",
-        *[f"| {k} | {v} |" for k, v in agg["phenomena"].items()],
+        *[f"| {json.dumps(k, ensure_ascii=False)} | {v} |" for k, v in agg["phenomena"].items()],
         "",
         f"Grid ({GRID}° cells, south-west corner lat,lon → entries, personal-flagged excluded):",
         "",
