@@ -53,13 +53,18 @@ class AgentHandle:
     def guide(self) -> str:
         """System-prompt fragment for the agent: rules plus the map it is working against."""
         m = build_map(self._kernel)
-        return "\n".join([
+        lines = [
             f"You are connected to SPEACE instance {m['system_id']} (Self v{m['self_version']}) as node {self.node_id}.",
             f"Ecosystem map sha256 {m['map_sha256']}; policy {m['policy_hash'][:16]}.",
             f"Gaps: no members for {m['gaps']['functions_without_members'] or 'none'}; free slots in {m['gaps']['functions_with_free_slots'] or 'none'}.",
             "Rules:",
             *AGENT_RULES,
-        ])
+        ]
+        # Project rules come from the kernel's profile (A2). They add to R1-R7 and never replace them.
+        project_rules = tuple(getattr(self._kernel, "project_rules", ()))
+        if project_rules:
+            lines += [f"Project rules for {m['system_id']} (in addition to R1-R7):", *project_rules]
+        return "\n".join(lines)
 
     # -------------------------------------------------------------- acting through capabilities
     def propose(self, cap: Capability, proposal: Any, now: int) -> None:
