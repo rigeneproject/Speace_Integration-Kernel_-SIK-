@@ -4,7 +4,10 @@
 §19–§20 and SREIL. This document changes no charter text, `Self`, policy,
 profile, role or authorisation. It is a developmental plan for founder review.
 The staged implementation sequence, including the safe Phase 2.5
-morphogenetic priority layer, is in [`roadmap.md`](roadmap.md).
+morphogenetic priority layer, is in [`roadmap.md`](roadmap.md). The
+cognitive/body/kernel reading, the organ map, the maturity metrics and the
+External Ecosystem Intelligence module are in
+[`brain-body-kernel.md`](brain-body-kernel.md).
 
 ## 1. Answer in one sentence
 
