@@ -28,4 +28,5 @@ This file is for any AI agent (coding assistant or runtime agent) that works on 
 - Never add discovery sources that scan, probe or query scan indexes. New sources are public catalogues added to `STARTING_CATALOGS` or to a profile's allow-list, with their terms page snapshotted.
 - A change that weakens an invariant (`SIK-I0`–`SIK-I11`) or its probe needs a charter change first ([`docs/charter.md`](docs/charter.md)), released by the founder.
 - Derived profiles may only tighten (`SIK-I10`). Loosening needs a new root profile.
+- A derived profile may add project rules (`project_rules`, ids other than `R<n>`); `guide()` shows them after R1–R7. They add restrictions for one project's agents and never replace a rule above ([`docs/adaptations/q_speace.md`](docs/adaptations/q_speace.md) §3.1).
 - Run `python -m unittest discover -s tests -t .` before proposing a change.

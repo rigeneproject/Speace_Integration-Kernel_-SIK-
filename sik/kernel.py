@@ -42,6 +42,7 @@ class Kernel:
         now: int = 0,
         instance_nonce: Optional[str] = None,
         epigenome_guard: Any = None,
+        project_rules: Tuple[str, ...] = (),
     ):
         self.policy = policy or TrustPolicy()
         if self_record.policy_hash != self.policy.policy_hash():
@@ -61,6 +62,8 @@ class Kernel:
         self.tripwires: List[Dict[str, Any]] = []
         self.halted = False
         self.epigenome_guard = epigenome_guard
+        # Read-only text for agent guides (profile field, A2); it grants and checks nothing.
+        self.project_rules: Tuple[str, ...] = tuple(project_rules)
         # A fresh nonce per kernel instance makes every ledger history unique, so founder signatures
         # bound to ledger entries (approvals) cannot be replayed in another kernel or after a restart.
         # Pass it explicitly only to replay a recorded run.

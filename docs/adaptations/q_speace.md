@@ -13,8 +13,9 @@ modules.
 | :--- | :--- |
 | SIK kernel, profiles, `derive`, `loosenings`, `AgentHandle`, `spece_macro` phases 1–5 | implemented (SIK `main`) |
 | `q_speace` runtime T268, ledger T269-02, `evals/` T269, kill switch | implemented (`q_speace`) |
-| Derived profile values (§3) | checked with `derive`; profile file not yet created (A1, needs founder signature) |
-| `SIKGateLayer`, action map, MCP tools, kill-switch bridge, success experiment | planned (A2–A5, §6) |
+| Derived profile `Q_SPEACE_CELL_V0_1` and `profiles/q_speace-cell-v0.1.json` (A1) | implemented, **unsigned**: loads with its parent, but not as a founder release until signed |
+| Project rules Q1–Q7 in the profile, shown by `AgentHandle.guide()` (A2) | implemented; probes in `tests/test_q_speace_profile.py` |
+| `SIKGateLayer`, action map, MCP tools, kill-switch bridge, success experiment | planned (A3–A5, §6) |
 | Earth-feed catalogues, `SeedContactLayer` admission, quantum/Sevo/orchestrator tools, multiple instances | deferred until T267 is reported and T268-25 is decided (§2.1) |
 
 ## 1. Decision: derive, do not fork
@@ -98,6 +99,33 @@ Derived from `speace-cell-v0.4`; every value is equal or stricter.
 
 Checked on 2026-12-10: `speace-cell-v0.4.derive(...)` with these values is
 accepted and `loosenings(v0.4, q_speace-cell-v0.1)` returns `[]`.
+
+### 3.1 Project rules (A2)
+
+A profile may carry `project_rules`: text shown to the project's agents after
+R1–R7. They are not part of the trust policy or `Self`, so they grant and
+check nothing; they enter the profile hash only when present, so the hashes of
+v0.1–v0.4 are unchanged. Rules:
+
+- each starts with an id such as `Q1`; `R<n>` ids are reserved for the generic
+  rules, so a project rule cannot replace one;
+- at most 16 rules of at most 400 characters, no duplicate ids;
+- a further derivation must keep every rule of its parent unchanged and may
+  add rules (`loosenings` reports a removed or edited rule).
+
+The q_speace rules: Q1 computational model, no consciousness claim; Q2
+entanglement as a resource only; Q3 frozen modules untouched until T267; Q4
+BCEL gate and tests; Q5 no real quantum backend without noise model and
+energy/Sevo gate; Q6 changes by reviewed pull request, never self-applied; Q7
+no actuation of any kind.
+
+### 3.2 Release
+
+`profiles/q_speace-cell-v0.1.json` is the unsigned release candidate
+(`profile_sha256` `809afc38…`). To release it, the founder signs
+`Q_SPEACE_CELL_V0_1.signing_body()` with the offline root key and writes the
+file with `to_json(signature)`; a cell then loads it with
+`KernelProfile.from_json(text, parent=SPEACE_CELL_V0_4, root=<public root>)`.
 
 ## 4. How a generative agent uses it
 
