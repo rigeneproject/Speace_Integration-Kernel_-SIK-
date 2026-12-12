@@ -9,6 +9,8 @@ cognitive/body/kernel reading, the organ map, the maturity metrics and the
 External Ecosystem Intelligence module are in
 [`brain-body-kernel.md`](brain-body-kernel.md).
 
+Offline capability experiments for agent review: [SIK-ECR-01 registry](ecr-01.md) and [SIK-ECR-02 dependency graph](ecr-02.md) with [synthetic results](../../reports/ecr-02.json). Neither grants authority.
+
 ## 1. Answer in one sentence
 
 A kernel cannot manufacture political, scientific or economic will, but it can
