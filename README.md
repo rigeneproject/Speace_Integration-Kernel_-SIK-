@@ -27,6 +27,8 @@ The basic unit (*cellula fondamentale*) from which every SPEACE instance is buil
 | Offline simulator of SREIL stage `E0` (proposed; outside the kernel, no authority) | [`sreil/e0.py`](sreil/e0.py), [`docs/sreil/`](docs/sreil/) | — |
 | Offline SPEACE Macro record validators (proposed; outside the kernel, no authority) | [`spece_macro/offline.py`](spece_macro/offline.py), [`docs/spece_macro_offline.md`](docs/spece_macro_offline.md) | — |
 
+For a cloud peer reaching a local agent behind NAT, follow the [HTTPS gateway guide](docs/local-online-gateway-protocol.md). Check for an existing treaty before installation.
+
 The specification is [`docs/charter.md`](docs/charter.md). Every invariant has a probe in [`tests/`](tests/): a test written to fail if the invariant breaks.
 
 The reference architecture of the SPEACE programme is [SOAGS v0.2](docs/soags_v0.2.md). Its normative rules are charter §19 (*Evolution governance*); rules there marked *probe pending* are not enforced yet.
