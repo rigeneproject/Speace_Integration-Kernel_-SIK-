@@ -246,7 +246,9 @@ qualsiasi adozione; nessuno è autorizzato da questa specifica.
    controparte.
 6. **Ricevuta ed esito**: accettazione/rifiuto ed esito misurato tornano
    come ricevute firmate; scostamenti tra proposto e misurato alimentano
-   l'evidenza (anche in negativo).
+   l'evidenza (anche in negativo). Ricevute ed esiti sono registrati anche
+   come archi tipizzati SIK-REL, senza che l'arco crei autorità o
+   trasferisca stato fisico.
 7. **Revoca**: immediata, ancestry-bound secondo SIK-REV quando adottata;
    proposte in volo scadono, lo stato locale resta quello fail-safe.
 
@@ -259,8 +261,11 @@ Nessun singolo punto di guasto federato può fermare un processo fisico.
 Classi minime: `public`, `operational`, `trade_secret`, `personal`,
 `safety_critical`. Regole:
 
-- Nel grafo federato viaggiano solo ID opachi, hash, tipi, stati e
-  aggregati necessari; mai dati personali grezzi o segreti industriali.
+- Nel grafo federato (definito da SIK-REL: nodi/archi tipizzati, evidenza
+  R0–R4 distinta dall'evidenza E0–E4 di §5) viaggiano solo ID opachi, hash,
+  tipi, stati e aggregati necessari; mai dati personali grezzi o segreti
+  industriali (istanza della regola metadati sensibili di SIK-REL, caso
+  negativo 16).
 - Provenienza obbligatoria per ogni dato usato in una proposta
   (coerente con SIK-SEM: anti model-collapse, code rare preservate).
 - Retention definita nel trattato; alla scadenza, cancellazione o
