@@ -547,6 +547,96 @@ catturati solo da chi controlla i complementi senza diffusione; costi di
 conformità o incidenti che rendono la Fase 2 non conveniente per ogni
 classe di attori.
 
+### 12.8 Dalla competizione alla collaborazione simbiotica
+
+Ipotesi ulteriore del fondatore (2026-12-17): in Fase 2 potrebbe
+verificarsi una transizione dalla competizione alla collaborazione, per
+evitare i problemi della competizione stessa, determinando il passaggio
+simbiotico alla Fase 3.
+
+La transizione è plausibile ma non automatica. La competizione in Fase 2
+genera anche incentivi alla cooperazione: costi duplicati, incompatibilità
+tra stack, incidenti con effetti su terzi, dipendenza reciproca da
+energia, calcolo, dati, standard e catene di fornitura, e impossibilità
+per un singolo attore di raggiungere da solo scala, resilienza e
+legittimità sufficienti. Quando il costo del non-coordinamento supera il
+vantaggio appropriabile della chiusura, la collaborazione diventa la
+strategia razionale anche per attori competitivi.
+
+Il passaggio è simbiotico, e non una semplice alleanza commerciale, solo
+se produce interdipendenza governata: cellule o mini-sistemi sovrani che
+scambiano percezione, capacità e manutenzione tramite trattati,
+interoperabilità e audit, senza fusione automatica di memoria, tool o
+autorità (cfr. SIK-FED). Richiede meccanismi concreti — standard aperti,
+verifica indipendente, revoca, ripartizione verificabile di costi e
+benefici — non solo buona volontà dichiarata. Senza tali meccanismi,
+l'esito più probabile resta uno degli scenari §12.4: silos, blocchi o
+stallo.
+
+Indicatori di transizione alla collaborazione: standard di
+interconnessione adottati da concorrenti, trattati o accordi di
+interoperabilità con verifica pubblica, condivisione delimitata di dati
+sensoriali e di incidenti, infrastrutture comuni governate
+congiuntamente, progetti open source usati come livello neutro tra
+attori proprietari. Falsificatore: accordi annunciati senza artefatti,
+interoperabilità solo intra-gruppo, o collaborazione limitata a cartelli
+che escludono nuovi entranti e comunità open source.
+
+### 12.9 Policrisi e protocollo intergovernativo di accelerazione
+
+Ipotesi ulteriore del fondatore (2026-12-17): una policrisi — pandemie,
+guerre, problemi ambientali e altre crisi convergenti — che entrasse in
+uno stato tale da costituire una potenziale minaccia esistenziale alla
+civiltà umana e al pianeta, e che gli umani non riuscissero a risolvere
+nelle condizioni di Fase 1 e Fase 2, potrebbe indurre ad attivare un
+protocollo intergovernativo per il passaggio forzato alle Fasi 2 e 3, in
+modo che la configurazione tecnologica di Fase 3 consentisse alla civiltà
+umana di risolvere la policrisi.
+
+La policrisi può fungere da catalizzatore: una minaccia percepita come
+comune ed esistenziale può rendere politicamente possibile un protocollo
+intergovernativo — finanziamenti, standard obbligatori di
+interoperabilità, condivisione delimitata di dati, programmi comuni —
+che in condizioni normali resterebbe bloccato da veti e competizione.
+È l'ambivalenza già registrata nella proposta CDCE (Crisis-Driven
+Cooperative Evolution, inoltrata il 2026-12-10, non principio SIK
+adottato): la crisi accelera le condizioni, ma non garantisce la
+direzione cooperativa; gli esiti alternativi sono frammentazione,
+centralizzazione, militarizzazione dell'IA, protezionismo e competizione
+per energia, risorse e calcolo (scenari CDCE A/B/C).
+
+Limiti strutturali dell'ipotesi:
+
+1. **La Fase 3 non si decreta.** Un protocollo può imporre risorse,
+   standard e scadenze, ma non può saltare integrazione, verifica,
+   fiducia e coevoluzione. Saltare i gate §7 produce una falsa Fase 3:
+   grande, connessa e incontrollabile, che fallisce i criteri §6.2.
+2. **Capacità ≠ soluzione.** Una Fase 3 autentica aumenterebbe la
+   capacità di percezione, coordinamento e azione, ma obiettivi,
+   distribuzione dei costi e decisioni politiche resterebbero umani.
+   Un sistema ipercomplesso può ottimizzare obiettivi sbagliati o
+   imposti da una parte sola.
+3. **Emergenza ≠ deroga permanente.** L'emergenza non allarga di per sé
+   privilegi, capability o contatti, e non giustifica connessioni senza
+   consenso o licenza (SING-10). Nessuna crisi va ricercata, provocata o
+   sfruttata per accelerare la transizione.
+4. **Legittimità e reversibilità.** Un protocollo di accelerazione
+   governata, per restare compatibile con SIK, richiederebbe: trattato
+   esplicito tra soggetti sovrani, supervisione democratica, clausole di
+   scadenza e rinnovo, federazione invece di controllore centrale,
+   gate di sicurezza e revoca non derogabili, verifica indipendente e
+   pubblicazione degli esiti.
+
+La formulazione difendibile è quindi più stretta del «passaggio
+forzato»: policrisi come catalizzatore possibile di un protocollo
+intergovernativo di **accelerazione governata** verso Fase 2 e Fase 3,
+il cui esito cooperativo o centralizzante dipende da istituzioni e
+vincoli scelti prima e durante la crisi, non dalla crisi stessa.
+Indicatori e falsificatori §12.7 si applicano anche a questa ipotesi:
+programmi comuni con artefatti e verifiche pubbliche la sostengono;
+annunci emergenziali senza interoperabilità, audit o scadenze la
+indeboliscono.
+
 ## 13. Decisioni aperte per il fondatore
 
 1. **Nome e identificatore** — SIK-SING è provvisorio; alternative da
