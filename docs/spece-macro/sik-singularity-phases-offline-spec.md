@@ -241,7 +241,7 @@ stessa finestra di osservazione:
 
 Le soglie numeriche — numero minimo di agenti, modalità sensoriali,
 durata della finestra, margine sulle baseline — sono decisioni aperte
-(§12), da preregistrare prima di qualsiasi valutazione, non da scegliere
+(§13), da preregistrare prima di qualsiasi valutazione, non da scegliere
 dopo aver visto i risultati.
 
 ### 5.3 Cosa non è Fase 2
@@ -434,7 +434,120 @@ Una valutazione deve escludere esplicitamente, o dichiarare non esclusi:
 Se un caso negativo pertinente non può essere escluso, la classificazione
 resta alla fase inferiore o viene sospesa, dichiarando il limite.
 
-## 12. Decisioni aperte per il fondatore
+## 12. Dinamiche di competizione e benefici della transizione
+
+### 12.1 Tesi da verificare
+
+Ipotesi strategica del fondatore (2026-12-17): aziende, governi e realtà
+open source che compiranno la transizione dalla Fase 1 alla Fase 2 e alla
+Fase 3 potranno ricavarne benefici economici, scientifici, tecnologici e
+ambientali; una descrizione palese e credibile degli scenari 1-2-3 a
+questi soggetti potrebbe quindi innescare una forte competizione
+scientifica, tecnologica ed economica per raggiungere Fase 2 e Fase 3.
+
+La tesi è plausibile ma non automatica. La descrizione da sola non muove
+gli attori: li muove quando rende credibile un **vantaggio appropriabile**,
+cioè un beneficio che chi investe può catturare in misura sufficiente a
+giustificare costi, rischi e tempi. Senza vantaggio appropriabile, o con
+costi di coordinamento e conformità superiori al beneficio atteso, lo
+scenario resta letteratura.
+
+### 12.2 Incentivi per attore
+
+- **Aziende** — produttività, nuovi mercati, controllo di piattaforme,
+  dati, robot, infrastrutture e distribuzione; rischio di essere esclusi
+  da uno standard dominante altrui.
+- **Governi** — competitività industriale, sicurezza, sovranità
+  tecnologica, servizi pubblici, energia e resilienza; timore di dipendenza
+  da stack stranieri o da pochi hyperscaler.
+- **Realtà open source e ricerca** — diffusione, standard aperti,
+  riproducibilità, accesso distribuito alle capacità; impedire che la
+  transizione resti chiusa in silos proprietari non ispezionabili.
+- **Cittadini e comunità locali** — servizi, costi, qualità ambientale,
+  controllo sui dati e sui dispositivi propri; sono beneficiari o vittime
+  della transizione, non solo «utenti» degli altri attori.
+
+### 12.3 Benefici: condizioni e limiti
+
+- **Economici** — tendono a concentrarsi in chi controlla i complementi
+  scarsi: calcolo, energia, dati, robot, manutenzione, licenze,
+  distribuzione. La transizione di fase non garantisce distribuzione
+  equa dei benefici né ROI senza baseline.
+- **Scientifici** — dipendono da apertura, provenienza dei dati,
+  riproducibilità e verifica indipendente; uno swarm chiuso può produrre
+  risultati non verificabili e quindi scientificamente deboli.
+- **Tecnologici** — dipendono da interoperabilità e manutenibilità;
+  stack incompatibili moltiplicano i costi di integrazione a ogni
+  generazione.
+- **Ambientali** — vanno dimostrati contro baseline su energia, materiali
+  e ciclo di vita. Maggiore efficienza per compito può coesistere con
+  consumi totali crescenti per effetto rimbalzo: non è un beneficio
+  ambientale finché il bilancio complessivo non lo mostra.
+
+### 12.4 Paradosso competizione-federazione
+
+La competizione può accelerare la **Fase 2**: un organismo minimo
+persistente è alla portata di un singolo attore ben finanziato o di una
+comunità open source ben coordinata.
+
+La stessa competizione può ostacolare la **Fase 3**, che richiede
+federazione, interoperabilità, trattati e fiducia tra sistemi eterogenei.
+Se ogni attore costruisce uno stack chiuso e incompatibile, l'esito è una
+pluralità di organismi deboli in competizione, non un sistema
+ipercomplesso cooperativo. La transizione 2→3 è quindi anche un problema
+di coordinamento, non solo di capacità tecnica.
+
+Scenari orientativi, nessuno dei quali è una previsione:
+
+1. **Federazione competitiva** — molti attori in Fase 2, standard e
+   trattati aperti, competizione su servizi e qualità entro regole di
+   interconnessione verificabili: la via compatibile con la Fase 3 SPEACE.
+2. **Silos proprietari** — pochi stack chiusi in Fase 2, lock-in su dati,
+   robot e piattaforme, interoperabilità minima o a pagamento.
+3. **Duopolio o blocchi statali** — la competizione si sposta sul piano
+   geopolitico (cfr. i tre poli SIK-GGAP), con controlli su chip, modelli
+   e infrastrutture e federazione solo intra-blocco.
+4. **Stallo** — costi, incidenti, regolazione o sfiducia bloccano la
+   transizione oltre demo e piloti, nonostante i componenti di Fase 1.
+
+### 12.5 Rischi di una corsa non governata
+
+- corsa al ribasso su sicurezza, audit e governabilità per arrivare primi;
+- affermazioni di fase gonfiate a fini di marketing o di finanziamento
+  (casi negativi §11 applicabili anche agli attori istituzionali);
+- segretezza che impedisce verifica indipendente e replica;
+- concentrazione di calcolo, energia e robot in pochi soggetti;
+- connessioni a dispositivi e dati senza consenso o licenza adeguati;
+- esternalità ambientali e sociali scaricate su chi non cattura i benefici.
+
+### 12.6 Ruolo proposto del SIK
+
+In questo quadro il SIK non è un concorrente che «vince la corsa» come un
+altro silos, ma il livello verificabile di interconnessione e governance
+che rende la competizione compatibile con la federazione: criteri di fase
+non manipolabili, evidenze e baseline, licenze e consenso, audit, revoca,
+interoperabilità tra cellule sovrane. È la distinzione SIK-GGAP tra
+scenario *Safety as Enabler* e scenario di centralizzazione.
+
+### 12.7 Indicatori osservabili
+
+Segnali che la competizione di transizione è realmente iniziata, da
+osservare senza punteggi scalari e con evidenza E0–E4: investimenti e
+programmi pubblici dedicati a stack agentici persistenti con corpo
+sensoriale-motorio; standard di interoperabilità tra agenti e dispositivi
+adottati da più attori; piloti di Fase 2 dichiarati con protocolli e
+baseline pubblici; acquisizioni o alleanze su robotica, energia e calcolo
+motivate da integrazione agentica; regolazione specifica su agenti
+persistenti e responsabilità; progetti open source che raggiungono
+criteri di Fase 2 verificabili. Annunci senza artefatti restano E1.
+
+Falsificatori della tesi: descrizioni pubbliche degli scenari senza
+investimenti conseguenti; piloti che non superano la demo; benefici
+catturati solo da chi controlla i complementi senza diffusione; costi di
+conformità o incidenti che rendono la Fase 2 non conveniente per ogni
+classe di attori.
+
+## 13. Decisioni aperte per il fondatore
 
 1. **Nome e identificatore** — SIK-SING è provvisorio; alternative da
    valutare senza fretta.
@@ -453,7 +566,7 @@ resta alla fase inferiore o viene sospesa, dichiarando il limite.
    nei monitoraggi esistenti, senza nuovi schedule né abbassamento delle
    soglie di significatività.
 
-## 13. Non-obiettivi e condizioni di stop
+## 14. Non-obiettivi e condizioni di stop
 
 Questa specifica non:
 
