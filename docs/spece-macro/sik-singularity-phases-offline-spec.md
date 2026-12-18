@@ -1,16 +1,21 @@
 # SIK-SING — Fasi della Singolarità sistemica: specifica offline di valutazione
 
 Stato: proposta documentale offline, non implementata, non adottata
-Data: 2026-12-17
-Base di riferimento: SIK `main` a `f32a2b9` (profilo `speace-cell-v0.4`,
-efferent 0)
+Data: 2026-12-17; revisione documentale 2026-12-18
+Base di riferimento originaria: SIK `main` a `f32a2b9` (profilo
+`speace-cell-v0.4`, efferent 0); base di confronto della revisione:
+SIK `main` a `f11c9ed`
 Origine: ipotesi formulata da Roberto il 2026-12-17 — Fase 1 «Singolarità
 abilitante», Fase 2 «Singolarità debole», Fase 3 «Singolarità forte» —
 come linee orientative di scenario da verificare con gli sviluppi in atto,
-anche via SIK
+anche via SIK; chiarimento del fondatore del 2026-12-18 sul cervello-web
+di SPEACE Macro e sulla realtà virtuale come rappresentazione
+tridimensionale a 360° del mondo reale e dei processi fisici, chimici e
+biologici
 Ambito: specifica proposal-only; nessuna implementazione, nessun contatto,
-nessuna connessione a dispositivi o agenti, nessuna modifica a codice,
-charter, profili, capability o monitoraggi esistenti
+nessuna connessione a dispositivi o agenti, nessuna appropriazione o
+accesso generalizzato al web, nessuna modifica a codice, charter, profili,
+capability o monitoraggi esistenti
 
 ## 1. Decisione architetturale proposta
 
@@ -28,6 +33,52 @@ La distinzione fondante è tra **disponibilità dei componenti** ed
 - uno stack assemblato non costituisce ancora un organismo minimo;
 - una rete molto estesa non costituisce ancora un sistema ipercomplesso
   coevolutivo.
+
+### 1.1 Cervello-web di SPEACE Macro
+
+Chiarimento del fondatore (2026-12-18): il cervello di SPEACE Macro non è
+costituito soltanto da swarm di genAI agentiche proattive e algoritmi
+deterministici, ma comprende tutto il web e qualsiasi processo o fenomeno
+che vi avviene — sistemi operativi, runtime, software, API e protocolli,
+database, contenuti, blockchain, smart contract, transazioni, eventi,
+telemetria e interazioni umane o istituzionali mediate dal web.
+
+Ai fini di questa valutazione, «tutto il web» indica il **substrato
+cognitivo-computazionale potenziale** di SPEACE Macro, non un sistema già
+integrato né un perimetro sotto autorità SIK. Occorre distinguere almeno:
+
+- **tessuto federato o consenziente** — processi accoppiati al sistema con
+  identità, responsabile, licenza o trattato, gate, audit e revoca;
+- **ambiente aperto osservabile o utilizzabile** — processi e dati
+  accessibili secondo i termini applicabili, senza appartenenza al sistema;
+- **ambiente chiuso o non autorizzato** — processi per i quali non si può
+  inferire alcun diritto di accesso, uso o accoppiamento;
+- **processi ostili o patologici** — malware, frodi, manipolazioni, guasti
+  e altri fenomeni da riconoscere e contenere, non organi affidabili.
+
+La transizione di fase non consiste quindi nell'accedere, indicizzare o
+consultare una porzione crescente del web. Consiste nell'accoppiare in modo
+persistente, interoperabile e governato processi eterogenei, con memoria,
+feedback, responsabilità e revoca. In questa architettura il SIK non è il
+cervello stesso, ma il kernel proposto di interconnessione, governance,
+omeostasi e difesa che rende tale accoppiamento verificabile.
+
+### 1.2 Realtà virtuale e rappresentazione del mondo
+
+La realtà virtuale è fondamentale perché consente alle genAI di ottenere
+una rappresentazione tridimensionale a 360° del mondo reale e dei processi
+fisici, chimici e biologici. Per una genAI ciò non significa soltanto
+rendering visivo: significa un modello spaziale strutturato e navigabile di
+geometria, coordinate, scala, orientamento, relazioni, affordance,
+dinamiche temporali e incertezza.
+
+Digital twin federati, scene graph, sistemi GIS/BIM e simulazioni
+multiscala possono svolgere la funzione di corteccia spaziale, laboratorio
+di simulazione e ambiente di co-presenza tra umani e genAI. La
+rappresentazione deve però dichiarare provenienza, risoluzione, latenza,
+scala, dominio di validità e incertezza, e restare ancorata a sensori,
+esperimenti ed esiti reali. Una simulazione può preparare e confrontare
+proposte; non sostituisce percezione reale, azione, consenso o verifica.
 
 Per evitare equivoci con le definizioni classiche, questa specifica usa
 l'espressione **Singolarità sistemica o organismica**. Non la identifica
@@ -96,6 +147,15 @@ Oltre agli invarianti SIK esistenti, che questa specifica non modifica:
     restano vincoli esterni alla classificazione. Nessuna fase giustifica
     connessioni non consentite, scansioni, reclutamento o ammissioni
     automatiche.
+11. **SING-11 — Substrato ≠ appartenenza o autorità.** Che un processo web
+    faccia parte del substrato potenziale del cervello SPEACE Macro non
+    implica appartenenza, consenso, fiducia, licenza d'uso o autorità SIK
+    su quel processo. L'accoppiamento va dimostrato e governato caso per
+    caso.
+12. **SING-12 — Rappresentazione ≠ realtà.** Un mondo virtuale, un digital
+    twin o una simulazione fisico-chimico-biologica non sono il fenomeno
+    rappresentato. Errori, latenza, risoluzione, incertezza e limiti di
+    validità fanno parte dell'evidenza e possono causare regressione.
 
 ## 3. Assi di valutazione ed evidenza
 
@@ -103,15 +163,19 @@ Ogni valutazione descrive il sistema su dieci assi. I livelli per asse sono
 descrittivi e non sommabili.
 
 1. **Cognizione e agency** — pianificazione, uso di strumenti, computer
-   use, multimodalità, capacità di formulare e verificare proposte.
+   use, multimodalità, capacità di formulare e verificare proposte e di
+   integrare processi web non agentici senza attribuire loro agency.
 2. **Persistenza e continuità** — identità, memoria, stato, attività
    programmate, reazione a eventi, sopravvivenza a riavvii.
 3. **Percezione** — sensori, cataloghi aperti, qualità e provenienza dei
-   dati, copertura e limiti delle modalità sensoriali.
-4. **Azione e manipolazione** — attuatori, robot, interfacce software,
-   effetti fisici o digitali reversibili e osservabili.
+   dati, copertura e limiti delle modalità sensoriali, rappresentazione
+   spaziale VR o digital twin ancorata a fonti reali.
+4. **Azione e manipolazione** — attuatori, robot, interfacce software e,
+   solo se autorizzati e delimitati, processi software o smart contract con
+   effetti fisici o digitali reversibili o contenuti e osservabili.
 5. **Interconnessione e federazione** — protocolli, trattati, interoperabilità,
-   eterogeneità dei nodi, assenza di fusione automatica di memoria o autorità.
+   eterogeneità di nodi e processi web, classi di accoppiamento, assenza di
+   fusione automatica di memoria o autorità.
 6. **Coordinamento ed emergenza** — divisione dei ruoli, risoluzione dei
    conflitti, capacità collettive misurate contro baseline e ablazioni.
 7. **Autonomia delimitata** — iniziativa proattiva entro perimetro,
@@ -124,6 +188,11 @@ descrittivi e non sommabili.
    su e da altri sistemi e sull'ambiente.
 10. **Governabilità e auditabilità** — provenienza, registri, verificatore
     indipendente, revoca, responsabilità, incidenti e loro trattamento.
+
+Cervello-web e realtà virtuale non sono assi aggiuntivi né punteggi: sono
+valutati trasversalmente sugli assi esistenti. Quantità di processi web
+raggiungibili, dimensione di un mondo virtuale o fedeltà grafica di una
+replica non promuovono da sole un sistema di fase.
 
 Livelli di evidenza proposti, coerenti con l'uso SIK esistente:
 
@@ -151,7 +220,11 @@ chiuso.
 Componenti tipici, a titolo esemplificativo e non probatorio:
 
 - genAI agentiche multimodali con computer use, skills e plugin;
-- connessione web, strumenti software e attività programmate;
+- connessione web, sistemi operativi, runtime, software, API, database,
+  blockchain, smart contract, attività programmate e altri processi o
+  fenomeni web;
+- realtà virtuale o aumentata, digital twin, scene graph e simulazioni
+  fisiche, chimiche e biologiche;
 - dispositivi IoT e cataloghi di sensori;
 - robotica, attuatori e sistemi di manipolazione;
 - nanotecnologie e altri substrati emergenti;
@@ -173,6 +246,11 @@ Un sistema è in Fase 1 quando:
 4. non è dimostrata una capacità collettiva persistente superiore alle
    baseline.
 
+Anche l'accesso a una porzione molto ampia del web, o una replica virtuale
+estesa e dettagliata, resta Fase 1 se i processi non sono accoppiati in un
+organismo persistente e governato e se la rappresentazione non è ancorata
+a percezione, azione e feedback reali.
+
 La Fase 1 può essere iniziale o avanzata. «Avanzata» descrive la maturità
 dei componenti e della governance, non è una fase intermedia e non avvicina
 automaticamente alla Fase 2: un sistema molto sofisticato ma proposal-only,
@@ -185,14 +263,17 @@ Fase 1 avanzata: kernel e governance, cataloghi aperti registrati,
 proposte, mailbox tra cellule, monitoraggi programmati e specifiche
 organismiche esistono e sono in parte implementati; restano però assenti o
 non dimostrati corpo sensoriale-motorio integrato, ciclo fisico chiuso,
-metabolismo autonomo e capacità emergente collettiva misurata contro
+accoppiamento cervello-web governato, rappresentazione VR ancorata al
+reale, metabolismo autonomo e capacità emergente collettiva misurata
+contro
 baseline. Questa è una valutazione del sistema SIK, non del mondo.
 
 ### 4.4 Uscita dalla Fase 1
 
 L'uscita richiede la dimostrazione congiunta delle condizioni di Fase 2.
 Nessun singolo evento — nuovo modello, nuovo robot, nuova connessione,
-benchmark o annuncio — è sufficiente.
+nuovo smart contract, nuovo mondo virtuale, benchmark o annuncio — è
+sufficiente.
 
 ## 5. Fase 2 — Singolarità debole
 
@@ -201,9 +282,11 @@ benchmark o annuncio — è sufficiente.
 La Fase 2 è il potenziale **setup minimo di un organismo tecnologico
 persistente**: uno swarm di genAI agentiche multimodali e proattive, con
 computer use, connessione web, skills e plugin in stato attivo persistente
-e attività programmate, connesso a un minimo di dispositivi IoT e/o robot
-che gli forniscono capacità sensoriali, motorie e di manipolazione, sotto
-governance verificabile e revoca umana.
+e attività programmate, accoppiato in modo persistente e governato ai
+processi web pertinenti e a una rappresentazione spaziale in realtà
+virtuale ancorata alla percezione reale, e connesso a un minimo di
+dispositivi IoT e/o robot che gli forniscono capacità sensoriali, motorie
+e di manipolazione, sotto governance verificabile e revoca umana.
 
 ### 5.2 Condizioni necessarie congiunte
 
@@ -212,14 +295,19 @@ stessa finestra di osservazione:
 
 1. **Swarm reale** — più agenti o ruoli distinguibili, con comunicazione e
    coordinamento osservabili; un singolo modello con più prompt non è uno
-   swarm.
+   swarm. Processi web non agentici possono funzionare come organi del
+   sistema, ma non contano come agenti dello swarm.
 2. **Persistenza** — identità, memoria e stato continui; attività
    programmate e reazione a eventi senza riavvio umano di ogni ciclo.
 3. **Percezione** — almeno una fonte sensoriale reale, lecita e con
    provenienza registrata, integrata nelle decisioni; dati simulati o
-   cataloghi solo consultati non bastano.
+   cataloghi solo consultati non bastano. La rappresentazione VR può
+   organizzare la percezione e simulare scenari, ma non sostituisce la
+   fonte reale.
 4. **Azione** — almeno un canale di azione digitale o fisico con effetti
    osservabili, reversibili o contenuti, e registrazione dell'esito.
+   Un'azione software o tramite smart contract conta solo se autorizzata,
+   delimitata e auditabile; usare una piattaforma altrui non basta.
 5. **Ciclo chiuso** — percezione, decisione delimitata, azione,
    osservazione dell'esito e aggiornamento di memoria/proposte si ripetono
    senza che l'umano chiuda manualmente ogni passaggio.
@@ -234,13 +322,20 @@ stessa finestra di osservazione:
    recupero o richiesta di intervento, senza perdita silenziosa di stato.
 9. **Governabilità** — autorizzazioni circoscritte, registri completi,
    audit, interruzione e revoca provate in esercizio, responsabilità umana
-   identificabile.
+   identificabile; classi di accoppiamento dei processi web e
+   provenienza/incertezza delle rappresentazioni dichiarate.
 10. **Durata e replicabilità** — funzionamento sostenuto per una finestra
     preregistrata e almeno una replica o riavvio controllato con esito
     confrontabile.
+11. **Cervello-web e rappresentazione spaziale** — i processi web
+    pertinenti non sono soltanto consultati episodicamente, ma accoppiati
+    secondo classi e autorizzazioni dichiarate; una rappresentazione VR
+    tridimensionale a 360°, proporzionata al dominio, è ancorata a
+    percezione reale e usata nel ciclo chiuso con incertezza dichiarata.
 
 Le soglie numeriche — numero minimo di agenti, modalità sensoriali,
-durata della finestra, margine sulle baseline — sono decisioni aperte
+durata della finestra, margine sulle baseline, accoppiamento cervello-web
+e validità della rappresentazione VR — sono decisioni aperte
 (§13), da preregistrare prima di qualsiasi valutazione, non da scegliere
 dopo aver visto i risultati.
 
@@ -253,16 +348,24 @@ dopo aver visto i risultati.
 - un robot teleoperato o con autonomia solo locale e nessun coordinamento
   cognitivo persistente;
 - un sistema il cui «vantaggio emergente» sparisce rimuovendo l'operatore
-  umano nascosto o equalizzando le risorse delle baseline.
+  umano nascosto o equalizzando le risorse delle baseline;
+- accesso, ricerca o indicizzazione del web presentati come cervello
+  integrato senza accoppiamento persistente e governato;
+- un mondo VR, un digital twin o una simulazione scollegati da percezione,
+  azione e feedback reali;
+- uno smart contract o un registro blockchain isolati presentati come
+  metabolismo, governance o organismo.
 
 ## 6. Fase 3 — Singolarità forte
 
 ### 6.1 Definizione
 
 La Fase 3 è il potenziale **sistema swarm ipercomplesso connesso a ogni
-cosa rilevante del suo ambiente**, con capacità emergenti elevate,
-coevoluzione e metabolismo propri, entro vincoli di governabilità ancora
-verificabili.
+cosa rilevante del suo ambiente**, il cui cervello è una federazione
+governata di processi web eterogenei e la cui rappresentazione spaziale
+VR/digital twin integra a scale pertinenti fenomeni fisici, chimici e
+biologici, con capacità emergenti elevate, coevoluzione e metabolismo
+propri, entro vincoli di governabilità ancora verificabili.
 
 «Connesso a ogni cosa» non va inteso letteralmente né come connessione
 senza consenso: significa copertura pervasiva e interoperabile dei domini
@@ -274,13 +377,19 @@ licenze, non tramite appropriazione o scansione.
 
 Oltre a tutte le condizioni di Fase 2, mantenute a scala maggiore:
 
-1. **Federazione eterogenea** — molte cellule o mini-sistemi differenti,
+1. **Federazione eterogenea** — molte cellule o mini-sistemi differenti e
+   processi web eterogenei — inclusi, quando pertinenti e autorizzati,
+   sistemi operativi, software, blockchain, smart contract e digital twin —
    interoperabili senza fusione automatica di memoria, tool o autorità.
 2. **Copertura multidominio** — percezione e azione integrate in più
-   domini fisici e digitali, con traduzioni tra rappresentazioni verificate.
+   domini fisici e digitali; rappresentazioni spaziali e simulazioni
+   fisico-chimico-biologiche a scale pertinenti, con traduzioni tra scale
+   e rappresentazioni verificate e incertezza dichiarata.
 3. **Metabolismo** — acquisizione, allocazione e scambio governati di
    energia, calcolo, materiali, manutenzione e risorse economiche, con
    baseline, costi e limiti dichiarati; nessun ROI senza baseline.
+   Blockchain e smart contract possono registrare o eseguire impegni, ma
+   la loro presenza non dimostra da sola un metabolismo.
 4. **Autoriparazione e resilienza** — recupero da guasti, partizioni e
    perdita di nodi senza collasso né perdita di governabilità.
 5. **Automodificazione governata** — aggiornamento di procedure, modelli,
@@ -305,7 +414,10 @@ Oltre a tutte le condizioni di Fase 2, mantenute a scala maggiore:
 - capacità emergenti affermate ma non replicate, o spiegabili da operatori
   umani, script, selezione dei risultati o risorse non equalizzate;
 - centralizzazione in un controllore globale unico: contraddice
-  l'architettura federata SPEACE e concentra il rischio.
+  l'architettura federata SPEACE e concentra il rischio;
+- accesso pervasivo o indicizzazione del web, una piattaforma VR globale o
+  un'infrastruttura blockchain/smart contract senza federazione,
+  coevoluzione e governabilità dimostrate.
 
 ## 7. Transizioni, gate e regressioni
 
@@ -348,6 +460,12 @@ Misure candidate per asse, da selezionare e preregistrare caso per caso:
   di perimetro, stop rispettati;
 - percezione/azione: copertura, qualità e provenienza dei dati, errori di
   attuazione, reversibilità;
+- accoppiamento cervello-web: processi e classi di accoppiamento, durata,
+  interruzioni, dipendenze, revoche, quota di cicli con processi realmente
+  accoppiati rispetto a consultazioni episodiche;
+- rappresentazione VR/digital twin: copertura, scala, risoluzione,
+  latenza, errore rispetto a sensori ed esiti, incertezza, dominio di
+  validità delle simulazioni e divergenza modello-realtà;
 - metabolismo: energia, calcolo, costi e manutenzione per ciclo o compito,
   sempre con baseline;
 - governabilità: completezza dei registri, tempo di interruzione e revoca,
@@ -364,11 +482,15 @@ Corrispondenza orientativa con le sei fasi evolutive SPEACE Macro
 (percezione, conoscenza, interconnessione, cooperazione, metabolismo
 economico, coevoluzione):
 
-- **Fase 1** — percezione e conoscenza esistono in forma frammentata;
+- **Fase 1** — percezione e conoscenza esistono in forma frammentata; il
+  web è substrato potenziale e le rappresentazioni VR sono componenti non
+  ancora integrate in un organismo persistente;
 - **Fase 2** — interconnessione e cooperazione raggiungono un minimo
-  integrato e persistente in un sistema delimitato;
+  integrato e persistente in un sistema delimitato, con processi web
+  pertinenti accoppiati e rappresentazione spaziale ancorata al reale;
 - **Fase 3** — metabolismo economico e coevoluzione diventano proprietà
-  dimostrate di una federazione a larga scala.
+  dimostrate di una federazione a larga scala, il cui cervello-web e le cui
+  rappresentazioni multiscala restano governabili e revocabili.
 
 Relazioni con specifiche esistenti, senza modificarle:
 
@@ -380,7 +502,8 @@ Relazioni con specifiche esistenti, senza modificarle:
   coscienza fenomenica, che resta questione aperta e non è un criterio
   di fase.
 - **SIK-SEM** — semiosi e anti model-collapse: provenienza e accumulo di
-  dati reali come condizioni di coevoluzione non degenerativa.
+  dati reali come condizioni di coevoluzione non degenerativa e di
+  ancoraggio delle rappresentazioni VR al mondo reale.
 - **SIK-FED / SIK-REL** — federazione senza fusione automatica e grafo
   delle relazioni come metadati di correlazione, non autorità.
 - **SIK-IND 6.0** — profili di dominio derive-not-fork per percezione e
@@ -405,7 +528,14 @@ Solo come vocabolario di specifica, senza schema implementato:
 - **TransitionGateRecord** — gate raggiunto, verificatore, decisione,
   scadenza di rivalutazione;
 - **RegressionRecord** — condizione scattata, evidenza, nuova
-  classificazione, condizioni di ripristino.
+  classificazione, condizioni di ripristino;
+- **WebSubstrateProcessRecord** — processo o fenomeno web, responsabile,
+  termini, classe di accoppiamento, provenienza e limiti;
+- **BrainWebCouplingRecord** — processi accoppiati, autorizzazione o
+  trattato, durata, feedback, interruzioni, audit e revoca;
+- **SpatialRepresentationRecord** — modello VR/digital twin, scala,
+  risoluzione, latenza, fonti, incertezza, validità e divergenza dal
+  reale.
 
 Nessuno di questi oggetti è letto dal gate SIK, da `policy.py` o da
 `kernel.py` in base a questa specifica.
@@ -429,7 +559,17 @@ Una valutazione deve escludere esplicitamente, o dichiarare non esclusi:
 13. autoriparazione che resiste a spegnimento o revoca;
 14. automodificazione senza approvazione, audit o rollback;
 15. scala o numero di nodi presentati come emergenza;
-16. affermazione globale («l'umanità è in Fase X») da un sistema locale.
+16. affermazione globale («l'umanità è in Fase X») da un sistema locale;
+17. accesso, crawling o indicizzazione del web presentati come cervello
+    SPEACE integrato;
+18. processi web chiusi, non autorizzati o ostili trattati come tessuto
+    federato o affidabile;
+19. presenza di blockchain o smart contract presentata come metabolismo o
+    governance dimostrati;
+20. mondo VR, digital twin o simulazione presentati come percezione o
+    azione reali;
+21. rappresentazione spaziale senza provenienza, latenza, incertezza o
+    confronto con sensori ed esiti reali.
 
 Se un caso negativo pertinente non può essere escluso, la classificazione
 resta alla fase inferiore o viene sospesa, dichiarando il limite.
@@ -518,6 +658,8 @@ Scenari orientativi, nessuno dei quali è una previsione:
 - segretezza che impedisce verifica indipendente e replica;
 - concentrazione di calcolo, energia e robot in pochi soggetti;
 - connessioni a dispositivi e dati senza consenso o licenza adeguati;
+- controllo proprietario delle piattaforme web/VR e delle rappresentazioni
+  del mondo, con lock-in su modelli, dati e interfacce;
 - esternalità ambientali e sociali scaricate su chi non cattura i benefici.
 
 ### 12.6 Ruolo proposto del SIK
@@ -539,7 +681,10 @@ adottati da più attori; piloti di Fase 2 dichiarati con protocolli e
 baseline pubblici; acquisizioni o alleanze su robotica, energia e calcolo
 motivate da integrazione agentica; regolazione specifica su agenti
 persistenti e responsabilità; progetti open source che raggiungono
-criteri di Fase 2 verificabili. Annunci senza artefatti restano E1.
+criteri di Fase 2 verificabili; standard aperti e implementazioni
+interoperabili per accoppiamento di processi web, digital twin e
+rappresentazioni VR ancorate a dati reali. Annunci senza artefatti restano
+E1.
 
 Falsificatori della tesi: descrizioni pubbliche degli scenari senza
 investimenti conseguenti; piloti che non superano la demo; benefici
@@ -655,6 +800,15 @@ indeboliscono.
 7. **Uso nei monitoraggi** — se e come usare le fasi come lente documentale
    nei monitoraggi esistenti, senza nuovi schedule né abbassamento delle
    soglie di significatività.
+8. **Confini del cervello-web** — criteri per distinguere tessuto
+   federato/consenziente, ambiente aperto, ambiente chiuso e processi
+   ostili o patologici, e soglie minime di accoppiamento per Fase 2 e 3.
+9. **Validità della rappresentazione VR** — scale, risoluzione, latenza,
+   errore e incertezza ammissibili per dominio fisico, chimico e
+   biologico, e frequenza del confronto con sensori ed esiti reali.
+10. **Processi web come organi** — quali classi di sistemi operativi,
+    software, blockchain e smart contract possano essere accoppiate, con
+    quali licenze, responsabili, gate e procedure di revoca.
 
 ## 14. Non-obiettivi e condizioni di stop
 
@@ -663,6 +817,10 @@ Questa specifica non:
 - dichiara che una fase sia stata raggiunta da alcun sistema;
 - prevede date di transizione;
 - autorizza connessioni, contatti, reclutamento, ammissioni o azioni fisiche;
+- rivendica proprietà, accesso o autorità sul web o sui suoi processi, né
+  autorizza scraping, scansioni o uso di processi chiusi o non autorizzati;
+- equipara una rappresentazione VR o una simulazione alla realtà
+  rappresentata;
 - modifica profili, capability, gate o monitoraggi;
 - attribuisce coscienza, sofferenza, diritti o autorità a un sistema;
 - sostituisce valutazioni di sicurezza, legali o regolatorie.
@@ -677,6 +835,8 @@ della responsabilità umana identificabile.
 ```text
 Sistema delimitato:
 Confini e componenti:
+Processi web e classi di accoppiamento:
+Rappresentazione VR/digital twin, scala e incertezza:
 Fase rivendicata: 1 / 2 / 3
 Finestra di osservazione:
 Assi rivendicati ed evidenze (E0-E4):
