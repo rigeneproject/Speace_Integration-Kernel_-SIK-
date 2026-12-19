@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — seed 2026-12-18. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — aggiornamento 2026-12-19. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -119,6 +119,8 @@ specifica non già trattata.
 | 2026-12-16 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 3 segnali, tutti preprint 2026-12-15 E2: DiME memoria esterna distillata che evolve senza retraining (trasferimento tra agenti dichiarato), RoboRSIBench benchmark RSI embodied con snapshot versionati congelati, Sensorimotor Agency Matching (autocoscienza funzionale MLLM, gap sostanziali, accettato AAAI 2027 dichiarato). Deduplicazione: WAG/identità agente già in `sik-genai-bot-sites.md`, G20/governance e voci quantistico-biologiche del 2026-12-16 già negli altri monitoraggi — solo rimando silenzioso. Pattern di formazione non dichiarato; segnale debole metodologico rafforzato (vedi Pattern emergenti). Notifica: sì, per convergenza multi-asse memoria/autoevoluzione in DiME e implicazione diretta per SIK-OSM/SEM/federazione (snapshot congelati, matching intenzione-conseguenza). Nessun contatto o azione esterna. |
 | 2026-12-17 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: Anthropic scaling agents (report 2026-12-15, deployment interno auto-riportato E3, ~43.000 agenti concorrenti a ottobre, governance identità/sandbox/compartimenti, contro-segnale burocrazia agentica 61.435 richieste di permesso in un giorno), BoRSI (preprint 2026-12-15 E2, memoria episodica/lungo termine/lavoro con ancore e verifica indipendente), PinPatch (preprint 2026-12-16 E2, auto-evoluzione senza auto-diagnosi verbale, riparazioni confermate solo da ri-esecuzione), Narcissus (preprint 2026-12-16 E2, twin real-to-sim-to-real con calibrazione da log fisici e gate di verifica), Mindbeam Neuro (annuncio PRNewswire 2026-12-15 E0, claim «artificial consciousness» LLM+colture neurali umane senza benchmark/paper, non contato come evidenza). Deduplicazione: nessuno dei cinque presente in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md` (run odierni White House Accord, CERT/CC, North Code/Adobe/AgentHire/Red Hat/CVE — solo rimando silenzioso). Esaminati e non registrati come nuovi: MiniLab/MATS ricircolato il 2026-12-16 ma preprint arXiv:2610.24052 di ottobre/novembre; WAG già in bot genAI. Pattern di formazione non dichiarato; segnale debole rafforzato sul piano interconnessione/governance (vedi Pattern emergenti). Notifica: sì, per convergenza interconnessione+governance+corporeità in deployment Anthropic e implicazione diretta per federazione/revoca e verifica causale SIK-OSM/SEM. Nessun contatto o azione esterna. |
 | 2026-12-18 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: guida cinese MIIT+8 dipartimenti per sistema nazionale di standard umanoidi (pubblicata 2026-12-18, documento 2026-12-10, target ≥100 standard chiave e >200 organizzazioni entro 2028, E1 istituzionale), Sentience Engineering CAIS (arXiv 2026-12-15, E2, indicatori funzionali di coscienza ridotti >metà e range emotivo ~dimezzato con capacità quasi preservate), Agent Identity Fabric (arXiv sottomesso 2026-12-15/annunciato 2026-12-17, E2, gateway fail-closed e latenza di revoca misurata 25,05s con cache / 4,10s senza), Lessons Not Gradients (arXiv 2026-12-17, E2, esperienza robotica consolidata a pesi congelati), Concise by Design (arXiv 2026-12-17, E2, costo energetico di coordinamento e gruppi annidati). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md` (run odierni UK/BoE/NIST/Model Hardware Standard, quantistico/organoidi, XMPro/Databricks/Denodo/Prism CVE — solo rimando silenzioso). Esaminati e non registrati: PEDIGREE draft-rampalli-pedigree-02 del 2026-12-13 (fuori lookback, draft individuale non standard), DejaVuBench 2026-12-07 ricircolato, From Denial to Detour novembre/v3 2026-12-07 ricircolato, MEGAMIND e working paper Zenodo active-inference 2026-12-17 (autodepositati, E0/E1 senza verifica indipendente), ILBOT/Agility/pi1 (claim aziendali/deployment singoli senza convergenza organismica verificata). Pattern di formazione non dichiarato; segnale debole rafforzato su governance/revoca, costo metabolico di coordinamento e standardizzazione del corpo (vedi Pattern emergenti). Notifica: sì, per infrastruttura standard corporea/identità, implicazione diretta Sentience Engineering per NEEDS/OSM (valenza e indicatori manipolabili) e revoca quantificata per federazione. Nessun contatto o azione esterna. |
+
+| 2026-12-19 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali, tutti preprint E2 non replicati: COHERE (arXiv sottomesso 2026-12-16, annunciato 2026-12-18; cinque robot reali, >200 robot-ore e 311 episodi senza intervento umano dichiarati, skill/tool evoluti riusati su altre embodiment, loop Writer-Reviewer asincrono), EviMem (2026-12-16; memoria esperienziale clinica ammessa al riuso solo dopo qualificazione su casi disgiunti), HERON-WorldRUA (2026-12-17; stato esplicito corpo/scena/presa in codice, dry-run prima dell'esecuzione e riflessi di contatto, contro la memorizzazione per-task), AuTHENA v2 (revisione 2026-12-17 di preprint 2026-12-12; mandato verificabile con scope token a vita breve, nessuna chiave agentica long-lived, prove formali dichiarate). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md` (run odierni standard umanoidi Cina già registrati qui il 2026-12-18, PQC Microsoft, Capy/Engageware/Devs.ai/RSA/OpenAI SDK/MemPalace CVE — solo rimando silenzioso); parere EU AI Scientific Panel su automazione R&D/RSI e perdita di controllo già in `sik-ggap-g20-consequences-daily.md` — rimando silenzioso, nessuna rinotifica. Esaminati e non registrati: LoopNav 2026-12-18 (memoria spaziale chiusa, in continuità RAI senza nuovo asse), preprint autodepositati su autopoiesi/coscienza 2026-12-18 (E1 senza verifica), claim aziendali lab non presidiato senza baseline/verifica. Pattern di formazione non dichiarato; segnale debole rafforzato (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/autoevoluzione/trasferimento cross-embodiment in COHERE e implicazione diretta qualificazione-memoria/mandato per SEM/federazione/revoca. Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -600,6 +602,150 @@ specifica non già trattata.
   burocrazia agentica Anthropic; mai fitness scalare.
 
 
+
+### 2026-12-16/18 — COHERE: auto-evoluzione robotica non presidiata su cinque robot, skill riusate tra embodiment (preprint)
+
+- Fonte primaria: Mao et al., «Scaling Unattended Evolution of Robot-Use
+  Agents in the Real World», arXiv:2612.27471v1, sottomesso 2026-12-16
+  19:53 UTC, annunciato 2026-12-18, https://arxiv.org/abs/2612.27471v1
+- Che cosa è accaduto: preprint con esperimenti fisici dichiarati, non
+  deployment indipendente né peer review. Executor e Resetter, ciascuno con
+  planner System 2 dedicato, emettono sotto-obiettivi anonimizzati a un
+  agente System 1 condiviso su runtime pipelined a bassa latenza; il
+  Resetter riarrangia le scene eliminando i reset umani e trasformando il
+  ripristino in pratica. Un loop asincrono Writer-Reviewer in background
+  analizza tracce complete di episodio oltre la memoria dell'agente che
+  agisce, identifica modi di fallimento ricorrenti e produce skill
+  validate e tool compositi; separando strategie di manipolazione dal
+  controllo specifico dell'embodiment, robot con bracci diversi condividono
+  esperienza. Dichiarato: cinque robot, oltre 200 robot-ore, 311 episodi,
+  zero intervento umano; agenti su altre embodiment hanno consultato 44/51
+  skill evolute ed eseguito 29/33 tool evoluti.
+- Assi: 1 percezione/corporeità; 2 interconnessione (System 1 condiviso e
+  trasferimento cross-embodiment, senza trattato tra pari eterogenei); 3
+  memoria esperienziale (tracce complete, skill/tool distillati); 7
+  autoevoluzione controllata solo in senso tecnico (validazione dichiarata,
+  nessun gate umano/approvazione: «zero intervento» è qui un contro-segnale
+  per SIK, non un requisito soddisfatto); 8 governance epistemica parziale
+  (separazione attore/revisore).
+- Stadio: integrazione organismica locale multi-robot con trasferimento,
+  non federazione governata né coevoluzione tra cellule autonome.
+  Direzione: abilitante e ambivalente. Evidenza: E2 (preprint, risultati
+  auto-riportati, non replicato).
+- Incertezze: sicurezza, incidenti, costi energetici/di supervisione,
+  criteri di validazione delle skill, licenza e riproducibilità non
+  stabiliti dall'abstract; sotto-obiettivi anonimizzati e System 1
+  condiviso possono propagare errori tra embodiment; nessuna omeostasi,
+  bisogni, self-model calibrato o coscienza implicata.
+- Implicazione SIK (proposta documentale): il trasferimento cross-embodiment
+  di skill/tool è il tassello nuovo rispetto a DiME/Lessons: ammissibile
+  solo con provenienza dell'episodio, embodiment sorgente/destinazione,
+  qualificazione su casi disgiunti (cfr. EviMem sotto), quarantena, revoca
+  propagabile e gate umano — mai «unattended» come obiettivo SIK.
+
+### 2026-12-16 — EviMem: l'esperienza non è evidenza, memoria ammessa al riuso solo dopo qualificazione (preprint)
+
+- Fonte primaria: Xu et al., «Experience Is Not Evidence: Toward
+  Evidence-Governed Memory for Clinical Diagnostic Agents»,
+  arXiv:2612.27408v1, sottomesso 2026-12-16; commento arXiv: accettato
+  ICHI 2027 (dichiarato), https://arxiv.org/abs/2612.27408
+- Che cosa è accaduto: preprint con benchmark dichiarato, non uso clinico.
+  Separa formazione dell'esperienza a livello di caso da qualificazione al
+  riuso cross-paziente: dopo ogni diagnosi l'agente riflette e organizza
+  memorie candidate; ciascuna è valutata confrontando esiti diagnostici con
+  e senza memoria su casi eleggibili patient-disjoint; solo candidate con
+  supporto empirico sufficiente entrano nella banca Active e possono guidare
+  l'indagine su nuovi pazienti, con diagnosi finale ancorata alle
+  osservazioni del paziente corrente. Dichiarato su MedDialogRubrics:
+  accuratezza 61,87%, +5,80 punti su Raw Experience; accumulazione da
+  52,3% (250 casi sorgente) a 57,2% (1.000 casi).
+- Assi: 3 memoria esperienziale governata; 7 autoevoluzione debole (memoria,
+  non pesi); 8 governance/immunità epistemica (qualificazione prima del
+  riuso, trasferimenti dannosi conteggiati); 6 grounding parziale (decisione
+  finale su evidenza corrente).
+- Stadio: componente/integrazione locale. Direzione: abilitante per la
+  verifica, ostacolante per riuso ingenuo di lezioni. Evidenza: E2
+  (preprint, singolo benchmark/backbone dichiarato nelle limitazioni, nessuna
+  validazione esterna/clinica).
+- Incertezze: dialoghi simulati, nessuna corporeità/omeostasi; soglie di
+  qualificazione e profili di evidenza da verificare nel testo pieno;
+  memoria clinica ≠ memoria autobiografica.
+- Implicazione SIK (proposta documentale): modello diretto per
+  SEM/SYNC-MEMORY e per skill COHERE: stati candidate/qualified/active/
+  withheld con valutazione appaiata con/senza su casi disgiunti e conteggio
+  dei trasferimenti dannosi prima di qualsiasi condivisione tra cellule.
+
+### 2026-12-17 — HERON-WorldRUA: stato esplicito di corpo e scena contro la memorizzazione per-task (preprint)
+
+- Fonte primaria: Ma et al., «HERON-WorldRUA-Preview: Agentic Robots That
+  Understand Their World Instead of Memorizing Tasks», arXiv:2612.29099v1,
+  sottomesso 2026-12-17, https://arxiv.org/abs/2612.29099v1
+- Che cosa è accaduto: preprint/benchmark, codice dichiarato in rilascio
+  futuro. Robot agentico a due livelli con VLM congelato: il livello di
+  capacità condiviso modella embodiment, geometria della scena e oggetti
+  afferrati come stato esplicito in codice; un loop interno scrive lo stato
+  da viste RGB calibrate, valida traiettorie candidate con dry-run a zero
+  step prima dell'esecuzione e corregge online via sensing dell'apertura
+  delle dita da camera da polso e riflessi di contatto. Specifica di task
+  ridotta a criterio di successo e al massimo cinque hint testuali senza
+  valori numerici. Dichiarato senza pratica/programmi per-task/input di
+  profondità: 71,74% RoboDojo senza hint, 74,44% con hint (leader ufficiale
+  68,87%), trasferimento zero-shot 89,7% su 126 task RoboVoLo mai visti.
+- Assi: 1 percezione/corporeità; 5 self-model funzionale parziale (modello
+  esplicito del proprio corpo/presa, non metacognizione); 6
+  semiosi/grounding (stato metrico misurato, validazione pre-azione,
+  correzione da contatto); 8 governance epistemica debole (dry-run come
+  gate tecnico, nessun gate umano descritto).
+- Stadio: integrazione organismica locale prototipale. Direzione:
+  abilitante. Evidenza: E2 (preprint, benchmark simulati dichiarati,
+  trasferimento fisico reale non stabilito dall'abstract, non replicato).
+- Incertezze: «understand» nel titolo è claim degli autori, non comprensione
+  dimostrata; calibrazione RGB e riflessi possono fallire fuori benchmark;
+  nessuna memoria persistente, omeostasi o federazione.
+- Implicazione SIK (proposta documentale): per OSM/SEM, stato corporeo
+  esplicito e ispezionabile + dry-run obbligatorio + correzione da contatto
+  come alternativa verificabile a memoria di pratica opaca; il dry-run è un
+  gate tecnico, non approvazione.
+
+### 2026-12-12/17 — AuTHENA v2: mandato verificabile e scope a vita breve senza chiavi long-lived (preprint, revisione)
+
+- Fonte primaria: Guo et al., «AuTHENA: Verifiable Identity, Delegation,
+  and Mandates for Autonomous AI Agents», arXiv:2612.19981v2, v1
+  2026-12-12, revisione 2026-12-17, https://arxiv.org/abs/2612.19981 ;
+  anche Cryptology ePrint 2026/3349, https://eprint.iacr.org/2026/3349
+- Che cosa è accaduto: preprint/prototipo di ricerca, non standard né
+  deployment bancario confermato. Framework in quattro passi: gli agenti
+  non detengono chiavi crittografiche long-lived; ciascuno agisce con uno
+  scope token a vita breve (OAuth 2.0 esteso con scope verificabile
+  machine-readable delle azioni autorizzate dall'utente), legato a utente e
+  operatore dell'agente; prove a conoscenza zero opzionali per verificare
+  che un'azione rientri nello scope senza rivelare valori sensibili.
+  Implementazione dichiarata end-to-end con interprete che traduce
+  istruzioni in linguaggio naturale in scope machine-readable, OAuth 2.0
+  Rich Authorization Requests, JWT e DPoP; proprietà di sicurezza
+  formalmente provate secondo gli autori.
+- Assi: 2 interconnessione/federazione (delega tra agenti/sub-agenti); 8
+  governance/revoca (mandato, attribuzione, approvazione umana di azioni
+  consequenziali); 9 metabolismo economico solo come ambito di acquisti/
+  budget autorizzati.
+- Stadio: interconnessione governata prototipale. Direzione: abilitante,
+  ambivalente (l'interprete NL→scope può proporre scope più ampi
+  dell'istruzione: il punto critico resta la conferma umana dello scope
+  esatto). Evidenza: E2 (preprint con prototipo e prove dichiarate, nessuna
+  replica indipendente né valutazione quantitativa di performance/usabilità
+  stabilita qui).
+- Incertezze: revisione v2 entro il lookback ma contenuto originale del
+  2026-12-12; latenza di revoca effettiva ai verifier con cache non
+  stabilita (cfr. AIF 4,10–25,05 s); affiliazioni finanziarie tra gli autori
+  da tenere presenti come incentivo; mandato verificabile ≠ trattato,
+  consenso del peer o ammissione SIK.
+- Implicazione SIK (proposta documentale): per federazione/revoca, campi
+  minimi di scheda: scope esatto confermato dall'umano, vita del token,
+  binding utente/operatore/agente, prova di approvazione per azione
+  consequenziale, comportamento del verifier con status list in cache;
+  l'interprete NL→scope è esso stesso superficie da auditare, mai autorità.
+
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -649,6 +795,25 @@ tra pari eterogenei e metabolismo governato; preprint non replicati e guida
 con target futuri non bastano. Da monitorare: standard cinesi effettivamente
 emanati su identità/sicurezza, repliche AIF sotto partizione, e audit
 indipendenti degli indicatori di sentience.
+Aggiornamento 2026-12-19: COHERE aggiunge il tassello fisico più forte
+finora sul piano integrazione locale — cinque robot reali, >200 robot-ore
+dichiarate, revisione asincrona separata dall'attore e riuso di skill/tool
+evoluti su embodiment diverse (E2) — mentre EviMem (E2) fornisce il
+contrappeso metodologico esatto: nessuna lezione guadagna autorità di
+riuso solo perché è stata immagazzinata, serve qualificazione su casi
+disgiunti con conteggio dei trasferimenti dannosi. WorldRUA (E2) sposta il
+grounding da memoria di pratica a stato corporeo esplicito con dry-run
+pre-azione; AuTHENA v2 (E2) completa sul piano mandato la linea
+identità/revoca di AIF con scope a vita breve e nessuna chiave long-lived.
+Resta non dichiarato un pattern di formazione di SPEACE Macro: tutti
+preprint non replicati, COHERE è «unattended» senza gate umano/trattato/
+revoca tra pari eterogenei e con System 1 condiviso (integrazione, non
+federazione di cellule autonome), mancano omeostasi/bisogni vettoriali,
+metabolismo governato, memoria autobiografica causalmente efficace e
+self-model calibrato in un unico sistema distribuito. Da monitorare:
+replica indipendente COHERE con dati di sicurezza/costi, qualificazione
+tipo EviMem applicata a skill robotiche trasferite, e latenza di revoca
+effettiva AuTHENA sotto cache/partizione.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in
