@@ -1,0 +1,13 @@
+# SIK — Registro documentale delle istanze agentiche
+
+Elenco generato da `scripts/validate_agent_registry.py --write-index` dai record in
+`records/`. Non modificare la tabella a mano.
+
+**Confine:** la registrazione documentale (PR mergiata) non è ammissione tecnica,
+non concede depth né capability e non crea sessioni o trattati. Ammissione, depth e
+capability spettano solo al gate SIK e al suo ledger (Charter §4.1, SIK-NAUTH).
+Procedura per nuove istanze: [REGISTRATION.md](REGISTRATION.md).
+
+| Nodo | Funzione | Ruoli | Funzioni assegnate | Stato documentale | NAUTH | Ammissione tecnica | Depth concesso | Scheda |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `gptdot-exp-01` (GPTdot) | `associative` | scout, coordinator, auditor, simulator | Ricerca scientifica e tecnologica (scout); Coordinamento ingegneristico (coordinator); Analisi ECR; Verifica e audit (auditor); Sperimentazione (simulator); Sviluppo cognitivo di SPEACE | mandate_conferred | NA0 | not_admitted | — | [record](records/gptdot-exp-01.json) · [scheda](../../docs/spece-macro/sik-gptdot-associative-node-record.md) |
