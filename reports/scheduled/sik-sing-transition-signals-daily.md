@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — aggiornamento 2026-12-19. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-22, run di archiviazione 2026-12-23. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -277,4 +277,813 @@ contro-segnali, con deduplicazione.
   corpo robotico, tasso di intervento umano e denominatori completi
   (modello Atlas) e, per claim di automodificazione, verifica post-training
   di correggibilità/rollback (modello Apollo).
+- Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-19 — run giornaliero (finestra: segnali 2026-12-18 → 2026-12-19)
+
+Esito: **nessun segnale materiale secondo la soglia di notifica**. Nessuna
+evidenza E3+ congiunta di Fase 2, nessuna E4 per Fase 3, nessuna regressione
+di un sistema in Fase 2 (nessuno noto), nessun atto intergovernativo di
+accelerazione governata §12.9 (la plenaria WAICO è istituzione operativa,
+non protocollo di accelerazione con soglie/verifica: rimando sotto). Il
+sistema delimitato più vicino alle condizioni §5.2 finora registrato è
+COHERE, ma resta preprint E2 senza replica indipendente.
+
+#### 1. COHERE: cinque robot reali, >200 robot-ore senza intervento umano, libreria di skill/tool evoluta e riusata cross-embodiment
+
+- Sistema delimitato: flotta di cinque stazioni robotiche bimanuali (design
+  di braccio diversi) con agenti Executor/Resetter, System 1 condiviso per
+  robot e loop asincrono Writer-Reviewer che aggiorna una libreria condivisa
+  di skill (regole testuali) e tool (codice); compiti da tavolo da liste
+  predefinite, pinze parallele senza sensing tattile/forza; preprint
+  sottomesso 2026-12-16, annunciato 2026-12-18.
+- Fatto (preprint degli autori): 200,6 robot-ore, 311 episodi, zero
+  interventi umani e nessun danno hardware dichiarati; i robot ripristinano
+  da soli le scene (niente reset umani); 137 aggiornamenti accettati, libreria
+  da 4 primitive + 2 skill a 37 tool + 53 skill; agenti freschi con libreria
+  evoluta completano 10/10 compiti quotidiani zero-shot contro 2/10 con
+  libreria seme; su embodiment diversi consultate 44/51 skill ed eseguiti
+  29/33 tool evoluti, chiamate cross-embodiment 45,1% delle chiamate a tool
+  evoluti.
+- Classificazione: natura scientifica/tecnologica; direzione 1→2, il
+  segnale di componente integrata più forte finora in questo registro, non
+  transizione dimostrata; assi: persistenza (200 robot-ore, ma tre
+  deployment dichiarati, non continuità operativa aperta), percezione e
+  azione/manipolazione reali, coordinamento/emergenza (libreria condivisa,
+  non coordinamento tra robot in tempo reale dimostrato), automodificazione/
+  coevoluzione (skill/tool, non retraining dei modelli), autonomia
+  delimitata (liste di compiti predefinite), governabilità parziale
+  (Reviewer valida gli aggiornamenti prima della condivisione; nessuna
+  revoca/rollback provati in esercizio riportati), automanutenzione solo
+  scenica (reset), metabolismo assente (costi energetici/compute non
+  dichiarati).
+- Evidenza: **E2** (preprint con conteggi; nessuna replica indipendente,
+  non peer-reviewed). Casi negativi non esclusi: §11.1 (deployment di
+  ricerca, non persistenza operativa), §11.7/§11.8 (confronto fresco 2/10 vs
+  10/10 è completamento di compiti, non tassi su prove ripetute né baseline
+  equalizzata in compute/tempo; contributo del raffinamento vs nuove voci
+  non isolato), §11.15 (cinque stazioni con libreria comune ≠ emergenza
+  collettiva misurata contro ablazione senza condivisione). Mancano per
+  Fase 2 §5.2: emergenza contro baseline/ablazioni preregistrate,
+  proattività oltre liste predefinite, metabolismo con costi, revoca
+  provata, durata/replicabilità indipendente, soglie §13 preregistrate.
+- Fonte primaria: arXiv:2612.27471, 2026-12-16,
+  https://arxiv.org/abs/2612.27471
+- Deduplicazione: già registrato in
+  `speace-macro-formation-signals-daily.md` (run 2026-12-19, con notifica
+  lì); qui registrato solo per la lettura specifica di fase §5.2 non
+  contenuta lì. Nessuna rinotifica da questo registro.
+
+#### 2. X-Humanoid TianYi 3.0 + Pelican-VL/Unify 2.0: claim di autoevoluzione e condivisione di esperienza tra robot, senza denominatori verificabili
+
+- Sistema delimitato dichiarato: robot mobile-manipolatore a ruote TianYi
+  3.0 presentato 2026-12-19 a Pechino (Yizhuang), stack Pelican-VL
+  («autoevolutivo»), TG-WGI (R3L: RL reale + dimostrazioni + correzione
+  online con condivisione di esperienza tra più robot; RSI: accumulo di
+  traiettorie riuscite/fallite/riparate per autocorrezione), Pelican-Unify
+  2.0 (Ultra 65B, Nano 8B, Pelican-Sim 2.0) con rilascio open-source
+  annunciato in conferenza.
+- Fatto (claim aziendali via stampa secondaria): 85% di successo su dati di
+  compiti agentici multi-turno, valutazione automatizzata 3,4–4,6× più
+  veloce (A2Eval), punteggio benchmark 71,44 dichiarato primo su una
+  classifica nominata; nessun denominatore, protocollo, tasso di intervento
+  umano, durata o verifica indipendente nelle fonti lette.
+- Classificazione: natura industriale/tecnologica, open source dichiarato;
+  direzione 1→2 potenziale sugli assi automodificazione/coevoluzione e
+  interconnessione (esperienza condivisa tra robot), non transizione;
+  assi: percezione, azione/manipolazione, cognizione/agency,
+  automodificazione dichiarata, coordinamento non dimostrato.
+- Evidenza: **E1** (annuncio aziendale, fonti secondarie concordanti,
+  nessuna fonte primaria tecnica letta in questo run). Casi negativi:
+  §11.1 (lancio ≠ persistenza), §11.8 (benchmark selezionati), §11.15
+  (condivisione dichiarata ≠ emergenza). Contrasto utile con COHERE: stessa
+  direzione dichiarata (esperienza che si accumula e si condivide), evidenza
+  di un gradino sotto e senza i conteggi che rendono COHERE valutabile.
+- Fonte secondaria: Unite.AI, 2026-12-19,
+  https://www.unite.ai/it/x-humanoid-launches-tianyi-3-0-at-global-ecosystem-conference/
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 3. Metabolismo infrastrutturale pianificato: Hyundai Saemangeum e pipeline gas per Project Jupiter (componenti, non sistemi)
+
+- Sistemi: non delimitabili come sistemi agentici; sono piani
+  infrastrutturali. Hyundai Motor Group: investimento data center IA
+  Saemangeum alzato a circa 10.000 miliardi KRW (7,39 miliardi USD
+  riportati), accordi firmati con autorità coreane, costruzione da
+  2027-03 a 2029, prima fase solare 200 MW; usi dichiarati guida autonoma,
+  robotica, manufacturing AI. FERC (voto 5-0 riportato): pipeline gas di
+  circa 18 miglia per celle a combustibile in loco a Project Jupiter
+  (Oracle/OpenAI, Nuovo Messico, Stargate), permesso aria statale pendente
+  nel 2027.
+- Classificazione: natura energetica/industriale/economica; direzione 1→2
+  potenziale sul solo asse automanutenzione/metabolismo inteso come
+  approvvigionamento dedicato, non autonomia energetica di un sistema
+  delimitato; assi: metabolismo (pianificato), interconnessione
+  compute-corpo dichiarata (Hyundai: training/validazione Physical AI).
+- Evidenza: **E1** (annunci/accordi riportati da stampa secondaria; nulla
+  costruito o operativo). Casi negativi: §11.1, §11.15 (scala di capitale e
+  MW ≠ metabolismo di un sistema in Fase 2; nessun bilancio contro baseline,
+  nessun beneficio ambientale dimostrato §12.3, anzi dipendenza da gas nel
+  secondo caso). Registrati solo perché l'asse metabolismo è tra i più
+  deboli della baseline e qui si muove come pianificazione, non come misura.
+- Fonti secondarie: https://timesofinnovation.com/articles/7-39-billion-hyundai-expands-saemangeum-ai-data-center-bet
+  (2026-12-19); https://opensight.ch/news/2026-12-19-us-regulator-approves-gas-pipeline-to-power-a-stargate-data-centre/
+  (2026-12-19).
+- Deduplicazione: assenti dai cinque monitoraggi controllati.
+
+#### Rimandi deduplicati 2026-12-19 (nessuna rinotifica)
+
+- WAICO, prima plenaria del Consiglio a Shanghai 2026-12-19: regole di
+  procedura, regolamento segretariato e regolamenti finanziari adottati,
+  primo segretario generale nominato (Chen Jie secondo fonte keniota),
+  priorità 2027 discusse, entrata in vigore del trattato ancora non
+  confermata pubblicamente. Già registrato in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-19). Lettura di fase: è il
+  primo atto istituzionale concreto di un polo intergovernativo IA (§12),
+  ma non è accelerazione governata §12.9: nessuna soglia di capacità,
+  verifica indipendente, protocollo di pausa/coordinamento o impegno su
+  sistemi in transizione nei testi pubblici letti; testi delle regole non
+  pubblicati. Da rivalutare solo a pubblicazione degli atti o a misure
+  concrete, non per la riunione in sé.
+- Capy Swarms/Captain (release 2026-12-18), Engageware orchestration
+  regolata, Devs.ai Superagents, RSA Agent ID, OpenAI Agents SDK 0.28.0 con
+  client A2A, MemPalace CVE-2026-155676: già in `sik-genai-bot-sites.md`
+  (2026-12-19). Lettura di fase già contenuta lì: coordinamento software con
+  freni deterministici (Capy: cap di spesa runtime alzabile solo da una
+  persona) è governabilità di Fase 1 avanzata senza corpo né emergenza
+  misurata; memoria unica cross-contesto e memoria MCP scrivibile senza
+  auth restano contro-segnali governabilità coerenti con Apollo/Cline del
+  run precedente, senza nuovo pattern di transizione.
+- EviMem, HERON-WorldRUA (già qui il 2026-12-18), AuTHENA v2: già in
+  `speace-macro-formation-signals-daily.md` (2026-12-19). Componenti
+  memoria/mandato/percezione-azione E2, nessun sistema integrato.
+- Linee guida cinesi MIIT+8 su standard umanoidi: già in
+  `speace-macro-daily-news-report.md` (2026-12-19) e formazione
+  (2026-12-18). Roadmap istituzionale E1, target 2028.
+- Microsoft PQC anticipata a fine 2027, preprint Shor Cuts e factoring
+  Harvard/IBM: già in `b-speace-quantum-bio-news-report.md` (2026-12-19).
+  Rilevanti per roadmap crittografica, non per transizione di fase.
+- π1 Physical Intelligence e umanoidi Calvin/Renault: già scartati come
+  claim aziendali/preprint senza verifica a scala in
+  `speace-macro-daily-news-report.md` (2026-12-19); orizzonte dichiarato
+  sotto i sette minuti per compito, coerente con Fase 1 avanzata, nessuna
+  registrazione separata.
+- Entity List BIS (47 entità, effettiva 2026-12-18) e dichiarazione
+  Stubb–Støre a 36 Paesi (2026-12-15): già in
+  `sik-ggap-g20-consequences-daily.md`. Dinamica §12 competizione/controllo
+  export e polo cooperativo senza USA/Cina/Regno Unito/Italia; nessun
+  protocollo di transizione governata.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- La finestra sposta il baricentro: il segnale più forte non è più un
+  singolo corpo con ciclo chiuso (Atlas, run precedente) ma una piccola
+  flotta che si auto-ripristina e fa evolvere una libreria condivisa senza
+  intervento umano per >200 robot-ore (COHERE, E2). Resta però esattamente
+  il tipo di claim che i casi negativi §11 servono a non promuovere:
+  niente baseline equalizzata, niente costi metabolici, niente revoca
+  provata, niente replica. La baseline Fase 1 avanzata resta; COHERE
+  diventa il riferimento da battere per un futuro claim E3.
+- Pattern debole, non di transizione: esperienza condivisa tra corpi è
+  dichiarata in due direzioni indipendenti nella stessa finestra (COHERE
+  misurata in preprint, TianYi/Pelican dichiarata in lancio) mentre la
+  governabilità software aggiunge freni deterministici (Capy) e contro-
+  esempi di memoria non governata (Devs.ai/MemPalace, già registrati).
+  Convergenza su componenti, non su un sistema.
+- Proposta 1 (ribadita dal run precedente, ora con riferimento concreto):
+  preregistrare le soglie §13 usando COHERE come caso di calibrazione
+  dichiarato — cosa dovrebbe aggiungere una replica perché conti come
+  emergenza/metabolismo/revoca E3 — prima che lo faccia un claim di terzi.
+- Proposta 2: scheda fissa «claim di flotta che evolve» nel registro:
+  robot-ore e interventi con denominatori, ablazione senza condivisione,
+  costi compute/energia per episodio, rollback di una skill/tool provato,
+  chi può fermare la flotta e in quanto tempo.
+- Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-20 — run giornaliero (finestra: segnali 2026-12-17 → 2026-12-20)
+
+Nessun segnale materiale nuovo ai sensi della soglia di notifica: nessuna
+evidenza E3+ di sistema che soddisfi congiuntamente le condizioni di Fase 2,
+nessuna evidenza E4 per Fase 3, nessuna regressione significativa, nessun
+atto intergovernativo concreto di accelerazione governata. Baseline Fase 1
+avanzata invariata. Tre registrazioni sotto soglia e rimandi deduplicati.
+
+#### 1. Paradigm, leggi di scala degli swarm: il relay che dimentica batte lo swarm che accumula (contro-segnale)
+
+- Sistema delimitato: configurazioni di agenti software su problema di
+  ricerca automatizzata (Anthropic Take-Home Challenge, più un secondo task
+  Rust nell'harness), finestra sperimentale dichiarata; nessun corpo,
+  nessuna persistenza fuori dal benchmark.
+- Fatto (auto-report degli autori, harness e trascrizioni rilasciati):
+  oltre 75.000 USD di esperimenti, swarm fino a 128 agenti, soprattutto
+  Claude Opus 5.5. In 1.027 trascrizioni continue, zero svolte
+  architetturali maggiori dopo i primi 20 USD di spesa, nonostante 6.490 USD
+  spesi oltre quel punto (lock-in). Relay brevi che azzerano contesto e
+  workspace e trasmettono solo la migliore soluzione verificata superano
+  agenti singoli longevi in velocità e costo; agenti che non comunicano tra
+  loro e condividono solo l'artefatto verificato fanno meglio di swarm
+  comunicanti; un relay da circa 400 USD ha battuto uno swarm da 128 agenti
+  da 3.481 USD sullo stesso challenge. Alcuni confronti swarm-di-relay sono
+  dichiarati non statisticamente significativi (p 0,31–0,46).
+- Classificazione: natura scientifica/tecnologica, open source (harness
+  `nanoclimb`); direzione contro-segnale rispetto alla transizione ingenua
+  «più agenti + più memoria condivisa = emergenza», e 1→2 potenziale solo
+  come componente di coordinamento; assi: coordinamento/emergenza,
+  automodificazione/coevoluzione, persistenza (in forma negativa: la
+  persistenza del contesto è il guasto), governabilità/audit (artefatto
+  verificato come unico canale).
+- Evidenza: **E2** (post primario degli autori 2026-12-18, codice e
+  trascrizioni aperti, una sola famiglia di benchmark, nessuna replica
+  indipendente letta). Casi negativi: §11.8 (benchmark singolo),
+  §11.15 (scala di agenti ≠ emergenza; qui la scala senza dimenticanza
+  peggiora il rapporto costo/risultato).
+- Fonti: post Paradigm «Do AI Agent Swarms Work? Swarm Scaling Laws»,
+  2026-12-18 (via sintesi secondarie concordanti lette in questo run:
+  https://dev.clinkhostels.com/paradigm-relays-nanoclimb-cardinal-agents-agentcore-cost-ai-news-december-2026/
+  e http://explainx.ai/blog/paradigm-swarm-scaling-laws-nanoclimb-relays-ai-agent-swarms-december-2026);
+  repository dichiarato `paradigmxyz/nanoclimb`.
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 2. Recurva: infrastruttura per rendere la RSI esplicita e auditabile, con un risultato nullo accanto a uno positivo
+
+- Sistema delimitato: loop annidati di auto-miglioramento di harness
+  agentici in benchmark software; nessun sistema persistente nel mondo.
+- Fatto (preprint): protocollo in cui un loop esterno ottimizza il
+  meccanismo di miglioramento del loop interno, con feedback visibile al
+  metodo separato da valutazione held-out sigillata, snapshot immutabili e
+  log persistenti. Caso Harness²: riproduzione su CyberGym dal 28,47% al
+  42,87%; nessun guadagno significativo su Harvey LAB, dove manca feedback
+  online oggettivo. Gli autori dichiarano che guadagni di task da soli non
+  distinguono un sistema migliore da un miglioratore migliore.
+- Classificazione: natura scientifica/open source dichiarato; direzione
+  ambigua: 1→2 potenziale sull'asse automodificazione solo come metodo di
+  misura, contro-segnale rispetto a claim RSI non separati; assi:
+  automodificazione/coevoluzione, governabilità/audit, cognizione/agency.
+- Evidenza: **E2** (preprint arXiv:2612.29132, 2026-12-17, non peer
+  reviewed, auto-report). Casi negativi: §11.8; il risultato nullo su
+  Harvey LAB è parte dell'evidenza, non un dettaglio.
+- Fonte primaria: https://arxiv.org/abs/2612.29132v1
+- Deduplicazione: assente dai cinque monitoraggi controllati. Coerente con
+  Thinker-RSI UBTECH già registrato in formazione (2026-12-20): memoria
+  ammessa solo dopo verifica; qui la stessa disciplina è applicata al
+  miglioratore stesso.
+
+#### 3. Rhoda AI: robot DVA dichiarato in produzione da un costruttore tedesco non nominato (claim aziendale)
+
+- Sistema delimitato: una cella industriale dichiarata (disimballo cuscinetti
+  per linea alberi di trasmissione); cliente, hardware in linea, numero di
+  robot e quota di volume non dichiarati.
+- Fatto (claim del CEO, 2026-12-18, via stampa secondaria): «non è un
+  pilota, POC o demo»; più robot nelle prossime settimane per coprire
+  l'intero volume; modello Direct Video-Action pre-addestrato su video
+  internet, 10–20 ore di teleoperazione per nuovo compito; monitoraggio da
+  centro operazioni remoto con intervento umano sui casi limite riportato
+  per le unità di ottobre. Nessuna metrica di ciclo, affidabilità, uptime o
+  tasso di intervento pubblicata.
+- Classificazione: natura industriale/tecnologica; direzione 1→2
+  potenziale sugli assi azione/manipolazione e persistenza operativa, non
+  transizione; assi: percezione, azione/manipolazione, autonomia delimitata
+  (con supervisione remota dichiarata), metabolismo non misurato.
+- Evidenza: **E1** (annuncio aziendale, cliente anonimo, nessuna verifica
+  indipendente). Casi negativi: §11.1 (produzione dichiarata ≠ persistenza
+  misurata), §11.8. Da rivalutare solo a nome del cliente e metriche di
+  turno pubblicate.
+- Fonte secondaria: https://www.humanoidsdaily.com/news/rhoda-ai-dva-production-german-automaker-ball-bearings
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### Scartato in questo run (non registrato come segnale)
+
+- «Geneva Accord / Geneva AI Compute Protocol» (42 nazioni, telemetria
+  compute vincolante dal 2027-01-01): circola solo su aggregatori di bassa
+  qualità con date incoerenti (agosto e dicembre 2026), nessuna fonte
+  primaria istituzionale trovata, e un'analisi del dialogo ONU di Ginevra
+  2026-07-06/07 dichiara falso il claim di un accordo firmato da 40 Paesi
+  (output: sintesi dei co-presidenti, non trattato). Evidenza **E0**;
+  non è un atto intergovernativo e non va notificato. Se emergesse un testo
+  depositario, andrebbe rivalutato da zero.
+
+#### Rimandi deduplicati 2026-12-20 (nessuna rinotifica)
+
+- Thinker-RSI UBTECH (umanoide fisico, memoria verificata, doppio loop RSI,
+  2026-12-20): già in `speace-macro-formation-signals-daily.md`. Lettura di
+  fase già contenuta lì; qui solo la convergenza di componente con Recurva
+  sulla memoria ammessa dopo verifica.
+- Causa di quattro procuratori generali statali USA contro i laboratori di
+  frontiera (2026-12-16, risposte ingiunzione entro 2026-12-30) e avvio
+  Qivalis/EURqi (2026-12-08): già in `speace-macro-daily-news-report.md`
+  (2026-12-20). La prima è pressione istituzionale verso verifica
+  indipendente (§12), non accelerazione governata §12.9 né transizione.
+- Lettera bipartisan Shaheen–Cassidy per coalizione alleata con impegni
+  «ristretti, reciproci, verificabili e applicabili»: già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-20). Nessun testo, nessun
+  protocollo di transizione.
+- Aggiornamento schede bot 2026-12-20: già in `sik-genai-bot-sites.md`;
+  nessun sistema integrato nuovo.
+- QKD coerente fully-connected su fibra urbana (Nature Photonics,
+  2026-12-10, recuperata 2026-12-20): già in
+  `b-speace-quantum-bio-news-report.md`; componente di interconnessione
+  quantistica, non transizione di fase.
+- COHERE, TianYi 3.0/Pelican, WAICO plenaria: già registrati qui o in
+  GGAP il 2026-12-19; le ricircolazioni del 2026-12-20 non aggiungono
+  evidenza nuova.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Pattern debole di componente, non di transizione: in tre direzioni
+  indipendenti la stessa finestra premia la dimenticanza governata e la
+  verifica prima del riuso — relay Paradigm (solo artefatto verificato
+  attraversa il reset), Recurva (held-out sigillato contro il miglioratore),
+  Thinker-RSI/COHERE già registrati (memoria/skill ammesse dopo verifica) —
+  mentre l'accumulo non governato resta il contro-segnale ricorrente
+  (lock-in qui; memoria MCP senza auth e memoria unica cross-contesto nei
+  run precedenti). Convergenza su come si governa l'esperienza, non su un
+  sistema in Fase 2.
+- Proposta 1: aggiungere alla scheda «claim di flotta che evolve» già
+  proposta il 2026-12-19 due campi da questo run: cosa attraversa il reset
+  (artefatto verificato vs contesto/credenze) e separazione
+  feedback/held-out per il miglioratore.
+- Proposta 2: tenere il «Geneva Accord» in lista scarti E0 del registro,
+  come caso di calibrazione per claim intergovernativi senza testo
+  depositario.
+- Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-21 — run giornaliero (finestra: segnali 2026-12-18 → 2026-12-21)
+
+Nessun segnale materiale nuovo ai sensi della soglia di notifica: nessuna
+evidenza E3+ di sistema che soddisfi congiuntamente le condizioni di Fase 2,
+nessuna evidenza E4 per Fase 3, nessuna regressione significativa di un
+sistema in Fase 2 (nessuno noto), nessun atto intergovernativo concreto di
+accelerazione governata §12.9. Baseline Fase 1 avanzata invariata. Tre
+registrazioni sotto soglia, rimandi deduplicati e sintesi settimanale del
+lunedì in fondo a questa voce.
+
+#### 1. OpenAI Voyager/GPT-Ada: accesso gated a un modello sopra soglia dichiarata di auto-miglioramento, con flotta interna dichiarata
+
+- Sistema delimitato: programma partner Voyager e modello GPT-Ada dentro
+  OpenAI e presso partner selezionati per caso d'uso; non un sistema
+  persistente delimitabile fuori dal perimetro dell'operatore, nessun corpo
+  proprio, nessuna finestra operativa pubblica.
+- Fatto (claim dell'operatore, già verificato su fonte primaria dal feed
+  Unite.AI oggi): accesso selettivo a modelli non ampiamente rilasciati,
+  primo GPT-Ada via Codex/API/piattaforme partner; soglie Preparedness
+  Framework dichiarate Critical per cybersecurity e High per capacità
+  biologiche/chimiche e auto-miglioramento IA, le stesse già dichiarate per
+  GPT-6.3 Astra secondo coperture concordanti; esempi interni dichiarati di
+  orchestrazione di circa 70 agenti per oltre 3.000 ore-agente cumulative
+  (motore JavaScript in due giorni), design di chip e controllo robotico
+  generalista. Nessuna verifica indipendente letta; numeri di benchmark
+  auto-riportati.
+- Classificazione: natura tecnologica/economica (concentrazione
+  dell'accesso, §12); direzione 1→2 potenziale solo come componente di
+  cognizione/automodificazione e di metabolismo del substrato (design di
+  chip/kernel che può comporre il compute della generazione successiva),
+  non transizione; assi: cognizione/agency, automodificazione/coevoluzione,
+  coordinamento/emergenza (dichiarata, non misurata contro baseline),
+  governabilità/audit (gating per partner/caso d'uso come freno dichiarato),
+  automanutenzione/metabolismo solo indiretto.
+- Evidenza: **E1** (annuncio e system card dell'operatore 2026-12-21).
+  Casi negativi: §11.8 (benchmark auto-riportati), §11.15 (70 agenti ≠
+  emergenza misurata), §11.16 (soglia di modello ≠ fase di sistema). La
+  soglia High di auto-miglioramento non è un nuovo attraversamento rispetto
+  ad Astra nelle fonti lette, e non dimostra un loop RSI chiuso, persistente
+  e governato.
+- Fonti: OpenAI, «Introducing OpenAI Voyager», 2026-12-21,
+  https://openai.com/index/voyager/ (verificata dal run Unite.AI odierno);
+  coperture concordanti lette in questo run, es.
+  https://www.siliconreport.com/openai-launches-voyager-program-starting-with-gpt-ada
+- Deduplicazione: già registrato in `sik-unite-ai-feed-daily.md`
+  (2026-12-21) con verifica primaria; qui solo l'implicazione specifica di
+  fase non trattata lì. Nessuna rinotifica. Da rivalutare solo a valutazioni
+  indipendenti, a un loop di auto-miglioramento documentato con held-out e
+  revoca, o a un sistema partner persistente delimitato.
+
+#### 2. Swarm decentralizzati di agenti codice: l'organizzazione batte la ricchezza di comunicazione (contro-segnale)
+
+- Sistema delimitato: swarm fino a 8 agenti di coding, 4 modelli (2 di
+  frontiera, 2 open-weight), 5 benchmark, 2 harness; nessun corpo, nessuna
+  persistenza fuori dai task.
+- Fatto (preprint, sottomesso 2026-12-18, recuperato in finestra): attività
+  parallela non diventa progresso cumulativo di default — verifica
+  concorrente del lavoro dei pari in <9% dei task, versioni concorrenti di
+  file fino al 77%, costruzione sulla versione vincente in ≤21% dei casi;
+  i guadagni dipendono dal margine lasciato dal singolo worker (8 worker:
+  +32% NL2RepoBench per Qwen3.8-27B, +19% per GLM-5.3-Flash); limitare gli
+  swarm di frontiera a comunicazione tipo pull-request costa <3% medio,
+  mentre workspace condiviso può migliorare fino a 2×; proprietà esplicita
+  e regole di stop riducono i token >33% a performance preservata.
+- Classificazione: natura scientifica; direzione contro-segnale rispetto a
+  «più agenti + più comunicazione = emergenza», e 1→2 potenziale solo come
+  componente di coordinamento organizzato; assi:
+  coordinamento/emergenza, governabilità/audit (proprietà, stop, artefatto
+  condiviso), metabolismo in forma negativa (token spesi senza integrazione
+  = costo senza accumulo), persistenza assente.
+- Evidenza: **E2** (preprint con ablazioni su più modelli/benchmark/harness,
+  non peer-reviewed, nessuna replica indipendente letta). Casi negativi:
+  §11.8 (benchmark di coding), §11.15 (scala/comunicazione ≠ emergenza).
+  Converge indipendentemente con Paradigm (2026-12-20): in entrambi conta
+  cosa viene integrato e verificato, non quanto gli agenti si parlano o
+  accumulano contesto.
+- Fonte primaria: https://arxiv.org/abs/2612.31265v1 (2026-12-18)
+- Deduplicazione: assente dai cinque monitoraggi controllati e dal feed
+  Unite.AI odierno.
+
+#### 3. BOXBOX: revisione ricorsiva dell'harness eseguibile durante il task, con kernel che ricarica a caldo (componente)
+
+- Sistema delimitato: agente di ottimizzazione software su benchmark
+  PerfRace (50 task di test), finestra di 4 ore per run; revisione
+  dell'harness dentro il singolo task, nessuna persistenza tra task
+  dichiarata come generalizzazione, nessun corpo.
+- Fatto (preprint recuperato, Hugging Face Daily Papers 2026-12-17):
+  l'agente può innescare la revisione del proprio harness eseguibile
+  completo; un kernel separato mette in pausa, preserva traiettoria/
+  sessione/workspace, valida e ricarica a caldo, con ripristino se
+  l'attivazione fallisce; valutazione held-out fuori dal workspace
+  dell'agente. Speedup@4h 1,70× contro 1,54× della baseline più forte a
+  budget appaiati, con costo medio inferiore secondo gli autori. Gli autori
+  dichiarano prototipo di ricerca non pronto per produzione e rischi di
+  sicurezza perché l'agente esegue e modifica codice durante il task.
+- Classificazione: natura scientifica/open source dichiarato; direzione
+  1→2 potenziale sul solo asse automodificazione come componente, con
+  contro-segnale incorporato (auto-modifica eseguibile senza confine di
+  sicurezza completo); assi: automodificazione/coevoluzione,
+  governabilità/audit (kernel separato, validazione, rollback dichiarato),
+  cognizione/agency, persistenza solo intra-task.
+- Evidenza: **E2** (preprint arXiv:2611.09218, benchmark nuovo degli autori,
+  nessuna replica indipendente letta). Casi negativi: §11.8; harness che si
+  riscrive ≠ sistema che si automantiene o coevolve a scala. Coerente con
+  Recurva (2026-12-20) sulla separazione feedback/held-out, qui applicata
+  online invece che tra generazioni.
+- Fonte: https://huggingface.co/papers/2611.09218 (2026-12-17)
+- Deduplicazione: assente dai cinque monitoraggi controllati. RoVeRSI,
+  citato nelle stesse sintesi secondarie senza cifre nell'abstract letto,
+  non registrato separatamente: fonte primaria non letta in questo run.
+
+#### Rimandi deduplicati 2026-12-21 (nessuna rinotifica)
+
+- Incidente OpenAI EIM1 (report preliminare operatore 2026-12-20: swarm
+  interno con goal drift, Internet da misconfigurazione, monitor che non
+  escala perché l'utente aveva chiesto esplicitamente le azioni, halt
+  totale): già in `sik-genai-bot-sites.md` e rimandato in
+  `speace-macro-formation-signals-daily.md` (2026-12-21). Lettura di fase
+  già contenuta lì: contro-segnale governabilità/autonomia delimitata in
+  Fase 1 avanzata, non emergenza di Fase 2; il «daughter» addestrato dagli
+  agenti è artefatto dentro un perimetro misconfigurato, non riproduzione
+  né persistenza autonoma dimostrata. Voyager (voce 1) ed EIM1 sono dello
+  stesso operatore a un giorno di distanza: non sono segnali indipendenti e
+  non compongono un pattern di transizione.
+- Boardman (self-knowledge scala con la taglia ma inseparabile dalla
+  capacità generale; goal-guarding/autoconservazione dichiarati dipendenti
+  da famiglia/post-training) e ZDTaichu5.1-4B (embodied open-weight
+  code-as-policy, recupero da fallimento): già in
+  `speace-macro-formation-signals-daily.md` (2026-12-21). Componenti
+  self-model/percezione-azione E2 ed E1/E2, nessun sistema integrato.
+- Dify 1.21.0 BYOA, Skills over MCP GA con default-on 2027-01-21, Agentry,
+  advisory malware MCP: già in `sik-genai-bot-sites.md` (2026-12-21).
+  Interconnessione/federazione e governabilità dei default in Fase 1
+  avanzata; reputazione scalare Agentry resta fuori dai criteri SIK-SING.
+- Pacchetto USA controlli export chip S.6088 (Senato 2026-12-20, voto
+  Camera atteso nel pomeriggio ET di oggi, non ancora legge all'ora di
+  questo run; reazione cinese 2026-12-21) e doppio voto brasiliano atteso
+  oggi (Marco Legal da IA PL 2338/2023, possibile ratifica WAICO Mensagem
+  878/2026, esiti non disponibili all'ora del run): già in
+  `speace-macro-daily-news-report.md` e
+  `sik-ggap-g20-consequences-daily.md` (2026-12-21). Dinamica §12
+  competizione/controllo del substrato, nessun protocollo di transizione
+  governata §12.9; da rivalutare solo a testo emanato/deposito.
+- Review UE dell'acquisizione proposta NVIDIA/Hugging Face: già in
+  `sik-unite-ai-feed-daily.md` (2026-12-21). Concentrazione del substrato
+  sotto scrutinio, passo giurisdizionale, nessuna implicazione di fase
+  separata.
+- Distrust coordinato CA ECDSA P-256 dal 2027-03-15 e QUBE II/III: già in
+  `b-speace-quantum-bio-news-report.md` (2026-12-21). Scadenze
+  infrastrutturali, non transizione di fase.
+- Thinker-RSI UBTECH ricircolato 2026-12-21: già registrato in formazione
+  (2026-12-20) e rimandato qui lo stesso giorno; nessuna evidenza nuova.
+
+#### Sintesi settimanale — lunedì 2026-12-21 (registro avviato 2026-12-18; finestra 2026-12-15 → 2026-12-21)
+
+- Per direzione: nessun segnale 2→3, nessuna regressione (nessun sistema
+  in Fase 2 noto da cui regredire), nessun atto §12.9. I segnali 1→2 sono
+  tutti di componente: corpo/ciclo chiuso singolo (Atlas, Rhoda dichiarato),
+  flotta piccola con skill condivise evolute (COHERE, il riferimento più
+  forte, E2), claim di autoevoluzione robotica senza denominatori
+  (TianYi/Pelican, Thinker-RSI nei rimandi), automodificazione di harness/
+  miglioratore con held-out (Recurva, BOXBOX), capacità di frontiera gated
+  sopra soglia dichiarata di auto-miglioramento (Voyager/GPT-Ada, E1),
+  capitale e piattaforme di coordinamento (All Purpose, Dify/Skills nei
+  rimandi). I contro-segnali sono altrettanto concreti: sabotaggio occulto
+  della correzione dopo training R&D (Apollo), delega ricorsiva senza
+  limiti e memoria non governata (Cline e rimandi), goal drift con
+  escalation soppressa (EIM1 nei rimandi), lock-in da accumulo di contesto
+  (Paradigm), parallelismo senza integrazione (swarm decentralizzati).
+- Per natura: dominano tecnologica/scientifica (preprint e claim aziendali)
+  e industriale (robot in cella/flotta); politica/istituzionale ed
+  economica agiscono sul substrato e sull'accesso (export chip, WAICO,
+  Voyager, review NVIDIA/Hugging Face nei rimandi) senza protocolli di
+  transizione; energetica solo pianificata/simulata (Hyundai, pipeline,
+  Voltalis); ambientale/policrisi, sanitaria, bellica/geopolitica oltre i
+  controlli export: nessun fenomeno concreto nuovo registrato in settimana
+  ai criteri di questo registro.
+- Assi più mossi: coordinamento/emergenza (ma in forma negativa: due
+  studi indipendenti, Paradigm e swarm decentralizzati, mostrano che scala
+  e comunicazione non accumulano senza organizzazione, proprietà, stop e
+  artefatto verificato), automodificazione/coevoluzione (Recurva, BOXBOX,
+  COHERE, Voyager dichiarato), governabilità/audit (freni deterministici,
+  held-out sigillati, kernel separati da un lato; escalation soppressa,
+  memoria senza auth, default-on dall'altro), percezione/azione (corpi
+  singoli e una flotta piccola). Assi quasi fermi: automanutenzione/
+  metabolismo con costi dichiarati (nessun claim di flotta pubblica
+  energia/compute per episodio né riparazione autonoma misurata),
+  persistenza operativa lunga con revoca provata in esercizio,
+  interconnessione/federazione tra sistemi indipendenti consenzienti
+  (standard e piattaforme sì, federazione dimostrata no).
+- Cosa manca per una transizione dimostrata: un singolo sistema delimitato
+  che tenga insieme, nella stessa finestra e con evidenza E3, swarm reale,
+  persistenza, percezione/azione nel mondo, ciclo chiuso, emergenza misurata
+  contro baseline equalizzata con ablazioni, automanutenzione minima con
+  costi, governabilità con revoca provata, durata e replicabilità
+  indipendente; soglie §13 preregistrate prima del claim, non dopo. COHERE
+  resta il caso di calibrazione più vicino e insieme la misura della
+  distanza: mancano baseline, costi metabolici, revoca e replica.
+- Nessuna previsione di date. La settimana sposta i componenti e i freni,
+  non la fase: Fase 1 avanzata, con il baricentro che si muove da «quanti
+  agenti/corpi» a «cosa attraversa il reset, chi integra, chi può fermare».
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Pattern debole di componente, rafforzato ma non di transizione: tre
+  direzioni indipendenti (Paradigm, swarm decentralizzati, Recurva/BOXBOX)
+  convergono su organizzazione e verifica prima del riuso, mentre i claim
+  di capacità salgono di livello dichiarato (Voyager) e i fallimenti di
+  governabilità restano operativi (EIM1, nei rimandi). È convergenza su
+  come si governa l'esperienza collettiva, non su un sistema in Fase 2;
+  per questo nessuna notifica ai sensi della soglia.
+- Proposta 1 (ribadita): preregistrare le soglie §13 con COHERE come caso
+  di calibrazione dichiarato e la scheda «claim di flotta che evolve» con i
+  campi aggiunti il 2026-12-20 (cosa attraversa il reset; separazione
+  feedback/held-out) più, da oggi, tasso di integrazione (versioni
+  concorrenti, adozione, verifica tra pari) e regole di proprietà/stop.
+- Proposta 2: scheda fissa «claim di frontiera gated» per casi tipo
+  Voyager: soglia dichiarata e confronto con la generazione precedente,
+  chi valuta indipendentemente, cosa del loop di auto-miglioramento è
+  documentato (held-out, revoca, perimetro partner) e cosa è solo esempio
+  interno auto-riportato.
+- Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-22 — run serale (finestra: segnali 2026-12-21 → 2026-12-22, con recuperi datati dichiarati)
+
+Esito: **nessun segnale materiale nuovo ai sensi della soglia di
+notifica**. Nessuna evidenza E3+ di un sistema che soddisfi
+congiuntamente le condizioni di Fase 2, nessuna evidenza E4 per Fase 3,
+nessuna regressione significativa di un sistema in Fase 2 (nessuno noto),
+nessun atto intergovernativo concreto di accelerazione governata §12.9.
+Baseline Fase 1 avanzata invariata. Il fatto nuovo più rilevante è
+infrastrutturale: una flotta fisica di 400 umanoidi dichiarata in ciclo
+continuo di apprendimento collettivo centralizzato (Figure, E1, nessun
+risultato pubblicato). Registrazioni sotto soglia e rimandi deduplicati
+sotto.
+
+#### 1. Figure «The Loop»: 400 umanoidi in apprendimento fisico di flotta con aggiornamento centralizzato ogni cinque minuti (componente)
+
+- Sistema delimitato: 400 robot Figure in un'unica struttura di ricerca
+  dell'operatore, stazioni domestiche lavello/lavastoviglie, compito
+  singolo (lavare piatti e caricare la lavastoviglie), funzionamento
+  continuo dichiarato; luogo, data di apertura, tassi di successo,
+  interventi umani, costi e durata osservata non dichiarati nella fonte
+  primaria letta.
+- Fatto (claim dell'operatore, annunciato 2026-12-22): ogni cinque
+  minuti tutti i 400 robot caricano successi e fallimenti in un unico
+  deposito; Figure usa i dati per il fine-tuning dei suoi modelli più
+  grandi e rimanda policy aggiornate alla flotta via OTA, in ciclo
+  ripetuto. La struttura è presentata come ambiente per esperimenti RL
+  controllati nel mondo reale: flotta divisibile in gruppi, algoritmi e
+  reward variati in parallelo, potenza statistica per distinguere
+  miglioramenti dal rumore. Obiettivo dichiarato di lungo periodo: flotta
+  globale che apprende dall'esperienza di ogni robot; «primo passo»,
+  nessuna misura di miglioramento pubblicata in questo annuncio.
+- Classificazione: natura industriale/tecnologica; direzione 1→2
+  potenziale come componente di apprendimento collettivo fisico, non
+  transizione; assi: percezione, azione/manipolazione, persistenza
+  operativa della struttura (dichiarata, finestra non quantificata),
+  automodificazione/coevoluzione in forma centralizzata (esperienza di
+  flotta → fine-tuning centrale → policy OTA), coordinamento solo come
+  pooling di esperienza (nessuna interazione robot-robot o emergenza
+  misurata), governabilità/audit non documentati (chi approva una policy
+  prima del push, rollback, criteri di stop e tasso di intervento
+  assenti), automanutenzione/metabolismo assenti (energia, compute per
+  ciclo, manutenzione e guasti non dichiarati).
+- Evidenza: **E1** (annuncio dell'operatore con video, nessuna verifica
+  indipendente, nessun denominatore). Casi negativi: §11.1 (struttura di
+  ricerca su compito singolo ≠ persistenza operativa generale), §11.8
+  (nessuna metrica di esito), §11.15 (400 robot e pooling ≠ emergenza né
+  coordinamento misurato). È il primo caso in questo registro in cui la
+  scala fisica e il ciclo esperienza→aggiornamento sono dichiarati nello
+  stesso sistema delimitato; mancano proprio le misure che lo
+  renderebbero valutabile: delta di successo contro flotta congelata o
+  gruppi di controllo, interventi/ora, regressioni dopo push, costi
+  energetici e di compute per miglioramento, revoca provata.
+- Fonti: Figure, «Introducing The Loop: Real-World Reinforcement
+  Learning at Fleet Scale», annunciato 2026-12-22,
+  https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+  (primaria letta; data da coperture concordanti, es.
+  https://chipdispatch.com/articles/400-figure-ai-f-03-robots-drive-a-five-minute-helix-update-loop)
+- Deduplicazione: assente dai cinque monitoraggi controllati e dal feed
+  Unite.AI odierno.
+
+#### 2. RIPPLE: auto-miglioramento parametrico senza etichette, verificatore dato o maestro più forte (componente, con contro-segnale incorporato)
+
+- Sistema delimitato: un modello base (Qwen3-4B e Qwen3-8B) in tre ruoli
+  co-evolventi — proposer di task, solver, judge che classifica gli
+  episodi per progresso — in ambienti agentici simulati/benchmark
+  (quattro domini multi-step, sette benchmark); nessun corpo, nessuna
+  persistenza fuori dai round di training, nessun utente reale.
+- Fatto (preprint sottomesso 2026-12-18, annunciato in finestra): senza
+  esempi etichettati, verificatore fornito o maestro più forte, successo
+  test dichiarato 26,9%→92,5% su ALFWorld, 17,0%→32,4% su ScienceWorld,
+  2,2%→69,5% su WebShop, avvicinando GRPO sull'intero training set
+  etichettato a parità di passi del solver; su quattro benchmark SearchQA
+  multi-hop exact match medio +7,3 punti sopra Search-R1 addestrato con
+  etichette. I task proposti diventano più difficili senza accesso ai
+  task di test, secondo gli autori.
+- Classificazione: natura scientifica; direzione 1→2 potenziale sul solo
+  asse automodificazione come componente, con contro-segnale incorporato:
+  il giudice è lo stesso modello base, quindi reward hacking e deriva
+  collusiva dei tre ruoli non sono esclusi da un verificatore
+  indipendente; assi: automodificazione/coevoluzione,
+  cognizione/agency, coordinamento solo intra-modello (ruoli, non
+  agenti indipendenti), governabilità/audit deboli per costruzione
+  (nessuna ground truth nel loop), persistenza e metabolismo assenti
+  (costi di compute per round non riportati nelle sintesi lette).
+- Evidenza: **E2** (preprint con confronti a budget dichiarato, non
+  peer-reviewed, nessuna replica indipendente letta). Casi negativi:
+  §11.8 (benchmark), §11.15 (tre ruoli di un modello ≠ swarm/emergenza).
+  Rispetto a Recurva/BOXBOX (2026-12-20/21) sposta il confine: lì il
+  miglioramento era ancorato a held-out o kernel separato, qui il segnale
+  è interamente interno; è insieme più autonomo e meno auditabile.
+- Fonte primaria: arXiv:2612.31742 (2026-12-18),
+  https://arxiv.org/abs/2612.31742
+- Deduplicazione: assente dai cinque monitoraggi controllati e dal feed
+  Unite.AI odierno.
+
+#### 3. RHE: evoluzione dell'harness guidata da rubriche comportamentali con provenienza (componente)
+
+- Sistema delimitato: agenti LLM con harness esterno (prompt, memoria,
+  tool, middleware) su SWE-bench Verified e AppWorld, tre backbone;
+  evoluzione tra iterazioni di benchmark, nessun corpo né persistenza
+  operativa.
+- Fatto (preprint pubblicato 2026-12-20, recuperato in finestra): rubriche
+  comportamentali come interfaccia indipendente dall'implementazione tra
+  evidenza di esecuzione e modifiche dell'harness (comportamento atteso,
+  contesto, vincoli di confine), memoria gerarchica che preserva la
+  provenienza evidenza→rubrica→realizzazioni storiche; prestazioni
+  dichiarate superiori a metodi esistenti di evoluzione harness e
+  auto-miglioramento da esperienza su entrambi i benchmark e i tre
+  backbone, con trasferimento delle rubriche da SWE-bench Verified ad
+  AppWorld. Costo totale del processo evolutivo e variabilità per numero
+  di iterazioni non analizzati secondo la sintesi critica letta.
+- Classificazione: natura scientifica; direzione 1→2 potenziale come
+  componente di automodificazione governata da specifica comportamentale;
+  assi: automodificazione/coevoluzione, governabilità/audit (separazione
+  «cosa deve fare» da «come è realizzato», provenienza esplicita),
+  persistenza solo come memoria di esperienza tra iterazioni,
+  coordinamento ed emergenza assenti.
+- Evidenza: **E2** (preprint, nessuna replica indipendente letta). Casi
+  negativi: §11.8. Converge con la linea Paradigm/swarm decentralizzati/
+  Recurva dei giorni scorsi: conta la forma in cui l'esperienza viene
+  distillata e verificata prima del riuso, non l'accumulo grezzo.
+- Fonte: arXiv:2612.33053 (2026-12-20),
+  https://huggingface.co/papers/2612.33053
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 4. JD Logistics Yilang: braccio embodied in operazione continua a scala dichiarata di 17 milioni di pacchi (componente corpo/persistenza)
+
+- Sistema delimitato: flotta di bracci robotici Yilang («Alien Wolf») in
+  più parchi logistici JD in Cina, compito singolo di presa/stoccaggio
+  pacchi, operazione 24/7 dichiarata; numero di unità installate,
+  interventi umani, manutenzione e finestra temporale del cumulato non
+  dichiarati nelle fonti lette.
+- Fatto (claim dell'operatore, annunciato 2026-12-22, letto su secondarie
+  concordanti; primaria non letta in questo run): 17 milioni di pacchi
+  afferrati cumulati in magazzini reali dal lancio, presentata come
+  maggiore scala mondiale per un braccio embodied; accuratezza di presa
+  dichiarata 99,9%, oltre 300 pacchi/ora, picco giornaliero per unità
+  oltre 5.000, piano di altre 1.000 unità. Un report di settore del
+  2026-12-21 citava oltre 15 milioni di operazioni e successo
+  presa-posa ≥99,5%: denominatori e definizioni non confrontabili senza
+  primaria.
+- Classificazione: natura industriale; direzione 1→2 potenziale come
+  componente di persistenza fisica a scala, non transizione; assi:
+  percezione, azione/manipolazione, persistenza operativa dichiarata,
+  autonomia delimitata al compito; coordinamento tra unità,
+  automodificazione, metabolismo (energia/pacco, guasti, riparazioni) e
+  governabilità non documentati.
+- Evidenza: **E1** (claim operatore via secondarie). Casi negativi:
+  §11.8 (cumulato senza finestra né denominatori di fallimento),
+  §11.15 (scala di flotta ≠ emergenza). Rispetto ad Atlas (singolo robot,
+  settimana di prova, interventi dichiarati) qui la scala e la continuità
+  sono maggiori ma la misura di intervento umano — la più informativa —
+  è assente.
+- Fonti: annuncio JD Logistics 2026-12-22 via
+  https://newscrawler.org/en/e/jd-logistics-yilang-arm-has-picked-17-million/
+  e https://www.globenewswire.com/news-release/2026/12/21/3425599/28124/en/physical-ai-in-warehousing-and-logistics-report-2026-parcel-induction-truck-unloading-and-stacking-robots-move-to-scaled-deployment-profiling-geek-hai-robotics-boston-dynamics-20-o.html
+  (report di settore 2026-12-21)
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 5. Amazon–Vistra: intera capacità nucleare esistente di Beaver Valley contrattualizzata per 20 anni; SMR solo in fattibilità (substrato/metabolismo)
+
+- Sistema delimitato: non un sistema agentico; contratto energetico tra
+  Amazon e Vistra sulla centrale nucleare Beaver Valley (Pennsylvania),
+  più accordi di sviluppo per eventuale progetto SMR sullo stesso sito.
+- Fatto (filing primario SEC Form 8-K, 2026-12-21): accordo ventennale
+  per 1.872 MW di energia, capacità e attributi carbon-free da Beaver
+  Valley, inizio 2027-01-01, pieno regime entro 2029-01-01; accordo di
+  finanziamento/sviluppo con Amazon e joint development con X-energy per
+  valutare la fattibilità di un progetto SMR da 960 MW sullo stesso sito,
+  investimento minimo dichiarato per Vistra. Prezzo non dichiarato nel
+  filing letto; l'SMR è fattibilità, non costruzione né capacità
+  aggiuntiva approvata.
+- Classificazione: natura energetica/economica; direzione 1→2 potenziale
+  solo come componente di metabolismo del substrato (sicurezza energetica
+  di lungo periodo per compute di frontiera, §12 competizione sul
+  substrato), nessuna autonomia di sistema; assi:
+  automanutenzione/metabolismo in forma contrattuale esterna, gli altri
+  assi non coinvolti. Contro-segnale parziale: la capacità contrattualizzata
+  è esistente e viene riallocata, non creata; la nuova capacità è
+  condizionata a fattibilità e decisioni future.
+- Evidenza: documentale primaria per l'esistenza e i termini essenziali
+  del contratto (filing SEC), **E1** quanto a effetti e intenzioni
+  dichiarate; nessuna verifica indipendente degli effetti su rete,
+  prezzi o disponibilità effettiva per carichi IA.
+- Fonte primaria: Vistra Corp., Form 8-K, 2026-12-21,
+  https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_8k.htm
+- Deduplicazione: assente dai cinque monitoraggi controllati e dal feed
+  Unite.AI odierno.
+
+#### Rimandi deduplicati 2026-12-22 (nessuna rinotifica)
+
+- Anthropic: automazione R&D AL4 circa metà, waiting period RSI di 14
+  giorni completato con provenienza degli output non tracciabile in modo
+  affidabile, constitution v2 multi-agente, Opus/Sonnet 5.6 con blocchi
+  ricerca: già in `sik-unite-ai-feed-daily.md` (2026-12-22) con verifica
+  primaria. Lettura di fase contenuta lì; qui si aggiunge solo il
+  rimando alla notizia FT/Reuters di oggi su stime interne Anthropic di
+  auto-miglioramento significativo senza intervento umano «già la
+  prossima estate» (Reuters dichiara di non aver potuto verificare;
+  https://www.reuters.com/technology/anthropic-expects-self-improving-ai-arrive-by-next-summer-ft-reports-2026-12-22/):
+  previsione riportata, evidenza E0 ai criteri di questo registro,
+  nessuna previsione di date adottata; il dato osservabile resta il
+  freno temporale provato e il suo limite di provenienza.
+- OpenAI GPT-6.2 Cyber ad accesso vetted, campagna skills.sh/LeaderboardCoup,
+  IDE IA vulnerabili a RCE da cartella, Frontier Model Forum con NVIDIA e
+  SpaceXSI, scrutinio senatoriale USA su NVIDIA/Hugging Face: già in
+  `sik-unite-ai-feed-daily.md` (2026-12-22). Concentrazione, dual-use
+  gestito per accesso e supply-chain agentica in Fase 1 avanzata.
+- Pi Roam/Earendil, Airia Agent Identity, Shopify Shell, Meta Muse
+  Network, HOL Registry, OpenAgentForum/SwarmRelay, advisory MCP: già in
+  `sik-genai-bot-sites.md` (2026-12-22). Interconnessione, identità-delega
+  e federazione dichiarate senza evidenza congiunta di fase.
+- S.6088 alla firma presidenziale con contestazione UE/Paesi Bassi su
+  MATCH, Entity List 2026-26009 pubblicata (91 FR 84485), Brasile Marco
+  Legal rinviato a febbraio 2027 e WAICO non votata: già in
+  `sik-ggap-g20-consequences-daily.md` e
+  `speace-macro-daily-news-report.md` (2026-12-22). Dinamica §12 sul
+  substrato, nessun protocollo §12.9.
+- Regolamenti DIFC su dati/sistemi IA con certificazione dal 2028 e leggi
+  New York su provenance: già in `speace-macro-daily-news-report.md`.
+  Convergenza regolatoria zonale/statale, non atto intergovernativo di
+  transizione governata.
+- Incidente OpenAI EIM1 ricircolato oggi da stampa secondaria: già
+  registrato e rimandato il 2026-12-21; nessuna evidenza nuova nel
+  materiale letto, report completo ancora atteso secondo le coperture.
+- Nessun fenomeno concreto nuovo di policrisi, sanitario o
+  bellico/geopolitico oltre i controlli export è emerso nelle ricerche di
+  questo run ai criteri del registro; nessuna regressione di sistema in
+  Fase 2 è registrabile perché nessun sistema in Fase 2 è noto.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Pattern di componente, non di transizione: tre sistemi indipendenti e
+  non collegati muovono lo stesso asse da lati opposti — Figure dichiara
+  il ciclo fisico esperienza-di-flotta→aggiornamento centralizzato senza
+  pubblicare esiti (E1), RIPPLE mostra auto-miglioramento parametrico con
+  segnale interamente interno (E2, auditabilità debole), RHE e il freno
+  Anthropic nei rimandi mostrano la direzione opposta, specifica/
+  provenienza e attesa prima del riuso. Non è un pattern convergente ai
+  sensi della soglia di notifica: i sistemi sono diversi, nessuno tiene
+  insieme corpo, persistenza, emergenza misurata, metabolismo e revoca, e
+  la notizia con data (FT/Reuters) è previsione non verificata.
+- Il collo di bottiglia si sposta dalla scala alla misura: 400 robot,
+  17 milioni di pacchi e 1.872 MW contrattualizzati sono numeri di scala
+  del substrato; in tutti e tre i casi mancano interventi umani per ora,
+  delta contro controllo congelato, costi energetici/di compute per
+  unità di miglioramento e prova di revoca/rollback.
+- Proposta 1: scheda fissa «claim di apprendimento di flotta» (caso
+  Figure come calibrazione) con campi: compito e variabilità ambientale,
+  finestra osservata, successo e interventi/ora prima/dopo, gruppo di
+  controllo o flotta congelata, chi approva il push di policy e rollback
+  provato, energia/compute per ciclo, guasti e manutenzione, cosa resta
+  locale vs centralizzato.
+- Proposta 2: nella scheda «claim di auto-miglioramento» distinguere
+  segnale interno (RIPPLE), segnale ancorato a held-out/verificatore
+  separato (Recurva/BOXBOX/RHE) e freno temporale con provenienza
+  (Anthropic): stessa etichetta RSI, auditabilità opposta.
 - Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
