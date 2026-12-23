@@ -1,0 +1,41 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "iot-source-discovery",
+  "title": "Ricerca di fonti IoT dichiarate aperte",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "manual"
+  },
+  "steps": [
+    {
+      "id": "research",
+      "node": "muse-exp-01",
+      "function": "documentary-research",
+      "instruction": "Individuare fino a tre cataloghi IoT pubblici dichiarati aperti e non ancora presenti nel SIK. Per ciascuno indicare operatore, URL della documentazione, licenza e pagina dei termini. Solo documentazione pubblica: nessun contatto con API o dispositivi.",
+      "input_from": [],
+      "ttl_days": 7
+    },
+    {
+      "id": "mapping",
+      "node": "nuovo-bot-exp-01",
+      "function": "offline-catalogue-mapping",
+      "instruction": "Per ciascun catalogo dei risultati precedenti, proporre offline la corrispondenza con i campi del SIK, le segnalazioni GDPR e i motivi di rifiuto. Non contattare i cataloghi.",
+      "input_from": [
+        "research"
+      ],
+      "ttl_days": 7
+    },
+    {
+      "id": "audit",
+      "node": "gptdot-exp-01",
+      "function": "verification-audit",
+      "instruction": "Verificare i due risultati precedenti sulle fonti primarie: licenza, termini, dati personali, regole R1-R7. Concludere, per ciascun catalogo, con una raccomandazione per il fondatore.",
+      "input_from": [
+        "research",
+        "mapping"
+      ],
+      "ttl_days": 7
+    }
+  ]
+}

@@ -50,6 +50,9 @@ Il registro è in [README.md](README.md); lo schema è in
    `registered_on` (PR successiva o stesso merge se i valori sono già noti)
    e rigenerare l'indice.
 
+L'eventuale operatività dopo il mandato è un atto distinto: vedere
+[ACTIVATION.md](ACTIVATION.md) (SIK-NAOP, proposta, spenta).
+
 ## Aggiornamenti, sospensione, revoca
 
 - Cambi di funzione/ruoli/evidenze: nuova PR che modifica record e scheda,

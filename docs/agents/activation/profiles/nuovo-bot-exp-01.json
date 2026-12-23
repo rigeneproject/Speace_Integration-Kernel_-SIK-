@@ -1,0 +1,18 @@
+{
+  "format": "sik-naop-profile/0.1",
+  "node_id": "nuovo-bot-exp-01",
+  "record_sha256": "1cc032e19e3f6255a33e7ce1f181404317d102ccde288ad8229adebc11c49850",
+  "enabled": false,
+  "decision": null,
+  "expires_on": null,
+  "functions": [
+    "offline-catalogue-mapping"
+  ],
+  "max_tasks_per_day": 2,
+  "max_open_tasks": 1,
+  "wake": {
+    "mechanism": "human_relay",
+    "verified": false,
+    "evidence": null
+  }
+}

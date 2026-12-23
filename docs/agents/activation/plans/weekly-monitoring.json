@@ -1,0 +1,31 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "weekly-monitoring",
+  "title": "Monitoraggio documentale settimanale",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "schedule",
+    "every_days": 7
+  },
+  "steps": [
+    {
+      "id": "monitor",
+      "node": "muse-exp-01",
+      "function": "scheduled-documentary-monitoring",
+      "instruction": "Riportare le novità documentali rilevanti per il SIK degli ultimi sette giorni, con fonti primarie. Senza novità materiali restituire nothing_new.",
+      "input_from": [],
+      "ttl_days": 3
+    },
+    {
+      "id": "synthesis",
+      "node": "gptdot-exp-01",
+      "function": "engineering-coordination",
+      "instruction": "Dalle novità verificate ricavare dipendenze, contraddizioni con il SIK attuale e decisioni da sottoporre al fondatore.",
+      "input_from": [
+        "monitor"
+      ],
+      "ttl_days": 3
+    }
+  ]
+}

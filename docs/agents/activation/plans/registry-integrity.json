@@ -1,0 +1,30 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "registry-integrity",
+  "title": "Verifica del registro dopo una modifica",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "registry_change"
+  },
+  "steps": [
+    {
+      "id": "check",
+      "node": "muse-exp-01",
+      "function": "agent-registry-stewardship",
+      "instruction": "Il registro dei nodi è cambiato. Verificare record, schede e indice, e riportare incoerenze e campi mancanti. Proporre le correzioni senza applicarle.",
+      "input_from": [],
+      "ttl_days": 3
+    },
+    {
+      "id": "audit",
+      "node": "gptdot-exp-01",
+      "function": "verification-audit",
+      "instruction": "Verificare in modo indipendente il risultato precedente confrontandolo con i record su main.",
+      "input_from": [
+        "check"
+      ],
+      "ttl_days": 3
+    }
+  ]
+}

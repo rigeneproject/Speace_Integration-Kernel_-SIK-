@@ -1,0 +1,22 @@
+{
+  "format": "sik-naop-profile/0.1",
+  "node_id": "gptdot-exp-01",
+  "record_sha256": "0195ee5360151147ed8dd0bdca439cf8d62931ba60a4373855094e8e13bab05d",
+  "enabled": false,
+  "decision": null,
+  "expires_on": null,
+  "functions": [
+    "scientific-technological-research",
+    "engineering-coordination",
+    "ecr-analysis",
+    "verification-audit",
+    "speace-cognitive-development"
+  ],
+  "max_tasks_per_day": 2,
+  "max_open_tasks": 1,
+  "wake": {
+    "mechanism": "platform_schedule",
+    "verified": false,
+    "evidence": null
+  }
+}
