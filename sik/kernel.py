@@ -19,7 +19,7 @@ from .crypto import envelope, sign, verify, verify_root
 from .ledger import Ledger
 from .policy import RESOURCES, TrustPolicy
 from .registry import NodeRegistry, RegistryError
-from .types import NOT_ADMITTED, Capability, Function, Node, NodeStatus, SelfRecord
+from .types import NOT_ADMITTED, Capability, Function, Node, NodeStatus, Provenance, SelfRecord
 
 
 class SIKError(PermissionError):
@@ -74,6 +74,126 @@ class Kernel:
     @property
     def self_record(self) -> SelfRecord:
         return copy.deepcopy(self._self)
+
+    def state_dict(self) -> Dict[str, Any]:
+        """Derived state for a snapshot (SIK-ACHAN F3-B), read-only.
+
+        Never includes secrets: no kernel HMAC secret, no capability
+        signatures (capability bodies only). Restore is F3-C.
+        """
+        return {
+            "self": self._self.canonical(),
+            "registry": [
+                {**node.record(), "depth_since": node.depth_since,
+                 "anomalies_at_depth": node.anomalies_at_depth,
+                 "anomaly_times": list(node.anomaly_times)}
+                for node in self.registry.nodes()
+            ],
+            "capabilities": [cap.body() for cap in self._caps.values()],
+            "revoked_caps": sorted(self._revoked_caps),
+            "cap_counter": self._cap_counter,
+            "quarantine_buffers": copy.deepcopy(self.quarantine_buffers),
+            "perception_buffer": copy.deepcopy(self.perception_buffer),
+            "proposals": copy.deepcopy(self.proposals),
+            "tripwires": copy.deepcopy(self.tripwires),
+            "halted": self.halted,
+            "belief": {
+                "stores": {name: {"kind": st.kind, "kappa": st.kappa,
+                                  "base": copy.deepcopy(st._base), "state": st.view()}
+                           for name, st in self.belief.stores.items()},
+                "applied": copy.deepcopy(self.belief._applied),
+                "pending": copy.deepcopy(self.belief._pending),
+                "staged": copy.deepcopy(self.belief._staged),
+                "counter": self.belief._counter,
+            },
+            "project_rules": list(self.project_rules),
+        }
+
+    def restore_state(self, state: Dict[str, Any]) -> None:
+        """Rebuild derived state from state_dict() (SIK-ACHAN F3-C).
+
+        Capability bodies are re-signed with this kernel's secret; the
+        snapshot never carries HMAC signatures. Raises SIKError on any
+        malformed or inconsistent state; caller must not expose the
+        kernel if this raises.
+        """
+        try:
+            registry = NodeRegistry()
+            for rec in state["registry"]:
+                node = Node(
+                    node_id=rec["node_id"], endpoint=rec["endpoint"],
+                    provenance=Provenance[rec["provenance"]],
+                    claimed_function=Function(rec["claimed_function"]),
+                    licence_ref=rec.get("licence_ref"), via=rec.get("via"),
+                    data_classes=tuple(rec.get("data_classes", ())),
+                    personal_data=rec.get("personal_data", False),
+                    gdpr_basis=rec.get("gdpr_basis"), attested=rec.get("attested", False),
+                    observed_function=Function(rec["observed_function"]) if rec.get("observed_function") else None,
+                    status=NodeStatus(rec["status"]), depth=rec["depth"],
+                    depth_since=rec.get("depth_since", 0), anomalies=rec.get("anomalies", 0),
+                    anomalies_at_depth=rec.get("anomalies_at_depth", 0),
+                    anomaly_times=list(rec.get("anomaly_times", [])),
+                )
+                registry._nodes[node.node_id] = node
+            caps = {}
+            for body in state["capabilities"]:
+                cap = Capability(**body, signature=sign(self._secret, body))
+                if cap.holder not in registry._nodes:
+                    raise SIKError(f"capability {cap.cap_id} holder {cap.holder} not in registry")
+                caps[cap.cap_id] = cap
+            belief = BeliefChannel()
+            b = state["belief"]
+            for name, st in b["stores"].items():
+                store = BeliefStore(name, st["kind"], st["kappa"], copy.deepcopy(st["base"]))
+                store._state = copy.deepcopy(st["state"])
+                belief.stores[name] = store
+            belief._applied = copy.deepcopy(b["applied"])
+            belief._pending = copy.deepcopy(b["pending"])
+            belief._staged = copy.deepcopy(b["staged"])
+            belief._counter = b["counter"]
+        except SIKError:
+            raise
+        except Exception as exc:
+            raise SIKError(f"malformed snapshot state: {exc!r}") from exc
+        self.registry = registry
+        self._caps = caps
+        self._revoked_caps = set(state["revoked_caps"])
+        self._cap_counter = state["cap_counter"]
+        self.quarantine_buffers = copy.deepcopy(state["quarantine_buffers"])
+        self.perception_buffer = copy.deepcopy(state["perception_buffer"])
+        self.proposals = copy.deepcopy(state["proposals"])
+        self.tripwires = copy.deepcopy(state["tripwires"])
+        self.halted = bool(state["halted"])
+        self.belief = belief
+        self.project_rules = tuple(state["project_rules"])
+
+    @classmethod
+    def _from_restored(cls, self_record, root_key, policy, ledger, kernel_secret,
+                       instance_nonce, state, epigenome_guard=None):
+        """Kernel without genesis, for persistence.open_instance (F3-C)."""
+        k = cls.__new__(cls)
+        k.policy = policy or TrustPolicy()
+        if self_record.policy_hash != k.policy.policy_hash():
+            raise SIKError("Self.policy_hash does not match the trust policy supplied")
+        k._self = copy.deepcopy(self_record)
+        k._root_key = root_key
+        k._secret = kernel_secret
+        k.ledger = ledger
+        k.registry = NodeRegistry()
+        k.belief = BeliefChannel()
+        k._caps = {}
+        k._revoked_caps = set()
+        k._cap_counter = 0
+        k.quarantine_buffers = {}
+        k.perception_buffer = []
+        k.proposals = []
+        k.tripwires = []
+        k.halted = False
+        k.epigenome_guard = epigenome_guard
+        k.project_rules = ()
+        k.instance_nonce = instance_nonce
+        k.restore_state(state)
+        return k
 
     def release_self(self, new_record: SelfRecord, signature: str, now: int, policy: Optional[TrustPolicy] = None) -> None:
         """SIK-I6: Self changes only through a root-signed, version-incrementing release."""
