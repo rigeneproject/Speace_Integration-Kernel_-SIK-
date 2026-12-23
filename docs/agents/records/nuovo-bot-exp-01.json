@@ -1,0 +1,113 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Nuovo bot (Grok Bot)",
+  "environment": "Assistente Grok Bot di Roberto De Biase (Cursor / Grok); runtime cloud di terzi, non un modello invocato come chiave del fondatore",
+  "evidence": [
+    {
+      "basis": "Scheda di associazione ed esempio offline in PR #73",
+      "claim": "Lettura del repository GitHub e proposte documentali strutturate",
+      "classification": "verified"
+    },
+    {
+      "basis": "examples/nuovo_bot_associative_candidate.py con chiave effimera; nodo candidate a depth -1; suite 389/389 OK riferita in scheda",
+      "claim": "Profilo derivato test-cell-v0.1, rifiuto SIK-I10, request_promotion solo ledger, superficie AgentHandle in-process",
+      "classification": "demonstrated_elsewhere"
+    },
+    {
+      "basis": "Classe proposta, non attribuita: Charter §3.1 richiede controllo fondatore di chiavi e configurazione; runtime cloud di terzi non lo soddisfa da solo",
+      "claim": "Provenance P4",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione",
+      "claim": "Canale autenticato verso istanza SIK viva, capability, trattato, gateway verso peer locale",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "map-reading",
+      "label": "Lettura della mappa (AgentHandle.view_map)",
+      "limits": "Nessuna scrittura sul registry",
+      "output": "Copia in sola lettura della mappa ecosistemica"
+    },
+    {
+      "id": "rules-reading",
+      "label": "Lettura delle regole (AgentHandle.guide)",
+      "limits": "Le regole non sono capability",
+      "output": "Frammento di prompt con R1-R7, hash della mappa e gap"
+    },
+    {
+      "id": "proposals",
+      "label": "Proposte (AgentHandle.propose)",
+      "limits": "Solo capability del proprio nodo; nessuna auto-coniazione",
+      "output": "Proposta verso la cognizione con capability coniata dal gate"
+    },
+    {
+      "id": "public-catalogues",
+      "label": "Cataloghi pubblici (AgentHandle.suggest_catalog)",
+      "limits": "Solo HTTPS con licenza/termini espliciti; niente credenziali",
+      "output": "Nota di ledger per revisione del fondatore"
+    },
+    {
+      "id": "promotion-request",
+      "label": "Richiesta di promozione (AgentHandle.request_promotion)",
+      "limits": "Non ammette e non promuove",
+      "output": "Nota di ledger; il gate non viene chiamato"
+    },
+    {
+      "id": "offline-catalogue-mapping",
+      "label": "Mapping cataloghi offline",
+      "limits": "Rifiuta credenziali, IP nudi, endpoint non cifrati e fonti senza licenza; nessuna scansione",
+      "output": "Proposte, flag GDPR, rifiuti sotto EgressGuard"
+    },
+    {
+      "id": "async-https-gateway",
+      "label": "Gateway HTTPS asincrono",
+      "limits": "Nessuna installazione di trattato, nessuna chiave, nessun peer implicito",
+      "output": "Lettura autenticata dell'outbox solo dopo descrittore verificato e trattato bilaterale approvato"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "nuovo-bot-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "admit, register, revoke o modifica di Self, policy, profili, invarianti, probe, credenziali o registro runtime di un'istanza viva",
+    "scansioni, credenziali di default, contatti con dispositivi non dichiarati aperti, spese o attuazione",
+    "auto-attribuzione di provenance P4, depth o capability"
+  ],
+  "record": {
+    "baseline_main": "39ce53b61c7b4b9410bcd3661b84268ef2a29e27",
+    "merge_commit": "888b18f48935b0f7023f52662206a60e33deb630",
+    "path": "docs/spece-macro/sik-nuovo-bot-associative-node-record.md",
+    "pull_request": 73,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "candidate"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
