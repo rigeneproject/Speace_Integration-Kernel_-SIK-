@@ -1,0 +1,61 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "NomeAgente",
+  "environment": "Piattaforma e modalità di esecuzione; dichiarare se non è un modello via API",
+  "evidence": [
+    {
+      "basis": "Evidenza disponibile o limite; dichiarare ciò che non è verificato",
+      "claim": "Capacità dichiarata",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "esempio-funzione",
+      "label": "Funzione assegnata (ruolo)",
+      "limits": "Limiti espliciti: cosa questa funzione non autorizza",
+      "output": "Output atteso verificabile"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "nome-exp-01",
+  "operator": {
+    "accountable": "Persona o organizzazione responsabile",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "auto-promozione di depth, provenance o capability",
+    "contatti, spese, attuazione o networking senza decisione separata"
+  ],
+  "record": {
+    "baseline_main": "0000000000000000000000000000000000000000",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-nome-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Chi può ritirare il mandato e come"
+  },
+  "roles": [
+    "scout"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}

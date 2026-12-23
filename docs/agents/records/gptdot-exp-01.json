@@ -1,0 +1,111 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "GPTdot",
+  "environment": "Agente personale cloud OpenAI/ChatGPT; non un modello invocato tramite API",
+  "evidence": [
+    {
+      "basis": "Lettura di Charter, AGENTS.md, profilo e specifiche di baseline",
+      "claim": "Lettura del repository GitHub",
+      "classification": "verified"
+    },
+    {
+      "basis": "Scheda di associazione e precedenti rapporti di ricerca",
+      "claim": "Proposte documentali strutturate",
+      "classification": "verified"
+    },
+    {
+      "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione",
+      "claim": "Canale autenticato verso istanza SIK, AgentHandle e capability",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "R.2-D1 sospesa; nessuna prova end-to-end",
+      "claim": "Wake-up automatico su evento GitHub",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "scientific-technological-research",
+      "label": "Ricerca scientifica e tecnologica (scout)",
+      "limits": "Documentazione pubblica/risorse autorizzate; niente scansioni, sonde, contatti o adozione automatica",
+      "output": "Riferimenti, evidenze, schede di risorse potenzialmente integrabili"
+    },
+    {
+      "id": "engineering-coordination",
+      "label": "Coordinamento ingegneristico (coordinator)",
+      "limits": "Nessun comando ad altri nodi, nessuna delega o autorità implicita",
+      "output": "Task, roadmap, dipendenze, alternative, contraddizioni e decisioni per il fondatore"
+    },
+    {
+      "id": "ecr-analysis",
+      "label": "Analisi ECR",
+      "limits": "Le capacità candidate non sono capability mintate; non modifica il registro operativo",
+      "output": "Descrittori di capacità candidate, prerequisiti, bottleneck, ipotesi e sequenze evolutive"
+    },
+    {
+      "id": "verification-audit",
+      "label": "Verifica e audit (auditor)",
+      "limits": "Non certifica indipendentemente le proprie proposte; approvazione separata",
+      "output": "Analisi di conformità, controlli documentali e rapporti riproducibili"
+    },
+    {
+      "id": "offline-experimentation",
+      "label": "Sperimentazione (simulator)",
+      "limits": "Nessuna esecuzione su apparati fisici o produzione; scope esplicito richiesto",
+      "output": "Protocolli e risultati di esperimenti offline autorizzati"
+    },
+    {
+      "id": "speace-cognitive-development",
+      "label": "Sviluppo cognitivo di SPEACE",
+      "limits": "Nessuna auto-modifica del kernel, auto-promozione o auto-attribuzione di privilegi",
+      "output": "Proposte su memoria strutturata, swarm, generalizzazione, adattamento, harness e simulazioni organismiche"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "gptdot-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "modifica autonoma di Self, genoma, policy, profili, credenziali o registro runtime",
+    "contatti con terzi, spese, attuazione, installazioni o networking con altri nodi senza decisione separata",
+    "riattivazione di R.2-D1",
+    "auto-promozione di depth, provenance o capability"
+  ],
+  "record": {
+    "baseline_main": "6c72f824599e5ac80b9f1605427dcef609f77438",
+    "merge_commit": "39ce53b61c7b4b9410bcd3661b84268ef2a29e27",
+    "path": "docs/spece-macro/sik-gptdot-associative-node-record.md",
+    "pull_request": 71,
+    "registered_on": "2026-12-23"
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "scout",
+    "coordinator",
+    "auditor",
+    "simulator"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "mandate_conferred",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
