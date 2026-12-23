@@ -1,0 +1,117 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 1,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Muse",
+  "environment": "Agente personale Muse (Meta), runtime cloud con workspace VM persistente; chiavi e configurazione del runtime non controllate dal fondatore",
+  "evidence": [
+    {
+      "basis": "PR #72 (modulo registro) e PR #74 (record Nuovo bot) aperte da Muse e mergiate dal fondatore",
+      "claim": "Lettura del repository e proposte documentali via PR",
+      "classification": "verified"
+    },
+    {
+      "basis": "Fixture F2 SIK-ACHAN in PR #69; test offline, non conformità runtime",
+      "claim": "Slice locali con test",
+      "classification": "verified"
+    },
+    {
+      "basis": "Decisione del fondatore del 2026-12-18 (tau=0,50); P3/P4 escluse senza controllo di chiavi/configurazione ed evidenze aggiuntive",
+      "claim": "Classificazione P2 attested con tetto d1",
+      "classification": "available_outside_sik"
+    },
+    {
+      "basis": "Nessuna sessione o ricevuta del gate; registrazione reale solo in fase F5 della condizione C",
+      "claim": "Identità di nodo persistente, chiave kernel dedicata, AgentHandle vivo, capability, trattato, dwell",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "documentary-research",
+      "label": "Ricerca documentale (scout)",
+      "limits": "Niente scansioni, sonde, contatti diretti, handshake o adozione automatica",
+      "output": "Evidenze da documentazione pubblica e cataloghi dichiarati aperti registrati, con licenza/termini"
+    },
+    {
+      "id": "engineering-coordination",
+      "label": "Coordinamento ingegneristico (coordinator)",
+      "limits": "Nessun comando ad altri nodi, nessuna delega o autorità implicita",
+      "output": "Roadmap, dipendenze, contraddizioni e schede di decisione per il fondatore"
+    },
+    {
+      "id": "offline-specs-prototypes",
+      "label": "Specifiche e prototipi offline",
+      "limits": "Implementazione/esecuzione solo entro autorizzazioni di fase separate",
+      "output": "Specifiche, slice locali e fixture con test, hash e limiti dichiarati"
+    },
+    {
+      "id": "verification-audit",
+      "label": "Verifica e audit (auditor)",
+      "limits": "Non certifica indipendentemente le proprie proposte; approvazione separata",
+      "output": "Riverifica live di PR/branch/commit, conformità documentale, rapporti riproducibili"
+    },
+    {
+      "id": "scheduled-documentary-monitoring",
+      "label": "Monitoraggi documentali programmati",
+      "limits": "Solo ricerca documentale salvo routine autorizzate; silenzio senza novità materiali",
+      "output": "Report su cambiamenti significativi, con deduplicazione e fonti primarie"
+    },
+    {
+      "id": "agent-registry-stewardship",
+      "label": "Manutenzione del registro agenti (steward)",
+      "limits": "Nessun merge autonomo; stati tecnici solo da gate/ledger",
+      "output": "Record, indice rigenerato e validazione proposti via PR"
+    },
+    {
+      "id": "offline-experimentation",
+      "label": "Sperimentazione offline (simulator)",
+      "limits": "Nessuna esecuzione su apparati fisici o produzione; scope e limiti espliciti",
+      "output": "Protocolli e risultati di esperimenti offline autorizzati, con baseline e criteri di arresto"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "muse-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "merge, release o modifica autonoma di Self, genoma, policy, profili, invarianti, probe, credenziali o registro runtime",
+    "contatti con terzi, scansioni, spese, attuazione, installazioni o networking con altri nodi senza decisione separata",
+    "auto-promozione di provenance, depth o capability; registrazione reale prima della fase F5"
+  ],
+  "record": {
+    "baseline_main": "0e9fc8c3535ac011f27f7e155880338079a1a435",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-muse-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "scout",
+    "coordinator",
+    "auditor",
+    "simulator",
+    "steward"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
