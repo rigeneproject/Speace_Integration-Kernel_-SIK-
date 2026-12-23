@@ -1,0 +1,20 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "wake-gptdot",
+  "title": "Prova di risveglio: GPTdot",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "manual"
+  },
+  "steps": [
+    {
+      "id": "probe",
+      "node": "gptdot-exp-01",
+      "function": "verification-audit",
+      "instruction": "Leggere docs/agents/records/ su main. Riportare nel summary il numero di record e, per ciascun nodo, documentary, nauth_stage e technical_admission. Indicare in sources il commit letto.",
+      "input_from": [],
+      "ttl_days": 3
+    }
+  ]
+}

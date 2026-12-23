@@ -1,0 +1,20 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "wake-nuovo-bot",
+  "title": "Prova di risveglio: Nuovo bot",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "manual"
+  },
+  "steps": [
+    {
+      "id": "probe",
+      "node": "nuovo-bot-exp-01",
+      "function": "offline-catalogue-mapping",
+      "instruction": "Usare solo il file tests/fixtures/opensensemap_boxes.json, senza contattare il catalogo. Riportare quante voci contiene e quali verrebbero rifiutate o segnalate, con il motivo.",
+      "input_from": [],
+      "ttl_days": 3
+    }
+  ]
+}

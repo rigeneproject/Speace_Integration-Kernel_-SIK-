@@ -1,0 +1,20 @@
+{
+  "format": "sik-naop-plan/0.1",
+  "plan_id": "wake-muse",
+  "title": "Prova di risveglio: Muse",
+  "enabled": false,
+  "decision": null,
+  "trigger": {
+    "type": "manual"
+  },
+  "steps": [
+    {
+      "id": "probe",
+      "node": "muse-exp-01",
+      "function": "scheduled-documentary-monitoring",
+      "instruction": "Riportare nel summary lo SHA corrente di main e il titolo degli ultimi tre commit. Indicare in sources gli URL dei commit.",
+      "input_from": [],
+      "ttl_days": 3
+    }
+  ]
+}
