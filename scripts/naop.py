@@ -5,9 +5,14 @@
     python scripts/naop.py status                     who is operational, and what blocks the others
     python scripts/naop.py tick                       one engine pass (does nothing while switched off)
     python scripts/naop.py start PLAN --approver NAME     start a plan by hand
+    python scripts/naop.py approve TASK --approver NAME   approve one proposed hop
     python scripts/naop.py release TASK --approver NAME   let a held result continue the chain
     python scripts/naop.py close RUN --approver NAME      stop a run
     python scripts/naop.py resume NODE --approver NAME    resume a paused node
+    python scripts/naop.py provenance TASK --pr N --commit SHA --merged-at ISO --approver NAME
+                                                          record merged-PR provenance of a result
+    python scripts/naop.py stop --approver NAME [--node NODE | --plan PLAN]
+                                                          close runs and empty inboxes, also while off
     python scripts/naop.py pin NODE                   re-pin a profile to its record, and disable it
     python scripts/naop.py simulate                   offline simulation with synthetic nodes
 """
@@ -47,10 +52,20 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("check", "status", "tick"):
         sub.add_parser(name)
-    for name in ("start", "release", "close", "resume"):
+    for name in ("start", "approve", "release", "close", "resume"):
         s = sub.add_parser(name)
         s.add_argument("target")
         s.add_argument("--approver", required=True)
+    prov = sub.add_parser("provenance")
+    prov.add_argument("target")
+    prov.add_argument("--pr", type=int, required=True)
+    prov.add_argument("--commit", required=True)
+    prov.add_argument("--merged-at", required=True, help="ISO 8601 UTC, e.g. 2026-12-24T10:00:00Z")
+    prov.add_argument("--approver", required=True)
+    stop = sub.add_parser("stop")
+    stop.add_argument("--approver", required=True)
+    stop.add_argument("--node")
+    stop.add_argument("--plan")
     sub.add_parser("pin").add_argument("target")
     sub.add_parser("simulate")
     args = p.parse_args(argv)
@@ -67,7 +82,16 @@ def main(argv=None) -> int:
             out = simulate(args.root)
         else:
             engine = Engine(args.root)
-            if args.cmd == "status":
+            if args.cmd == "provenance":
+                import datetime
+                merged = int(datetime.datetime.fromisoformat(
+                    args.merged_at.replace("Z", "+00:00")).timestamp())
+                engine.record_provenance(args.target, args.pr, args.commit, merged,
+                                         args.approver)
+                out = engine.tick(now)
+            elif args.cmd == "stop":
+                out = engine.stop(args.approver, now, node=args.node, plan=args.plan)
+            elif args.cmd == "status":
                 out = engine.status(now)
             elif args.cmd == "tick":
                 out = engine.tick(now)

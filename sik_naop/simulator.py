@@ -6,6 +6,7 @@ answers here are fixed texts, and the mandates of the copy are not real mandates
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import tempfile
@@ -14,7 +15,7 @@ from typing import Any, Callable, Dict, Iterable, Optional
 
 from sik.canonical import sha256_canonical
 
-from .config import ACTIVATION, RECORDS, ConfigError
+from .config import ACTIVATION, RECORDS, ConfigError, target_hash
 from .engine import DAY, RUN_DIR, Engine
 from .results import template
 
@@ -45,17 +46,57 @@ class Sandbox:
         record = json.loads((self.root / path).read_text(encoding="utf-8"))
         self.edit(path, status={**record["status"], "documentary": "mandate_conferred"})
 
+    def refresh_decisions(self) -> None:
+        """Register synthetic founder decisions bound to the current configuration."""
+        decisions = []
+        targets = [("switch", ACTIVATION / "switch.json")]
+        targets += [(f"profile:{f.stem}", ACTIVATION / "profiles" / f.name)
+                    for f in sorted((self.root / ACTIVATION / "profiles").glob("*.json"))]
+        for f in sorted((self.root / ACTIVATION / "plans").glob("*.json")):
+            plan = json.loads(f.read_text(encoding="utf-8"))
+            scope = (f"networking:{f.stem}" if plan.get("approval_mode") == "per_plan"
+                     else f"plan:{f.stem}")
+            targets.append((scope, ACTIVATION / "plans" / f.name))
+        for scope, path in targets:
+            obj = json.loads((self.root / path).read_text(encoding="utf-8"))
+            if obj.get("enabled") and obj.get("decision"):
+                decisions.append({
+                    "id": obj["decision"], "scope": scope,
+                    "config_sha256": target_hash(obj), "approved_by": "synthetic",
+                    "approved_on": "2099-01-01", "expires_on": "2099-01-31",
+                    "revoked": False})
+        path = self.root / ACTIVATION / "decisions.json"
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        obj.update(founders=["synthetic"], decisions=decisions)
+        path.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+
     def enable(self, plans: Iterable[str], *, confer: bool = True) -> None:
-        self.edit(ACTIVATION / "switch.json", enabled=True, decision="synthetic")
+        self.edit(ACTIVATION / "switch.json", enabled=True, decision="synthetic-switch")
+        evidence = {"automation_id": "synthetic", "cadence_hours": 24,
+                    "prompt_sha256": hashlib.sha256(b"synthetic").hexdigest(),
+                    "verified_on": "2099-01-01", "expires_on": "2099-01-31",
+                    "baseline_ref": "synthetic"}
         for file in sorted((self.root / RECORDS).glob("*.json")):
             if confer:
                 self.confer(file.stem)
             record = json.loads(file.read_text(encoding="utf-8"))
-            self.edit(ACTIVATION / "profiles" / file.name, enabled=True, decision="synthetic",
-                      expires_on="2099-01-01", record_sha256=sha256_canonical(record),
-                      wake={"mechanism": "human_relay", "verified": True, "evidence": "synthetic"})
+            self.edit(ACTIVATION / "profiles" / file.name, enabled=True,
+                      decision=f"synthetic-profile-{file.stem}",
+                      expires_on="2099-01-31", record_sha256=sha256_canonical(record),
+                      wake={"mechanism": "platform_schedule", "verified": True,
+                            "evidence": evidence})
         for plan in plans:
-            self.edit(ACTIVATION / "plans" / f"{plan}.json", enabled=True, decision="synthetic")
+            current = json.loads((self.root / ACTIVATION / "plans" / f"{plan}.json")
+                                 .read_text(encoding="utf-8"))
+            # Automatic synthetic plans run per_plan under a synthetic networking
+            # decision; manual plans stay per_hop and need approve() per hop.
+            mode = "per_hop" if current["trigger"]["type"] == "manual" else "per_plan"
+            trigger = dict(current["trigger"])
+            if trigger["type"] == "schedule" and not trigger.get("start_at"):
+                trigger["start_at"] = "2020-01-01"  # synthetic: already due
+            self.edit(ACTIVATION / "plans" / f"{plan}.json", enabled=True, trigger=trigger,
+                      approval_mode=mode, decision=f"synthetic-plan-{plan}")
+        self.refresh_decisions()
 
     def engine(self) -> Engine:
         return Engine(self.root)
@@ -67,6 +108,9 @@ class Sandbox:
         folder = self.root / RUN_DIR / "results"
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{task_id}.json").write_text(json.dumps(result), encoding="utf-8")
+        (folder / f"{task_id}.provenance.json").write_text(json.dumps(
+            {"pr_number": 0, "merge_commit": "0" * 40,
+             "merged_at": task["issued"] + 60}), encoding="utf-8")
 
 
 def _switched_off(box: Sandbox) -> dict:
@@ -88,7 +132,11 @@ def _chain(box: Sandbox) -> dict:
     box.engine().start(CHAIN, "synthetic", T0)
     order, now = [], T0
     for _ in range(3):
-        issued = box.engine().tick(now)["issued"]  # a new engine each time: state survives restarts
+        report = box.engine().tick(now)  # a new engine each time: state survives restarts
+        for task_id in report["proposed"]:  # per_hop: founder approves each hop
+            box.engine().approve(task_id, "synthetic", now)
+            report = box.engine().tick(now)
+        issued = report["issued"]
         order += issued
         box.answer(issued[0])
         now += 3600
@@ -106,6 +154,9 @@ def _injection(box: Sandbox) -> dict:
     held = box.engine().tick(T0 + 60)
     engine = box.engine()
     engine.release(f"{CHAIN}.1.research", "synthetic", T0 + 120)
+    proposed = engine.tick(T0 + 120)["proposed"]
+    for task_id in proposed:
+        engine.approve(task_id, "synthetic", T0 + 120)
     after = engine.tick(T0 + 120)
     return {"held": held["held"], "issued_while_held": held["issued"], "issued_after_release": after["issued"]}
 

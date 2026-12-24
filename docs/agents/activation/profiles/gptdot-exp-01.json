@@ -1,5 +1,5 @@
 {
-  "format": "sik-naop-profile/0.1",
+  "format": "sik-naop-profile/0.2",
   "node_id": "gptdot-exp-01",
   "record_sha256": "0195ee5360151147ed8dd0bdca439cf8d62931ba60a4373855094e8e13bab05d",
   "enabled": false,

@@ -1,5 +1,5 @@
 {
-  "format": "sik-naop-plan/0.1",
+  "format": "sik-naop-plan/0.2",
   "plan_id": "wake-nuovo-bot",
   "title": "Prova di risveglio: Nuovo bot",
   "enabled": false,
@@ -7,6 +7,7 @@
   "trigger": {
     "type": "manual"
   },
+  "approval_mode": "per_hop",
   "steps": [
     {
       "id": "probe",
@@ -16,5 +17,7 @@
       "input_from": [],
       "ttl_days": 3
     }
-  ]
+  ],
+  "max_runs": null,
+  "expires_on": null
 }

@@ -1,5 +1,5 @@
 {
-  "format": "sik-naop-plan/0.1",
+  "format": "sik-naop-plan/0.2",
   "plan_id": "iot-source-discovery",
   "title": "Ricerca di fonti IoT dichiarate aperte",
   "enabled": false,
@@ -7,6 +7,7 @@
   "trigger": {
     "type": "manual"
   },
+  "approval_mode": "per_hop",
   "steps": [
     {
       "id": "research",
@@ -37,5 +38,7 @@
       ],
       "ttl_days": 7
     }
-  ]
+  ],
+  "max_runs": null,
+  "expires_on": null
 }

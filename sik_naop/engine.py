@@ -7,9 +7,12 @@ and the node (or the founder on its behalf) comes to read it.
 
 from __future__ import annotations
 
+import contextlib
 import datetime
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -58,45 +61,120 @@ class Engine:
         self.tasks: Dict[str, dict] = {}
         self.strikes: Dict[str, int] = {}
         self.quiet: Dict[str, int] = {}
-        self.registry_seen: Optional[str] = None
+        self.registry_seen: Dict[str, str] = {}
         self.rejected: set = set()
         for entry in self.ledger.entries():
             self._apply(entry)
 
+    _PAYLOAD_KEYS = {
+        "naop_run_started": {"run_id", "plan_id", "trigger", "approver", "plan_sha256"},
+        "naop_task_proposed": {"task_id", "run_id", "node", "function", "instruction", "inputs"},
+        "naop_task_approved": {"task_id", "approver", "decision"},
+        "naop_task_issued": {"task_id", "run_id", "node", "function", "instruction",
+                             "expires", "inputs"},
+        "naop_result": {"task_id", "sha256", "flags", "result", "provenance"},
+        "naop_result_rejected": {"task_id", "sha256", "issues"},
+        "naop_result_released": {"task_id", "approver"},
+        "naop_task_expired": {"task_id"},
+        "naop_run_closed": {"run_id", "outcome"},
+        "naop_registry_seen": {"sha256"},
+        "naop_node_resumed": {"node_id", "approver"},
+        "naop_stopped": {"scope", "approver", "closed_runs"},
+    }
+
     def _apply(self, entry: dict) -> None:
         kind, p = entry["kind"], entry["payload"]
+        seq = entry.get("seq", "?")
+        if kind not in self._PAYLOAD_KEYS:
+            raise ConfigError(f"run ledger seq {seq}: unknown entry kind {kind}")
+        if not isinstance(p, dict) or not self._PAYLOAD_KEYS[kind] <= set(p):
+            raise ConfigError(f"run ledger seq {seq}: malformed {kind} payload")
+        def need(cond, message):
+            if not cond:
+                raise ConfigError(f"run ledger seq {seq}: {message}")
         if kind == "naop_run_started":
+            need(p["run_id"] not in self.runs, f"duplicate run {p['run_id']}")
             self.runs[p["run_id"]] = {**p, "started": entry["ts"], "open": True}
+        elif kind == "naop_task_proposed":
+            need(p["run_id"] in self.runs, f"task {p['task_id']} for unknown run {p['run_id']}")
+            need(p["task_id"] not in self.tasks, f"duplicate task {p['task_id']}")
+            self.tasks[p["task_id"]] = {**p, "proposed": entry["ts"], "state": "proposed"}
+        elif kind == "naop_task_approved":
+            task = self.tasks.get(p["task_id"])
+            need(task is not None and task["state"] == "proposed",
+                 f"task {p['task_id']} approved while not proposed")
+            task.update(state="approved", approver=p["approver"], decision=p.get("decision"))
         elif kind == "naop_task_issued":
+            need(p["run_id"] in self.runs, f"task {p['task_id']} for unknown run {p['run_id']}")
+            existing = self.tasks.get(p["task_id"])
+            need(existing is None or existing["state"] == "approved",
+                 f"task {p['task_id']} issued while not approved")
             self.tasks[p["task_id"]] = {**p, "issued": entry["ts"], "state": "open"}
         elif kind == "naop_result":
-            task = self.tasks[p["task_id"]]
+            task = self.tasks.get(p["task_id"])
+            need(task is not None and task["state"] == "open",
+                 f"result for task {p['task_id']} that is not open")
             task.update(state="held" if p["flags"] else p["result"]["status"],
                         result=p["result"], sha256=p["sha256"], flags=p["flags"])
-            failed = p["result"]["status"] == "failed"
-            self.strikes[task["node"]] = self.strikes.get(task["node"], 0) + 1 if failed else 0
+            key = f"{task['node']}|{task['function']}"
+            if p["result"]["status"] == "failed":
+                self.strikes[key] = self.strikes.get(key, 0) + 1
+            elif p["result"]["status"] == "done":
+                self.strikes[key] = 0
+            # nothing_new / refused neither add nor clear strikes
         elif kind == "naop_result_rejected":
             self.rejected.add((p["task_id"], p["sha256"]))
         elif kind == "naop_result_released":
-            task = self.tasks[p["task_id"]]
+            task = self.tasks.get(p["task_id"])
+            need(task is not None and task["state"] == "held",
+                 f"task {p['task_id']} released while not held")
             task["state"] = task["result"]["status"]
         elif kind == "naop_task_expired":
-            task = self.tasks[p["task_id"]]
+            task = self.tasks.get(p["task_id"])
+            need(task is not None and task["state"] == "open",
+                 f"task {p['task_id']} expired while not open")
             task["state"] = "expired"
-            self.strikes[task["node"]] = self.strikes.get(task["node"], 0) + 1
+            key = f"{task['node']}|{task['function']}"
+            self.strikes[key] = self.strikes.get(key, 0) + 1
         elif kind == "naop_run_closed":
-            run = self.runs[p["run_id"]]
+            run = self.runs.get(p["run_id"])
+            need(run is not None and run["open"], f"run {p['run_id']} closed while not open")
             run["open"] = False
             run["outcome"] = p["outcome"]
             for task in self.tasks.values():
-                if task["run_id"] == p["run_id"] and task["state"] in {"open", "held"}:
+                if task["run_id"] == p["run_id"] and task["state"] in {"proposed", "approved", "open", "held"}:
                     task["state"] = "withdrawn"
             plan = run["plan_id"]
-            self.quiet[plan] = self.quiet.get(plan, 0) + 1 if p["outcome"] == "nothing_new" else 0
+            if p["outcome"] == "nothing_new":
+                self.quiet[plan] = self.quiet.get(plan, 0) + 1
+            elif p["outcome"] == "done":
+                self.quiet[plan] = 0
+            # failed/refused/expired/stopped never shorten the interval
         elif kind == "naop_registry_seen":
-            self.registry_seen = p["sha256"]
+            self.registry_seen[p.get("plan_id", "")] = p["sha256"]
         elif kind == "naop_node_resumed":
-            self.strikes[p["node_id"]] = 0
+            for key in [k for k in self.strikes if k.startswith(p["node_id"] + "|")]:
+                self.strikes[key] = 0
+        elif kind == "naop_stopped":
+            pass  # the run closures it caused are their own entries
+
+    @contextlib.contextmanager
+    def _locked(self):
+        """Single-operator lock: a second tick or founder command is refused."""
+        folder = self.root / RUN_DIR
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / ".lock"
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError as exc:
+            raise ConfigError("another NAOP operator holds the lock; "
+                              "if none is running, remove run/.lock by hand") from exc
+        try:
+            os.write(fd, f"pid {os.getpid()}\n".encode())
+            os.close(fd)
+            yield
+        finally:
+            path.unlink(missing_ok=True)
 
     def _log(self, kind: str, payload: Dict[str, Any], now: int) -> None:
         self._apply(self.ledger.append(kind, payload, now, self.config.config_hash()))
@@ -105,61 +183,139 @@ class Engine:
 
     def tick(self, now: int) -> dict:
         """One pass: collect results, expire, start due plans, issue next steps, write inboxes."""
-        report: Dict[str, Any] = {"enabled": self.config.enabled, "issued": [], "accepted": [],
-                                  "held": [], "rejected": [], "expired": [], "blocked": {}}
+        report: Dict[str, Any] = {"enabled": self.config.enabled, "issued": [], "proposed": [],
+                                  "accepted": [], "held": [], "rejected": [], "expired": [],
+                                  "unprovenanced": [], "notices": [], "blocked": {}}
         if not self.config.enabled:
             return report
-        entries = self.ledger.entries()
-        if entries and now < entries[-1]["ts"]:
-            raise ConfigError("clock is behind the run ledger")
-        self._collect(now, report)
-        for plan_id in self._due(now):
-            self._start(plan_id, self.config.plans[plan_id]["trigger"]["type"], now)
-        for run_id in [r for r, run in self.runs.items() if run["open"]]:
-            self._advance(run_id, now, report)
-        self._write_inboxes(now)
+        with self._locked():
+            entries = self.ledger.entries()
+            if entries and now < entries[-1]["ts"]:
+                raise ConfigError("clock is behind the run ledger")
+            self._collect(now, report)
+            for plan_id in self._due(now):
+                self._start(plan_id, self.config.plans[plan_id]["trigger"]["type"], now)
+            for run_id in [r for r, run in self.runs.items() if run["open"]]:
+                self._advance(run_id, now, report)
+            self._write_inboxes(now)
         return report
+
+    def _provenance(self, task_id: str) -> Optional[dict]:
+        """Operator-recorded merge provenance sidecar, or None if absent/invalid."""
+        path = self.root / RUN_DIR / "results" / f"{task_id}.provenance.json"
+        if not path.exists():
+            return None
+        try:
+            obj = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            return None
+        if not isinstance(obj, dict) or set(obj) != {"pr_number", "merge_commit", "merged_at"}:
+            return None
+        if not isinstance(obj["pr_number"], int) or isinstance(obj["pr_number"], bool) \
+                or obj["pr_number"] < 0:
+            return None
+        if not isinstance(obj["merge_commit"], str) \
+                or not re.fullmatch(r"[0-9a-f]{7,40}", obj["merge_commit"]):
+            return None
+        if not isinstance(obj["merged_at"], int) or isinstance(obj["merged_at"], bool):
+            return None
+        return obj
+
+    def record_provenance(self, task_id: str, pr_number: int, merge_commit: str,
+                          merged_at: int, approver: str) -> None:
+        """Record that a result arrived through a merged PR (operator act)."""
+        self._founder(approver)
+        if task_id not in self.tasks:
+            raise ConfigError(f"{task_id} is not a known task")
+        folder = self.root / RUN_DIR / "results"
+        folder.mkdir(parents=True, exist_ok=True)
+        self._atomic_write(folder / f"{task_id}.provenance.json", json.dumps(
+            {"pr_number": pr_number, "merge_commit": merge_commit,
+             "merged_at": merged_at}, ensure_ascii=False, indent=2) + "\n")
 
     def _collect(self, now: int, report: dict) -> None:
         folder = self.root / RUN_DIR / "results"
         for task in [t for t in self.tasks.values() if t["state"] == "open"]:
             task_id, path = task["task_id"], folder / f"{task['task_id']}.json"
-            if now >= task["expires"]:
+            run = self.runs[task["run_id"]]
+            plan = self.config.plans.get(run["plan_id"])
+            if plan is None or not plan["enabled"] \
+                    or self.config.plan_hash(plan["plan_id"]) != run["plan_sha256"]:
+                if path.exists():
+                    report["blocked"][task["run_id"]] = [
+                        "plan changed, removed or disabled since the run started"]
+                continue
+            if not path.exists():
+                if now >= task["expires"]:
+                    self._log("naop_task_expired", {"task_id": task_id}, now)
+                    report["expired"].append(task_id)
+                continue
+            provenance = self._provenance(task_id)
+            if provenance is None:
+                # Delivered but not yet recorded as merged: neither accepted
+                # nor expired, and no strike against the node.
+                report["unprovenanced"].append(task_id)
+                continue
+            if provenance["merged_at"] >= task["expires"]:
                 self._log("naop_task_expired", {"task_id": task_id}, now)
                 report["expired"].append(task_id)
-            elif path.exists():
-                blockers = self.config.node_blockers(task["node"], task["function"], _date(now))
-                if blockers:  # revoking a node also stops what it returns
-                    report["blocked"][task["run_id"]] = [f"{task['node']}: {b}" for b in blockers]
-                    continue
-                raw = path.read_bytes()
-                digest = hashlib.sha256(raw).hexdigest()
-                result, issues, flags = results.check(raw, task)
-                if issues:
-                    if (task_id, digest) not in self.rejected:
-                        self._log("naop_result_rejected",
-                                  {"task_id": task_id, "sha256": digest, "issues": issues}, now)
-                    report["rejected"].append({"task_id": task_id, "issues": issues})
-                    continue
-                self._log("naop_result", {"task_id": task_id, "sha256": digest, "flags": flags,
-                                          "result": result}, now)
-                report["held" if flags else "accepted"].append(task_id)
+                continue
+            blockers = self.config.node_blockers(task["node"], task["function"], _date(now))
+            if blockers:  # revoking a node also stops what it returns
+                report["blocked"][task["run_id"]] = [f"{task['node']}: {b}" for b in blockers]
+                continue
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            result, issues, flags = results.check(raw, task)
+            if issues:
+                if (task_id, digest) not in self.rejected:
+                    self._log("naop_result_rejected",
+                              {"task_id": task_id, "sha256": digest, "issues": issues}, now)
+                report["rejected"].append({"task_id": task_id, "issues": issues})
+                continue
+            holding = [f for f in flags if f != results.LINK_FLAG]
+            if results.LINK_FLAG in flags:
+                report["notices"].append({"task_id": task_id, "flag": results.LINK_FLAG})
+            self._log("naop_result", {"task_id": task_id, "sha256": digest, "flags": holding,
+                                      "result": result, "provenance": provenance}, now)
+            report["held" if holding else "accepted"].append(task_id)
 
     def _due(self, now: int) -> List[str]:
-        current = self.config.registry_hash()
-        changed = self.registry_seen is not None and self.registry_seen != current
-        if self.registry_seen != current:  # the first tick only records a baseline
-            self._log("naop_registry_seen", {"sha256": current}, now)
         due = []
         for plan_id, plan in sorted(self.config.plans.items()):
             if not plan["enabled"] or self._open_run(plan_id):
                 continue
+            if plan["expires_on"] and _date(now) > datetime.date.fromisoformat(plan["expires_on"]):
+                continue
+            runs = [r for r in self.runs.values() if r["plan_id"] == plan_id]
+            if plan["max_runs"] is not None and len(runs) >= plan["max_runs"]:
+                continue
             trigger = plan["trigger"]
-            if trigger["type"] == "registry_change" and changed:
-                due.append(plan_id)
+            if trigger["type"] == "registry_change":
+                current = self.config.registry_hash()
+                seen = self.registry_seen.get(plan_id)
+                if seen is None:
+                    # Baseline is taken when the plan is first enabled and
+                    # ticked: earlier changes are not consumed retroactively.
+                    self._log("naop_registry_seen", {"sha256": current, "plan_id": plan_id}, now)
+                elif seen != current:
+                    self._log("naop_registry_seen", {"sha256": current, "plan_id": plan_id}, now)
+                    due.append(plan_id)
             elif trigger["type"] == "schedule":
-                starts = [r["started"] for r in self.runs.values() if r["plan_id"] == plan_id]
-                if not starts or now - max(starts) >= self.interval_days(plan_id) * DAY:
+                if not runs:
+                    start_at = trigger["start_at"]
+                    if start_at is None:
+                        decision = self.config.decisions.get(plan["decision"] or "", {})
+                        approved = decision.get("approved_on")
+                        if approved is None:
+                            continue
+                        first = (datetime.date.fromisoformat(approved)
+                                 + datetime.timedelta(days=trigger["every_days"]))
+                    else:
+                        first = datetime.date.fromisoformat(start_at)
+                    if _date(now) >= first:
+                        due.append(plan_id)
+                elif now - max(r["started"] for r in runs) >= self.interval_days(plan_id) * DAY:
                     due.append(plan_id)
         return due
 
@@ -185,9 +341,21 @@ class Engine:
         if plan is None or not plan["enabled"] or self.config.plan_hash(plan["plan_id"]) != run["plan_sha256"]:
             report["blocked"][run_id] = ["plan changed, removed or disabled since the run started"]
             return
-        for step in plan["steps"]:
+        for index, step in enumerate(plan["steps"]):
             task = self.tasks.get(f"{run_id}.{step['id']}")
             if task is None:
+                blockers = self.blockers(step, run["trigger"], now)
+                if blockers:
+                    report["blocked"][run_id] = [f"{step['node']}: {b}" for b in blockers]
+                elif self._needs_approval(plan, run, index):
+                    self._propose(run_id, step, now, report)
+                else:
+                    self._issue(run_id, step, now, report)
+                return
+            if task["state"] == "proposed":
+                report["blocked"][run_id] = [f"{task['task_id']}: waiting for founder approval"]
+                return
+            if task["state"] == "approved":
                 blockers = self.blockers(step, run["trigger"], now)
                 if blockers:
                     report["blocked"][run_id] = [f"{step['node']}: {b}" for b in blockers]
@@ -204,19 +372,36 @@ class Engine:
                 return
         self._log("naop_run_closed", {"run_id": run_id, "outcome": "done"}, now)
 
+    @staticmethod
+    def _needs_approval(plan: dict, run: dict, index: int) -> bool:
+        if plan["approval_mode"] == "per_plan":
+            return False
+        # per_hop: only the first step of a founder-started manual run is
+        # approved by the start itself; every other hop needs approve().
+        return not (index == 0 and run["trigger"] == "manual" and run.get("approver"))
+
+    def _propose(self, run_id: str, step: dict, now: int, report: dict) -> None:
+        task_id = f"{run_id}.{step['id']}"
+        self._log("naop_task_proposed", {
+            "task_id": task_id, "run_id": run_id, "node": step["node"],
+            "function": step["function"], "instruction": step["instruction"],
+            "inputs": [{"task_id": f"{run_id}.{s}", "sha256": self.tasks[f"{run_id}.{s}"]["sha256"]}
+                       for s in step["input_from"]]}, now)
+        report["proposed"].append(task_id)
+
     def blockers(self, step: dict, trigger: str, now: int) -> List[str]:
         node = step["node"]
         out = self.config.node_blockers(node, step["function"], _date(now))
-        if self.strikes.get(node, 0) >= STRIKES:
-            out.append(f"paused after {STRIKES} consecutive failed or expired tasks")
+        if self.strikes.get(f"{node}|{step['function']}", 0) >= STRIKES:
+            out.append(f"paused after {STRIKES} consecutive failed or expired tasks "
+                       f"for function {step['function']}")
         profile = self.config.profiles.get(node)
         if profile:
-            if trigger != "manual" and not profile["wake"]["verified"]:
-                out.append("wake-up not verified: only manual plans may use this node")
+            out += self.config.wake_blockers(node, trigger, _date(now))
             mine = [t for t in self.tasks.values() if t["node"] == node]
             if sum(t["state"] == "open" for t in mine) >= profile["max_open_tasks"]:
                 out.append("open task limit reached")
-            if sum(now - t["issued"] < DAY for t in mine) >= profile["max_tasks_per_day"]:
+            if sum("issued" in t and now - t["issued"] < DAY for t in mine) >= profile["max_tasks_per_day"]:
                 out.append("daily task limit reached")
         return out
 
@@ -234,8 +419,19 @@ class Engine:
     def _founder(self, approver: str) -> None:
         if not self.config.enabled:
             raise ConfigError("NAOP is switched off")
-        if not approver.strip():
-            raise ConfigError("an approver is required")
+        if approver not in self.config.founders:
+            raise ConfigError(f"{approver!r} is not a registered founder")
+
+    def approve(self, task_id: str, approver: str, now: int) -> None:
+        """Approve one proposed hop. The next tick issues it if unblocked."""
+        self._founder(approver)
+        task = self.tasks.get(task_id)
+        if task is None or task["state"] != "proposed":
+            raise ConfigError(f"{task_id} is not a proposed task")
+        plan = self.config.plans[self.runs[task["run_id"]]["plan_id"]]
+        with self._locked():
+            self._log("naop_task_approved", {"task_id": task_id, "approver": approver,
+                                             "decision": plan["decision"]}, now)
 
     def start(self, plan_id: str, approver: str, now: int) -> str:
         self._founder(approver)
@@ -244,26 +440,62 @@ class Engine:
             raise ConfigError(f"plan {plan_id} is unknown or disabled")
         if self._open_run(plan_id):
             raise ConfigError(f"plan {plan_id} already has an open run")
-        return self._start(plan_id, "manual", now, approver)
+        with self._locked():
+            return self._start(plan_id, "manual", now, approver)
 
     def release(self, task_id: str, approver: str, now: int) -> None:
         self._founder(approver)
         if self.tasks.get(task_id, {}).get("state") != "held":
             raise ConfigError(f"{task_id} is not held")
-        self._log("naop_result_released", {"task_id": task_id, "approver": approver}, now)
+        with self._locked():
+            self._log("naop_result_released", {"task_id": task_id, "approver": approver}, now)
 
     def close(self, run_id: str, approver: str, now: int) -> None:
         """Stop a run. An open task is withdrawn: its result is no longer accepted."""
         self._founder(approver)
         if not self.runs.get(run_id, {}).get("open"):
             raise ConfigError(f"{run_id} is not an open run")
-        self._log("naop_run_closed", {"run_id": run_id, "outcome": "stopped", "approver": approver}, now)
+        with self._locked():
+            self._log("naop_run_closed", {"run_id": run_id, "outcome": "stopped",
+                                          "approver": approver}, now)
 
     def resume(self, node_id: str, approver: str, now: int) -> None:
         self._founder(approver)
-        if self.strikes.get(node_id, 0) < STRIKES:
+        if not any(v >= STRIKES for k, v in self.strikes.items()
+                   if k.startswith(node_id + "|")):
             raise ConfigError(f"{node_id} is not paused")
-        self._log("naop_node_resumed", {"node_id": node_id, "approver": approver}, now)
+        with self._locked():
+            self._log("naop_node_resumed", {"node_id": node_id, "approver": approver}, now)
+
+    def stop(self, approver: str, now: int, node: Optional[str] = None,
+             plan: Optional[str] = None) -> dict:
+        """Effective stop, also while switched off: close runs, withdraw tasks,
+        empty inboxes. Stopping is not disabling: due plans may start again on
+        the next tick unless switch, profile or plan are disabled."""
+        if approver not in self.config.founders:
+            raise ConfigError(f"{approver!r} is not a registered founder")
+        if node is not None and plan is not None:
+            raise ConfigError("stop takes at most one of node and plan")
+        scope = f"node:{node}" if node else f"plan:{plan}" if plan else "all"
+        with self._locked():
+            closed = []
+            for run_id, run in list(self.runs.items()):
+                if not run["open"]:
+                    continue
+                if plan is not None and run["plan_id"] != plan:
+                    continue
+                if node is not None and not any(
+                        t["run_id"] == run_id and t["node"] == node
+                        and t["state"] in {"proposed", "approved", "open", "held"}
+                        for t in self.tasks.values()):
+                    continue
+                self._log("naop_run_closed", {"run_id": run_id, "outcome": "stopped",
+                                              "approver": approver}, now)
+                closed.append(run_id)
+            self._log("naop_stopped", {"scope": scope, "approver": approver,
+                                       "closed_runs": closed}, now)
+            self._write_inboxes(now)
+        return {"stopped": scope, "closed_runs": closed}
 
     # ---------------------------------------------------------------- views
 
@@ -272,16 +504,22 @@ class Engine:
         for node_id in self.config.records:
             blockers = [] if self.config.enabled else ["NAOP switched off"]
             blockers += self.config.node_blockers(node_id, None, _date(now))
-            if self.strikes.get(node_id, 0) >= STRIKES:
+            if any(v >= STRIKES for k, v in self.strikes.items()
+                   if k.startswith(node_id + "|")):
                 blockers.append("paused")
             profile = self.config.profiles.get(node_id)
+            wake_ok = bool(profile and profile["wake"]["verified"])
             nodes[node_id] = {
-                "operational": not blockers, "blockers": blockers,
-                "wake_verified": bool(profile and profile["wake"]["verified"]),
+                "configured": profile is not None,
+                "enabled": bool(self.config.enabled and profile and profile["enabled"]),
+                "operational": bool(not blockers and wake_ok), "blockers": blockers,
+                "wake_verified": wake_ok,
                 "open_tasks": [t["task_id"] for t in self.tasks.values()
                                if t["node"] == node_id and t["state"] == "open"]}
         return {"enabled": self.config.enabled, "nodes": nodes,
                 "held": [t["task_id"] for t in self.tasks.values() if t["state"] == "held"],
+                "awaiting_approval": [t["task_id"] for t in self.tasks.values()
+                                      if t["state"] == "proposed"],
                 "open_runs": [r for r, run in self.runs.items() if run["open"]],
                 "proposed_tasks": [{"from": t["task_id"], "text": text} for t in self.tasks.values()
                                    for text in t.get("result", {}).get("proposed_tasks", [])]}
@@ -290,7 +528,17 @@ class Engine:
         folder = self.root / RUN_DIR / "inbox"
         folder.mkdir(parents=True, exist_ok=True)
         for node_id in self.config.records:
-            (folder / f"{node_id}.md").write_text(self.inbox(node_id, now), encoding="utf-8", newline="\n")
+            self._atomic_write(folder / f"{node_id}.md", self.inbox(node_id, now))
+        for stale in folder.glob("*.md"):
+            if stale.stem not in self.config.records:
+                self._atomic_write(stale, "# Inbox NAOP\n\nNessun compito aperto. "
+                                          "Non fare nulla.\n")
+
+    @staticmethod
+    def _atomic_write(path: Path, text: str) -> None:
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(text, encoding="utf-8", newline="\n")
+        os.replace(tmp, path)
 
     def inbox(self, node_id: str, now: int) -> str:
         record = self.config.records[node_id]
