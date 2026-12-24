@@ -89,10 +89,10 @@
   ],
   "record": {
     "baseline_main": "0e9fc8c3535ac011f27f7e155880338079a1a435",
-    "merge_commit": null,
+    "merge_commit": "aa3eb8762026392057dacee3a2ace7acd2e23f96",
     "path": "docs/spece-macro/sik-muse-associative-node-record.md",
-    "pull_request": null,
-    "registered_on": null
+    "pull_request": 75,
+    "registered_on": "2026-12-24"
   },
   "review": {
     "review_by": null,
@@ -108,7 +108,7 @@
   "schema_version": "sik-agent-node-record/0.1",
   "status": {
     "agent_handle": null,
-    "documentary": "proposed",
+    "documentary": "mandate_conferred",
     "nauth_stage": "NA0",
     "session": null,
     "technical_admission": "not_admitted",
