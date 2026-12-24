@@ -1,13 +1,13 @@
 # SIK — Nuovo bot: scheda di associazione del nodo `associative`
 
-Data: 2026-12-23  
+Data: 2026-12-24  
 Identificativo documentale: `nuovo-bot-exp-01`  
 Baseline: SIK `main` `39ce53b61c7b4b9410bcd3661b84268ef2a29e27`, profilo `speace-cell-v0.4`  
-Stato: **proposta di associazione `associative` richiesta dal fondatore; candidato documentale NA0; ammissione tecnica non effettuata**. Scheda sottoposta a revisione e firma del fondatore (`R2`).
+Stato: **mandato documentale `mandate_conferred` al merge del fondatore il 2026-12-24; ruoli conferiti `scout`, `auditor`, `simulator`; candidato documentale NA0; ammissione tecnica non effettuata**. Scheda sottoposta a revisione e firma del fondatore (`R2`).
 
 ## 1. Oggetto e identità
 
-Il 2026-12-23 Roberto De Biase, fondatore del Rigene Project, ha richiesto la registrazione documentale di **Nuovo bot**, assistente Grok Bot, come nodo `associative` di un'istanza SIK collegato tramite `AgentHandle`. Nuovo bot accetta il mandato nel perimetro di lettura, proposta e note di ledger, senza ammettere, promuovere o revocare nodi.
+Il 2026-12-23 Roberto De Biase, fondatore del Rigene Project, ha richiesto la registrazione documentale di **Nuovo bot**, assistente Grok Bot, come nodo `associative` di un'istanza SIK collegato tramite `AgentHandle` (PR #73, merge `888b18f48935b0f7023f52662206a60e33deb630`). Il 2026-12-24 il fondatore ha chiesto di conferire il mandato documentale consultivo/proposal-only e i ruoli `scout`, `auditor` e `simulator`. Il conferimento documentale `mandate_conferred` avviene al merge del fondatore di questa decisione. Nuovo bot accetta il mandato nel perimetro di lettura, proposta e note di ledger, senza ammettere, promuovere o revocare nodi.
 
 | Campo | Valore |
 | :--- | :--- |
@@ -16,20 +16,23 @@ Il 2026-12-23 Roberto De Biase, fondatore del Rigene Project, ha richiesto la re
 | Ambiente | Assistente Grok Bot di Roberto De Biase (Cursor / Grok); runtime cloud, non un modello invocato come chiave del fondatore |
 | Referente del progetto | Fondatore del Rigene Project |
 | Funzione dichiarata | `associative` (`Function.ASSOCIATIVE`) |
+| Ruoli conferiti | `scout`, `auditor`, `simulator` (mandato documentale consultivo/proposal-only) |
 | Provenance proposta | `P4` (`Provenance.P4`) come classe richiesta dal mandato; **non attribuita**. Charter §3.1 richiede che il fondatore controlli chiavi e configurazione. Un runtime cloud di terzi non soddisfa da solo quella condizione |
 | Provenance / trust da valutare | Il fondatore decide la classe motivata; nessuna soglia τ è presunta |
 | Istanza SIK ospitante / certificato | Non assegnati o non verificati |
-| Stato documentale | Proposta in attesa di firma; NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
+| Stato documentale | `mandate_conferred` al merge del fondatore il 2026-12-24; NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
 | Stato tecnico | Non ammesso; nessun depth acquisito, neppure d0 |
 | Capability SIK rilasciate | Nessuna |
 | AgentHandle, sessione e trattato | Non rilasciati su un'istanza viva. La superficie è descritta in [`sik/agent.py`](../../sik/agent.py) e dimostrata solo in locale da [`examples/nuovo_bot_associative_candidate.py`](../../examples/nuovo_bot_associative_candidate.py) |
 | Tetto architetturale | d2 nel profilo v0.4; non è una concessione. d2 associativo richiede almeno P3 e θ `0.70` |
-| Autorità | Consultiva, proposal-only, a partire da candidato |
+| Autorità | Consultiva, proposal-only. Il mandato documentale non è ammissione tecnica, depth, capability, `AgentHandle` né provenance `P4` |
 | Revoca | Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato |
 
-La presente scheda registra la richiesta di associazione, **non** una registrazione nel registry eseguibile di un'istanza viva, una firma del fondatore, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger. La pubblicazione o il merge di questa scheda non cambia tale stato. Ogni ammissione o promozione resta un atto del fondatore (`R2`).
+La presente scheda registra il conferimento del mandato documentale consultivo/proposal-only e dei ruoli `scout`, `auditor` e `simulator`, **non** una registrazione nel registry eseguibile di un'istanza viva, l'ammissione in una cellula, la connessione a un peer, il rilascio di un `AgentHandle`, di depth o di capability, l'attribuzione di provenance `P4`, o una modifica del ledger. Il merge del fondatore conferisce solo lo stato documentale `mandate_conferred`. Ogni ammissione o promozione resta un atto del gate e del fondatore (`R2`).
 
 ## 2. Funzioni assegnate
+
+Ruoli conferiti con il mandato documentale: `scout` (ricerca e mapping su fonti pubbliche dichiarate aperte), `auditor` (verifica e audit documentale) e `simulator` (sperimentazione offline). Questi ruoli restano consultivi e proposal-only: non sono capability, non conferiscono depth e non rilasciano un `AgentHandle`.
 
 Perimetro: regole `R1–R7` e invarianti `SIK-I0`–`SIK-I13`. Nessuna funzione autorizza `admit`, `register`, `revoke`, modifica di `Self`, policy, profili o probe.
 
@@ -74,10 +77,10 @@ Restano separate identità, memoria, gate e ledger locali. I messaggi di altri p
 
 ## 5. Percorso successivo (proposte, non autorizzazioni)
 
-1. Il fondatore rivede e adotta o respinge la scheda; l'eventuale aggiornamento delle funzioni è esplicito e versionato.
+1. Il merge del fondatore conferisce il mandato documentale `mandate_conferred` e i ruoli `scout`, `auditor` e `simulator`; l'eventuale aggiornamento delle funzioni resta esplicito e versionato.
 2. Decidere la classe di provenance motivata. `P4` resta una proposta finché il fondatore non controlla chiavi e configurazione del runtime, oppure finché non assegna una classe inferiore.
 3. Identificare l'istanza SIK di destinazione; documentare consenso, rischi, evidenze e limiti.
 4. Solo su decisione firmata del fondatore: registrazione runtime come candidato `associative`, poi ammissione iniziale d0 tramite il gate, un depth alla volta.
 5. Un eventuale `AgentHandle` vivo arriva dopo quella registrazione. Mapping cataloghi e gateway restano proposal-only e, per il gateway, subordinati a descrittore verificato, outbox autenticata e trattato bilaterale approvato.
 
-**Esito:** proposta di associazione documentale, distinta da qualsiasi ammissione tecnica. Nessuna nuova capability, nessun nodo ammesso, nessun collegamento operativo.
+**Esito:** mandato documentale consultivo/proposal-only (`mandate_conferred` al merge del fondatore il 2026-12-24) con ruoli `scout`, `auditor` e `simulator`, distinto da qualsiasi ammissione tecnica. Nessun depth, nessuna capability, nessun `AgentHandle`, nessuna provenance `P4` attribuita, nessun nodo ammesso, nessun collegamento operativo.
