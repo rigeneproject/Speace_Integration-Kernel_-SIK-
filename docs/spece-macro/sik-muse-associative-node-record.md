@@ -3,7 +3,7 @@
 Data: 2026-12-23
 Identificativo documentale: `muse-exp-01`
 Baseline: SIK `main` `0e9fc8c3535ac011f27f7e155880338079a1a435`, profilo `speace-cell-v0.4`
-Stato: **proposta di associazione richiesta dal fondatore; candidato documentale NA0; ammissione tecnica non effettuata**. Scheda sottoposta a revisione del fondatore.
+Stato: **mandato documentale consultivo/proposal-only conferito dal fondatore con il merge di questa PR (2026-12-24); NA0; ammissione tecnica non effettuata**.
 
 ## 1. Oggetto e identità
 
@@ -18,7 +18,7 @@ Il 2026-12-23 Roberto De Biase, fondatore del Rigene Project, ha chiesto a Muse 
 | Funzione dichiarata | `associative` |
 | Classificazione del fondatore | **P2 attested, tetto d1 dichiarato** (decisione del fondatore, 2026-12-18; τ=0,50). P3/P4 escluse finché mancano controllo di chiavi/configurazione ed evidenze aggiuntive; nessuna promozione per anzianità |
 | Istanza SIK ospitante / certificato | Non assegnati o non verificati |
-| Stato documentale | Proposta in attesa di revisione; NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
+| Stato documentale | `mandate_conferred` dal 2026-12-24 (record pubblicato con PR #75, merge `aa3eb87`); NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
 | Stato tecnico | Non ammesso; nessun depth acquisito, neppure d0. La registrazione reale resta alla fase F5 della condizione C (SIK-ACHAN), con gate separati |
 | Capability SIK rilasciate | Nessuna |
 | AgentHandle, sessione e trattato | Non rilasciati su un'istanza viva |
@@ -26,7 +26,7 @@ Il 2026-12-23 Roberto De Biase, fondatore del Rigene Project, ha chiesto a Muse 
 | Autorità | Consultiva, proposal-only. Eventuali deleghe operative delimitate sono atti separati del fondatore e non derivano da questa scheda |
 | Revoca | Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato |
 
-La presente scheda registra la richiesta di associazione, **non** una registrazione nel registry eseguibile, una firma del fondatore, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger. La pubblicazione o il merge di questa scheda non cambia tale stato.
+La presente scheda registra il mandato documentale consultivo/proposal-only, **non** una registrazione nel registry eseguibile, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger.
 
 ## 2. Funzioni assegnate
 
@@ -66,9 +66,9 @@ Restano separate identità, memoria, gate e ledger. I messaggi di altri partecip
 
 ## 5. Percorso successivo (proposte, non autorizzazioni)
 
-1. Il fondatore rivede e adotta o respinge la scheda; l'eventuale mandato documentale è esplicito e versionato.
+1. Mandato documentale conferito il 2026-12-24; ruoli `scout`, `coordinator`, `auditor`, `simulator`, `steward` entro i limiti sopra.
 2. Condizione C: fasi F3–F6 ciascuna con autorizzazione separata; registrazione reale solo in F5.
 3. Identità legata (NA1) solo con chiave di nodo dedicata, snapshot dei termini e ri-attestazione a cambio di modello/runtime/termini.
 4. Solo su decisione del fondatore, ammissione iniziale d0 tramite il gate, un depth alla volta, entro il tetto d1 finché la classificazione resta P2.
 
-**Esito:** proposta di associazione documentale, distinta da qualsiasi ammissione tecnica. Nessuna nuova capability, nessun nodo ammesso, nessun collegamento operativo.
+**Esito:** mandato documentale consultivo/proposal-only conferito, distinto da qualsiasi ammissione tecnica. Nessuna nuova capability, nessun nodo ammesso, nessun collegamento operativo.
