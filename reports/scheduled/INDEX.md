@@ -1,15 +1,15 @@
 # Indice archivio report programmati SIK
 
-Contenuti completi del 2026-12-22; run di archiviazione 2026-12-23 (primo run mattutino circa 08:30 Europe/Rome dopo lo spostamento deciso il 2026-12-22; include gli aggiornamenti serali G20/GGAP e Singolarità del 2026-12-22). Base SIK `main` verificata: `6c72f824599e5ac80b9f1605427dcef609f77438`. Branch: `reports/scheduled-archive`. Delega: D1 adottata 2026-12-18, prova fino al 2027-01-17. Automazione quotidiana: attiva, massimo un push al giorno.
+Contenuti completi del 2026-12-23; run di archiviazione 2026-12-24 (run mattutino circa 08:30 Europe/Rome; include gli aggiornamenti serali G20/GGAP e Singolarità del 2026-12-23). Base SIK `main` verificata: `2f1199651a077e8a9b05df8e5da30c8df674a3bf`. Branch: `reports/scheduled-archive`. Delega: D1 adottata 2026-12-18, prova fino al 2027-01-17. Automazione quotidiana: attiva, massimo un push al giorno.
 
 | File | Attività sorgente | Byte | Righe | SHA-256 |
 |---|---|---:|---:|---|
-| `speace-macro-daily-news-report.md` | Monitoraggio giornaliero notizie SPEACE Macro | 81151 | 279 | `28299f26f6bb46e5465a41fcb9ca5041b40b5a0e6eecb6489df20e75abb823cf` |
-| `b-speace-quantum-bio-news-report.md` | Monitoraggio giornaliero quantistica/biologica b_speace | 84712 | 382 | `1a9a84fd02c0c33e3f35e332f6ee2428515b45a28f278d5cb6ff7627b193fd95` |
-| `sik-genai-bot-sites.md` | Ricerca giornaliera siti bot genAI | 185316 | 397 | `f5d7e673c4209ef89130437ddab5a543d8e80e6f8a058e10dfc489688ff043e3` |
-| `speace-macro-formation-signals-daily.md` | Ricerca giornaliera segnali di formazione SPEACE Macro | 97908 | 1315 | `b615acd2ab14fb54dacc69a57917552ecbab13db82cbf792ac777d8c812c1406` |
-| `sik-ggap-g20-consequences-daily.md` | Ricerca giornaliera conseguenze G20 per SIK-GGAP | 60350 | 219 | `fbb16543948414e3de3f43882931b50351ba13a06809869bac849ac5f559290c` |
-| `sik-sing-transition-signals-daily.md` | Ricerca giornaliera segnali di transizione Singolarità | 70082 | 1089 | `5273e1f08223780445e632b0536d5a8423cb60a0e87508bad7de46b19e6fcc21` |
-| `sik-iot-daily-summary.md` | Ricerca giornaliera IoT via SIK (sintesi aggregata, ultimo run incluso 2026-12-22) | 1478 | 16 | `8c69c5d0b586c527fe721758e34fe546680e9ae97d9aeb8adfaa2421c1a46996` |
+| `speace-macro-daily-news-report.md` | Monitoraggio giornaliero notizie SPEACE Macro | 100833 | 329 | `0ec76c8c2807a1b99b40c7413cb0b9ce41f0404ed6cc4ec49333fb8e2f5b01ef` |
+| `b-speace-quantum-bio-news-report.md` | Monitoraggio giornaliero quantistica/biologica b_speace | 96746 | 428 | `8457018ec410c9270f1653ce70ee219eac518c96a55851a031d3eb374d015c4e` |
+| `sik-genai-bot-sites.md` | Ricerca giornaliera siti bot genAI | 193285 | 416 | `e20cf3a1f97b17983ef9dee5dd69c7f657abdac77d19a5e9c1ed308c208f24a5` |
+| `speace-macro-formation-signals-daily.md` | Ricerca giornaliera segnali di formazione SPEACE Macro | 118686 | 1586 | `53cb07e316ac013b8784d26cd99c795a3871dc774cf3fe4c10c43db1bf2134fe` |
+| `sik-ggap-g20-consequences-daily.md` | Ricerca giornaliera conseguenze G20 per SIK-GGAP | 71424 | 249 | `652ac5992cdb753ce6a41e3688ad3f39352322a1c37ae474ab89ff8f87408407` |
+| `sik-sing-transition-signals-daily.md` | Ricerca giornaliera segnali di transizione Singolarità | 83280 | 1296 | `cc2fdaeb4e1a9436f74a637fcfc355aa4b94241d5c2f1216eb67f79439347914` |
+| `sik-iot-daily-summary.md` | Ricerca giornaliera IoT via SIK (sintesi aggregata, ultimo run incluso 2026-12-23) | 1489 | 16 | `8e941d2b897d39adc2d787e20b39d2e9607f9457113a0eedd863164876bf100c` |
 
-Non inclusi: sintesi settimanali openSenseMap/genAI_lab_brain (nessun documento di sintesi già preparato in una cartella `files/` dei rispettivi goal), mailbox, Muse Dash, baseline N2.1 e file di stato interni (esclusi sempre). Nessun documento sorgente contiene sezioni del 2026-12-23.
+Non inclusi: sintesi settimanali openSenseMap/genAI_lab_brain (nessun documento di sintesi già preparato in una cartella `files/` dei rispettivi goal), mailbox, Muse Dash, baseline N2.1 e file di stato interni (esclusi sempre). Nessun documento sorgente contiene sezioni del 2026-12-24.

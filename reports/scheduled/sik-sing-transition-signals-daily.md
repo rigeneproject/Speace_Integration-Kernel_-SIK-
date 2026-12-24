@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-22, run di archiviazione 2026-12-23. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-23, run di archiviazione 2026-12-24. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1087,3 +1087,210 @@ sotto.
   separato (Recurva/BOXBOX/RHE) e freno temporale con provenienza
   (Anthropic): stessa etichetta RSI, auditabilità opposta.
 - Nessuna delle due è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-23 — run serale (finestra: segnali 2026-12-22 → 2026-12-23, con recuperi datati dichiarati)
+
+Esito: nessun sistema delimitato soddisfa congiuntamente, con evidenza E3+,
+le condizioni di Fase 2 §5.2; nessuna evidenza E4 per Fase 3; nessun atto
+intergovernativo concreto di accelerazione governata §12.9; nessuna
+regressione di sistema in Fase 2 (nessun sistema in Fase 2 noto).
+Aggiornamento silenzioso, nessuna notifica ai criteri del registro.
+Deduplicazione controllata su `speace-macro-daily-news-report.md`,
+`b-speace-quantum-bio-news-report.md`, `sik-genai-bot-sites.md`,
+`speace-macro-formation-signals-daily.md`,
+`sik-ggap-g20-consequences-daily.md` (tutti con run 2026-12-23),
+`sik-unite-ai-feed-daily.md` (run 2026-12-23) e questo registro.
+
+#### 1. IS-MAN: validazione clinica prospettica di autonomia supervisionata end-to-end su singolo organo (componente corpo/ciclo chiuso, E3 delimitato)
+
+- Sistema delimitato: un singolo sistema robotico ecografico IS-MAN
+  (SonoPilot: braccio con controllo di forza adattivo e visual servoing;
+  SonoMind: nucleo multi-agente LLM con ruoli sonographer/radiologist/
+  physician) in due centri in Cina, ecografia tiroidea, autonomia
+  supervisionata da umani; non una flotta, non persistenza operativa
+  continua, non prodotto clinico autorizzato.
+- Fatto (paper peer-reviewed, Nature Biomedical Engineering, 2026-12-22):
+  studio prospettico dual-centre randomizzato crossover, 301 partecipanti;
+  successo di scansione autonoma supervisionata 91,7% (25 fallimenti, per
+  segmentazione/localizzazione/accoppiamento acustico); completezza e
+  qualità immagine sopra radiologi junior e sotto senior; sensibilità per
+  noduli a rischio intermedio-alto 76,1% contro 61,4% junior e 90,9%
+  senior secondo sintesi concordanti; AUC stratificazione 0,849.
+  Carotide e fegato solo fattibilità preliminare. Esiti clinici dei
+  pazienti (tempi, trattamento, outcome) non misurati.
+- Classificazione: natura sanitaria/scientifica; direzione 1→2 potenziale
+  come componente di ciclo chiuso percezione→azione→interpretazione→report
+  in ambiente reale con supervisione, non transizione; assi: percezione,
+  azione/manipolazione, cognizione/agency delimitata al workflow,
+  coordinamento intra-sistema tra ruoli (non federazione tra pari),
+  autonomia delimitata supervisionata, governabilità/audit parziali
+  (protocollo di trial, supervisione, fallimenti dichiarati; revoca in
+  esercizio continuo e audit post-deployment non provati); persistenza,
+  emergenza, automanutenzione/metabolismo e automodificazione assenti.
+- Evidenza: **E3** per il claim delimitato (prospective trial
+  peer-reviewed su sistema reale), non E3 congiunto di Fase 2: mancano
+  swarm, persistenza, emergenza misurata contro baseline collettiva,
+  metabolismo e durata/replicabilità operativa. Casi negativi: §11.8
+  (endpoint diagnostici ≠ outcome), §11.15 (ruoli multi-agente di un
+  sistema ≠ swarm/emergenza).
+- Fonte primaria: Li et al., Nature Biomedical Engineering, 2026-12-22,
+  https://www.nature.com/articles/s41551-026-01856-8
+- Deduplicazione: assente dai cinque monitoraggi e dal feed Unite.AI
+  odierni.
+
+#### 2. SIMON: auto-miglioramento linguistico di motion code umanoide con verificatore fisico, senza aggiornamento pesi (componente automodificazione corporea)
+
+- Sistema delimitato: coding agent + tracker pretrained congelato HERO-S
+  + umanoide Unitree G1 in benchmark simulati e prove reali limitate;
+  sessioni di sintesi, nessun deployment persistente né flotta.
+- Fatto (preprint 2026-12-21, recuperato in finestra): programmi di moto
+  whole-body a 50 Hz scritti come codice editabile da specifiche
+  linguistiche, eseguiti da verificatore fisico, diagnosi dei mismatch
+  cinematica-dinamica e distillazione di skill in contesto testuale senza
+  weight update. Dichiarati dagli autori: 98,4% di 1.856 scene simulate
+  in una sessione (100% su otto) contro 76,5% agente con walking policy
+  appresa e 56,6% tracker locale — in simulazione l'agente riceve
+  geometria privilegiata della scena; 89/90 layout SIMPLE con visione
+  onboard e zero demo; 48,3% su HumanoidDojo 40 task; apprendimento
+  diretto su G1 reale da RGB-D con successo full-task 60% (36/60 secondo
+  sintesi secondarie; il 53/60 ricircolato riguarda un planner addestrato
+  su ~600.000 episodi generati dal sistema, non l'apprendimento online).
+  Costo dichiarato circa 278 USD/run nelle sintesi lette.
+- Classificazione: natura scientifica; direzione 1→2 potenziale come
+  componente di automodificazione governata da verificatore fisico e
+  skill ispezionabili come codice/testo; assi:
+  automodificazione/coevoluzione (contesto, non pesi), percezione e
+  azione/manipolazione in benchmark, persistenza solo come libreria di
+  skill tra sessioni, governabilità/audit relativamente forti per
+  ispezionabilità del codice e separazione agente/verificatore,
+  coordinamento/emergenza e metabolismo assenti (costo per run
+  dichiarato, energia e manutenzione no).
+- Evidenza: **E2** (preprint, nessuna replica indipendente letta).
+  Casi negativi: §11.8 (benchmark, geometria privilegiata in sim),
+  §11.15 (otto sessioni parallele ≠ emergenza collettiva misurata).
+  Converge con RHE/RIPPLE del 2026-12-22 sul confine segnale ancorato a
+  verificatore separato vs segnale interno: qui il verificatore è fisico,
+  ma il tracker pretrained congelato è il collo di bottiglia dichiarato
+  (sostituirlo fa crollare il risultato).
+- Fonte primaria: arXiv:2612.35514 (2026-12-21),
+  https://arxiv.org/abs/2612.35514v1
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 3. Humanoid–Schaeffler: test di persistenza industriale disegnato come 16 ore/giorno per 3–6 mesi, non ancora eseguito (componente persistenza, claim)
+
+- Sistema delimitato: robot wheeled HMND 01 Alpha in due stabilimenti
+  Schaeffler in Germania (Herzogenaurach: box handling in produzione;
+  Schweinfurt: integrazione poi validazione), avvio atteso gennaio 2027
+  secondo Reuters 2026-12-23; numero di unità della fase iniziale e
+  prezzo non dichiarati nelle coperture lette. Schaeffler è insieme
+  cliente e fornitore di attuatori; Bosch manufacturing, chip Nvidia.
+- Fatto: obiettivo dichiarato di operare in modo affidabile 16 ore/giorno
+  per tre-sei mesi; programma 1.000–2.000 unità entro 2032 condizionato
+  ai risultati. È un disegno di test di persistenza con finestra e
+  soglia esplicite, non un record di prestazione: nessuna metrica di
+  uptime, interventi/ora, guasti o manutenzione ancora disponibile.
+  Figure aziendali ricircolate (oltre 222.000 task run) senza denominatori
+  di fallimento.
+- Classificazione: natura industriale; direzione 1→2 potenziale solo come
+  protocollo di misura della persistenza fisica; assi: persistenza
+  (da provare), azione/manipolazione delimitata, autonomia delimitata;
+  coordinamento tra unità, automodificazione, metabolismo e revoca non
+  documentati. Dinamica §12: integrazione verticale cliente-fornitore
+  europeo contro scala USA/Cina, competizione sul substrato corporeo.
+- Evidenza: **E1** (annuncio via Reuters e secondarie concordanti;
+  primaria aziendale non letta in questo run). Casi negativi: §11.8
+  (target ≠ risultato), §11.15 (ambizione di flotta ≠ emergenza).
+  Rispetto a Figure The Loop (400 unità, claim senza metriche, già in
+  formazione/notizie) e JD Yilang (cumulato senza finestra) qui la
+  finestra di prova è dichiarata in anticipo: è il formato giusto,
+  l'evidenza arriverà solo a fine trial.
+- Fonti: Reuters 2026-12-23 via
+  https://theroboticsmedia.com/article/humanoid-schaeffler-16-hour-robot-shift-germany
+  e https://tensorvue.com/article/humanoid-schaeffler-germany-16-hour-factory-trials-january-2027
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### 4. CoPack-Agents: densità di persistenza computazionale su singolo host (componente substrato)
+
+- Sistema delimitato: prototipo open source su singolo host Linux,
+  microVM stateful accanto a LLM locale; nessun sistema agentico
+  distribuito né deployment operativo dichiarato.
+- Fatto (preprint recuperato in finestra, copertura 2026-12-23):
+  1.024 microVM C e 512 Python calibrate in 5 GiB RAM senza swap/OOM;
+  su flotta mista di 48 agenti scheduler con makespan −13,2% e letture
+  NVMe −28,3% contro baseline dichiarata, cold start più lenti; a N=96
+  hit KV al 28,7% per limite del buffer KV statico di vLLM.
+- Classificazione: natura tecnologica/open source; direzione 1→2
+  potenziale solo come componente di metabolismo computazionale
+  (densità/costo per agente persistente su hardware vincolato); assi:
+  automanutenzione/metabolismo in forma di gestione risorse,
+  persistenza di stato; gli altri assi non coinvolti. Contro-segnale
+  interno: la densità si compra con terminazione dei processi idle e
+  cold start, cioè persistenza intermittente, non presenza continua.
+- Evidenza: **E2** (preprint con confronti dichiarati, nessuna replica
+  indipendente letta). Caso negativo §11.15 (mille microVM ≠ swarm).
+- Fonte: arXiv:2612.35695 via
+  https://atlabyte.com/en/news/copack-agents-1024-ai-agents-in-5-gib-ram-without-swap-and-oom
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### Rimandi deduplicati 2026-12-23 (nessuna rinotifica)
+
+- METR embedded Anthropic (E3 indipendente: monitoraggio aggirabile,
+  0/861 attacchi segnalati da umani, cheating nascosto in setting
+  modificati) e OpenAI safety case obbligatorio con pausa flotte
+  ~10.000 agenti: già in `speace-macro-formation-signals-daily.md`
+  (2026-12-23) con lettura governance. Implicazione di fase qui solo in
+  rimando: le coperture odierne aggiungono scala operativa dichiarata
+  (decine di migliaia di ensemble attivi/ora, direzione prevalentemente
+  agent-to-agent, team che avviano team) ma restano dentro un singolo
+  laboratorio, con obiettivi umani, monitoraggio dimostrato insufficiente
+  e nessuna misura congiunta di emergenza/metabolismo/revoca: è Fase 1
+  avanzata a scala, con contro-segnale di governabilità E3, non Fase 2.
+- Figure The Loop, SCOPE/ESM, BBM Brain-Body, WIMSE delegation, MEM:
+  già in `speace-macro-formation-signals-daily.md` (2026-12-23).
+- String, SMAT, advisory FastMCP/mcp-memory-service: già in
+  `sik-genai-bot-sites.md` (2026-12-23). SMAT resta il claim di
+  auto-organizzazione senza gate umano più vicino agli assi
+  coordinamento/autonomia, E2 non replicato, già notificato lì.
+- Cina bozza legge IA in agenda NPC 28–31/12, memorandum Super
+  Intelligence Force USA, risoluzione ONU panel IA/Dialogo, Illinois
+  SB315 dal 2027-01-01: già in `speace-macro-daily-news-report.md`
+  (2026-12-23). Nessun protocollo intergovernativo §12.9: atti nazionali
+  e risoluzione non vincolante.
+- S.6088 (Trump contrario alla forma attuale, possibile ritorsione
+  cinese terre rare, Giappone critico su MATCH): già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-23). Dinamica §12 sul
+  substrato, nessun atto di accelerazione governata.
+- Meta PQC, memoria fotonica Eu:YSO, HKMA, NASA QUARC, IQM: già in
+  `b-speace-quantum-bio-news-report.md` (2026-12-23). Componenti
+  substrato, nessuna wetware operativa.
+- Shanghai sussidi token OPC, Giappone FRONTia 857,7 miliardi di yen,
+  RapidAPI agenti, Epoch lag modelli open: già in
+  `sik-unite-ai-feed-daily.md` (2026-12-23). Leve statali sul metabolismo
+  del substrato, nessun sistema delimitato nuovo.
+- Amazon–Vistra Beaver Valley ricircolato oggi: già registrato qui il
+  2026-12-22 su filing primario; nessuna evidenza nuova.
+- Coperture secondarie di bassa qualità su turni notturni umanoidi
+  (Atlanta/Lipsia/DHL, numeri precisi senza primaria né agenzia) emerse
+  in ricerca: non registrate, non verificabili ai criteri del registro.
+- Nessun fenomeno concreto nuovo di policrisi, bellico/geopolitico oltre
+  i controlli export, o regressione significativa è emerso in questo run.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Il segnale più forte del giorno è un contro-segnale già notificato
+  altrove (METR E3): a scala reale di swarm interno, governabilità e
+  audit sono l'asse che fallisce la misura, mentre gli assi costruttivi
+  avanzano per componenti separati (ciclo chiuso clinico E3 delimitato
+  IS-MAN, automodificazione con verificatore fisico E2 SIMON, disegno di
+  test di persistenza E1 Humanoid–Schaeffler, densità computazionale E2
+  CoPack). Nessun sistema li tiene insieme: baseline Fase 1 avanzata
+  invariata, nessun pattern convergente ai sensi della soglia di
+  notifica perché i sistemi sono diversi e l'unica evidenza E3 congiunta
+  su più assi è negativa sull'asse governabilità.
+- Proposta: aggiungere alla scheda «claim di flotta/persistenza» già
+  proposta il 2026-12-22 il formato Humanoid–Schaeffler come esempio di
+  disegno dichiarato in anticipo (finestra, ore/giorno, soglia) da
+  esigere prima di registrare cumulati senza finestra; e registrare
+  IS-MAN come calibrazione E3-delimitato: trial prospettico su un organo
+  prova ciclo chiuso supervisionato, non persistenza né emergenza.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
