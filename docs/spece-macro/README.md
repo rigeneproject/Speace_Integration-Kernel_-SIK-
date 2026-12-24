@@ -13,6 +13,11 @@ Offline capability experiments for agent review: [SIK-ECR-01 registry](ecr-01.md
 
 [SIK-FED and FED-MAP](sik-fed.md) and [ECR-03](ecr-03.md) compare synthetic partner inventories and offline dependency scenarios. No live federation is enabled.
 
+The [SPEACE Macro and SPEACE Micro reports](reports/README.md) collect the
+working papers on federated coordination, local adaptation and governed
+organismic coupling. Report v1.1 is a dated working paper with a fixed
+evidence scope; it does not change any charter rule or authorisation.
+
 ## 1. Answer in one sentence
 
 A kernel cannot manufacture political, scientific or economic will, but it can
