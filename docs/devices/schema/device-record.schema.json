@@ -1,0 +1,466 @@
+{
+  "$id": "urn:sik-device-record:0.1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aggregate": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "freshness": {
+          "type": "string"
+        },
+        "last_checked_at": {
+          "type": "string"
+        },
+        "last_success_at": {
+          "type": "string"
+        },
+        "proposals": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entries",
+        "proposals",
+        "last_checked_at",
+        "last_success_at",
+        "freshness"
+      ],
+      "type": "object"
+    },
+    "description": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "device_types": {
+      "items": {
+        "enum": [
+          "actuator",
+          "air_quality_sensor",
+          "audio_device_restricted",
+          "battery_storage",
+          "building_controller",
+          "camera_restricted",
+          "cnc_machine",
+          "collaborative_robot",
+          "drone",
+          "edge_computer",
+          "energy_meter",
+          "environmental_sensor",
+          "ev_charging_point",
+          "ev_charging_site",
+          "gateway",
+          "grid_sensor",
+          "hvac_system",
+          "industrial_gateway",
+          "industrial_machine",
+          "industrial_robot",
+          "industrial_sensor",
+          "inverter",
+          "laboratory_instrument",
+          "lighting_controller",
+          "mobile_robot",
+          "parking_sensor",
+          "plc_controller",
+          "production_line",
+          "quality_inspection_system",
+          "road_weather_station",
+          "robotic_actuator",
+          "scientific_station",
+          "service_robot",
+          "smart_meter",
+          "traffic_sensor",
+          "vehicle",
+          "waste_sensor",
+          "water_sensor",
+          "weather_station"
+        ]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "display_name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "claim": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "verified",
+              "demonstrated_elsewhere",
+              "available_outside_sik",
+              "not_verified"
+            ]
+          }
+        },
+        "required": [
+          "claim",
+          "classification",
+          "basis"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "licence": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "operator": {
+      "additionalProperties": false,
+      "properties": {
+        "accountable_role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "accountable_role"
+      ],
+      "type": "object"
+    },
+    "operator_function": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "primary_domain": {
+      "enum": [
+        "agriculture",
+        "building",
+        "energy_grid",
+        "environment",
+        "healthcare",
+        "industry",
+        "infrastructure",
+        "logistics",
+        "mobility",
+        "public_service",
+        "research_lab",
+        "robotics",
+        "smart_city",
+        "smart_home",
+        "waste",
+        "water"
+      ]
+    },
+    "prohibitions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "provenance": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    },
+    "record": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_main": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "merge_commit": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pull_request": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "registered_on": {
+          "format": "date",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline_main",
+        "pull_request",
+        "merge_commit",
+        "registered_on",
+        "source_path"
+      ],
+      "type": "object"
+    },
+    "record_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,95}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "enum": [
+        "building_system",
+        "catalogue_source_aggregate",
+        "charging_point",
+        "charging_site",
+        "device",
+        "edge_computer",
+        "fleet_or_network_aggregate",
+        "gateway",
+        "infrastructure_asset",
+        "machine",
+        "production_line",
+        "robot",
+        "sensor_node",
+        "station",
+        "vehicle"
+      ]
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "review_by": {
+          "format": "date",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revocation": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_by",
+        "revocation"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "sik-device-record/0.1"
+    },
+    "secondary_domains": {
+      "items": {
+        "enum": [
+          "agriculture",
+          "building",
+          "energy_grid",
+          "environment",
+          "healthcare",
+          "industry",
+          "infrastructure",
+          "logistics",
+          "mobility",
+          "public_service",
+          "research_lab",
+          "robotics",
+          "smart_city",
+          "smart_home",
+          "waste",
+          "water"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "sik": {
+      "additionalProperties": false,
+      "properties": {
+        "current_functions": {
+          "items": {
+            "enum": [
+              "actuate_via_local_controller",
+              "coordinate_flexibility",
+              "detect_anomaly",
+              "discover_candidates",
+              "enforce_local_limits",
+              "forecast",
+              "propose_maintenance",
+              "propose_schedule",
+              "propose_setpoint",
+              "report_energy_state",
+              "report_environmental_state",
+              "report_infrastructure_state",
+              "report_machine_state",
+              "report_robot_state",
+              "report_safety_state",
+              "report_telemetry",
+              "reserve_capacity",
+              "support_audit",
+              "transport_proposals",
+              "transport_receipts",
+              "verify_evidence"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "potential_functions": {
+          "items": {
+            "enum": [
+              "actuate_via_local_controller",
+              "coordinate_flexibility",
+              "detect_anomaly",
+              "discover_candidates",
+              "enforce_local_limits",
+              "forecast",
+              "propose_maintenance",
+              "propose_schedule",
+              "propose_setpoint",
+              "report_energy_state",
+              "report_environmental_state",
+              "report_infrastructure_state",
+              "report_machine_state",
+              "report_robot_state",
+              "report_safety_state",
+              "report_telemetry",
+              "reserve_capacity",
+              "support_audit",
+              "transport_proposals",
+              "transport_receipts",
+              "verify_evidence"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "roles": {
+          "items": {
+            "enum": [
+              "afferent",
+              "associative",
+              "audit",
+              "efferent",
+              "regulatory",
+              "transport"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "roles",
+        "current_functions",
+        "potential_functions"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities_granted": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "depth_granted": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "device_sik_connection_state": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "documentary": {
+          "enum": [
+            "proposed",
+            "documentary_registered",
+            "suspended",
+            "revoked"
+          ]
+        },
+        "external_operational_state": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operating_for_sik": {
+          "type": "boolean"
+        },
+        "sik_connection_state": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "technical_admission": {
+          "enum": [
+            "not_admitted",
+            "admitted",
+            "suspended",
+            "revoked"
+          ]
+        }
+      },
+      "required": [
+        "documentary",
+        "external_operational_state",
+        "sik_connection_state",
+        "device_sik_connection_state",
+        "technical_admission",
+        "operating_for_sik",
+        "depth_granted",
+        "capabilities_granted"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "description",
+    "device_types",
+    "display_name",
+    "evidence",
+    "licence",
+    "operator",
+    "operator_function",
+    "primary_domain",
+    "prohibitions",
+    "provenance",
+    "record",
+    "record_id",
+    "record_kind",
+    "review",
+    "schema_version",
+    "secondary_domains",
+    "sik",
+    "status"
+  ],
+  "title": "SIK documentary device/asset record",
+  "type": "object"
+}

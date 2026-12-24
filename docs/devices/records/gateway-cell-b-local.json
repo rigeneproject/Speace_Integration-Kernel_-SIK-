@@ -1,0 +1,69 @@
+{
+  "description": "Processo locale proposal-only sul PC del fondatore; non è un dispositivo IoT e non rende operanti dispositivi collegati al PC.",
+  "device_types": [
+    "gateway"
+  ],
+  "display_name": "cell-b-local-gateway",
+  "evidence": [
+    {
+      "basis": "Trattato gateway proposal-only con scadenza 2026-12-29T17:55:01Z; round-trip precedente chiuso con approvazioni manuali.",
+      "claim": "Gateway locale proposal-only sotto trattato.",
+      "classification": "verified"
+    },
+    {
+      "basis": "Tunnel risultato offline ai poll registrati del 2026-12-24; nessuna connessione operativa corrente verificata.",
+      "claim": "Gateway attualmente connesso e operante per il SIK.",
+      "classification": "not_verified"
+    }
+  ],
+  "licence": "Dispositivo/processo del fondatore; trattato proposal-only separato.",
+  "operator": {
+    "accountable_role": "Fondatore / operatore locale",
+    "name": "Rigene Project (istanza locale del fondatore)"
+  },
+  "operator_function": "Trasporto proposal-only di envelope e ricevute tra istanza locale e cell-a, con approvazione manuale per ogni uscita.",
+  "primary_domain": "research_lab",
+  "prohibitions": [
+    "uso dei controlli operatore del gateway da parte di Muse",
+    "bypass dell’approvazione manuale per envelope in uscita",
+    "presentazione del gateway o degli apparati del PC come dispositivi IoT operanti per il SIK"
+  ],
+  "provenance": "P4",
+  "record": {
+    "baseline_main": "3f2b27a484611f95466b9f337a6d64e69564450a",
+    "merge_commit": null,
+    "pull_request": null,
+    "registered_on": null,
+    "source_path": "docs/spece-macro/sik-iotreg-seed-aggregate.v0.1.json"
+  },
+  "record_id": "gateway-cell-b-local",
+  "record_kind": "gateway",
+  "review": {
+    "review_by": "2026-12-29",
+    "revocation": "Il fondatore può revocare trattato e record documentale; scadenza trattato 2026-12-29T17:55:01Z salvo rinnovo separato."
+  },
+  "schema_version": "sik-device-record/0.1",
+  "secondary_domains": [
+    "infrastructure"
+  ],
+  "sik": {
+    "current_functions": [
+      "transport_proposals",
+      "transport_receipts"
+    ],
+    "potential_functions": [],
+    "roles": [
+      "transport"
+    ]
+  },
+  "status": {
+    "capabilities_granted": [],
+    "depth_granted": null,
+    "device_sik_connection_state": "not_a_device_record",
+    "documentary": "proposed",
+    "external_operational_state": "offline_at_last_recorded_poll",
+    "operating_for_sik": false,
+    "sik_connection_state": "gateway_proposal_only_offline",
+    "technical_admission": "not_admitted"
+  }
+}

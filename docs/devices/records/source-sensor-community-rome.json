@@ -1,0 +1,77 @@
+{
+  "aggregate": {
+    "entries": 0,
+    "freshness": "current_empty_result",
+    "last_checked_at": "2026-12-24T09:51:56+01:00",
+    "last_success_at": "2026-12-24",
+    "proposals": 0
+  },
+  "description": "Sensori di qualità dell'aria elencati dal catalogo; la query corrente non ha restituito entry.",
+  "device_types": [
+    "air_quality_sensor"
+  ],
+  "display_name": "Sensor.Community — query area Roma",
+  "evidence": [
+    {
+      "basis": "Seed aggregato SIK-IOTREG del 2026-12-24 e routine IoT autorizzata su cataloghi dichiarati aperti; nessun contatto diretto con i dispositivi.",
+      "claim": "Fonte catalogo letta in sola lettura e conteggi aggregati registrati.",
+      "classification": "verified"
+    },
+    {
+      "basis": "Nessuna adozione, ammissione gate/ledger, sessione o trattato per i singoli dispositivi catalogati.",
+      "claim": "Singoli dispositivi connessi o operanti per il SIK.",
+      "classification": "not_verified"
+    }
+  ],
+  "licence": "DbCL-1.0 (stated by operator)",
+  "operator": {
+    "accountable_role": "Operatore della fonte catalogo",
+    "name": "Sensor.Community (OK Lab Stuttgart)"
+  },
+  "operator_function": "Pubblicazione di misure ambientali e di qualità dell'aria.",
+  "primary_domain": "smart_city",
+  "prohibitions": [
+    "contatto diretto, scansione, probe o adozione automatica dei dispositivi catalogati",
+    "pubblicazione di candidate ID, endpoint diretti, coordinate precise o dati personali",
+    "presentazione delle entry di catalogo come dispositivi connessi, ammessi o operanti per il SIK"
+  ],
+  "provenance": "P1",
+  "record": {
+    "baseline_main": "3f2b27a484611f95466b9f337a6d64e69564450a",
+    "merge_commit": null,
+    "pull_request": null,
+    "registered_on": null,
+    "source_path": "docs/spece-macro/sik-iotreg-seed-aggregate.v0.1.json"
+  },
+  "record_id": "source-sensor-community-rome",
+  "record_kind": "catalogue_source_aggregate",
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può sospendere o revocare il record documentale; licenza/termini ritirati o scaduti impongono quarantena o revoca della fonte."
+  },
+  "schema_version": "sik-device-record/0.1",
+  "secondary_domains": [
+    "environment"
+  ],
+  "sik": {
+    "current_functions": [
+      "discover_candidates"
+    ],
+    "potential_functions": [
+      "report_environmental_state"
+    ],
+    "roles": [
+      "afferent"
+    ]
+  },
+  "status": {
+    "capabilities_granted": [],
+    "depth_granted": null,
+    "device_sik_connection_state": "catalogued_only",
+    "documentary": "proposed",
+    "external_operational_state": "unknown",
+    "operating_for_sik": false,
+    "sik_connection_state": "source_readonly",
+    "technical_admission": "not_admitted"
+  }
+}
