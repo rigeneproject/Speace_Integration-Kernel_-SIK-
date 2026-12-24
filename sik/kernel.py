@@ -61,6 +61,8 @@ class Kernel:
         self.proposals: List[Dict[str, Any]] = []
         self.tripwires: List[Dict[str, Any]] = []
         self.halted = False
+        self.node_identities: Dict[str, Dict[str, Any]] = {}
+        self.observations: List[Dict[str, Any]] = []
         self.epigenome_guard = epigenome_guard
         # Read-only text for agent guides (profile field, A2); it grants and checks nothing.
         self.project_rules: Tuple[str, ...] = tuple(project_rules)
@@ -107,6 +109,8 @@ class Kernel:
                 "counter": self.belief._counter,
             },
             "project_rules": list(self.project_rules),
+            "node_identities": copy.deepcopy(self.node_identities),
+            "observations": copy.deepcopy(self.observations),
         }
 
     def restore_state(self, state: Dict[str, Any]) -> None:
@@ -166,6 +170,8 @@ class Kernel:
         self.halted = bool(state["halted"])
         self.belief = belief
         self.project_rules = tuple(state["project_rules"])
+        self.node_identities = copy.deepcopy(state.get("node_identities", {}))
+        self.observations = copy.deepcopy(state.get("observations", []))
 
     @classmethod
     def _from_restored(cls, self_record, root_key, policy, ledger, kernel_secret,
@@ -189,6 +195,8 @@ class Kernel:
         k.proposals = []
         k.tripwires = []
         k.halted = False
+        k.node_identities = {}
+        k.observations = []
         k.epigenome_guard = epigenome_guard
         k.project_rules = ()
         k.instance_nonce = instance_nonce
@@ -293,6 +301,12 @@ class Kernel:
                 return "dwell time at current depth not met"
             if node.anomalies_at_depth > 0:
                 return "anomalies at current depth"
+            if node.node_id in self.node_identities and not [
+                    o for o in self.observations
+                    if o["node_id"] == node.node_id
+                    and o["observed_function"] == function.value
+                    and o["valid_until"] >= now]:
+                return "d1+ requires a coherent founder observation (F4-B)"
         if trust < cell.theta:
             return f"trust {trust:.3f} below threshold {cell.theta:.3f}"
         return None
@@ -432,6 +446,71 @@ class Kernel:
         self.belief.approve(delta_id)
 
     # ------------------------------------------------------------------ anomalies, quarantine, revocation
+
+    # ---------------------------------------------------------- F4-B admin
+    def register_identity(self, node_id: str, identity: Dict[str, Any], now: int) -> None:
+        if node_id not in self.registry._nodes:
+            raise SIKError(f"identity for unknown node {node_id}")
+        if node_id in self.node_identities:
+            raise SIKError(f"identity already registered for {node_id}")
+        rec = {"public_key": identity["public_key"], "key_epoch": 0,
+               "valid_until": int(identity["valid_until"])}
+        self._log("node_identity", {"node_id": node_id, "identity": rec}, now)
+        self.node_identities[node_id] = rec
+
+    def observe_function(self, node_id: str, observed: Function,
+                         evidence: Dict[str, Any], now: int,
+                         valid_days: int = 30) -> None:
+        node = self.registry.get(node_id)
+        obs = {"node_id": node_id, "observed_function": observed.value,
+               "evidence": copy.deepcopy(evidence), "observed_at": now,
+               "valid_until": now + valid_days * 86400}
+        self._log("observation_recorded", obs, now)
+        self.observations.append(obs)
+        node.observed_function = observed
+
+    def rotate_node_key(self, node_id: str, new_public_key: str, now: int) -> int:
+        ident = self.node_identities.get(node_id)
+        if ident is None:
+            raise SIKError(f"no identity for {node_id}")
+        epoch = ident["key_epoch"] + 1
+        self._log("node_key_rotated", {"node_id": node_id,
+                  "public_key": new_public_key, "key_epoch": epoch}, now)
+        ident["public_key"] = new_public_key
+        ident["key_epoch"] = epoch
+        return epoch
+
+    def renew_capability(self, node_id: str, now: int,
+                         window_seconds: int = 48 * 3600) -> List[Capability]:
+        node = self.registry.get(node_id)
+        if self.halted or node.status == NodeStatus.REVOKED or node.depth < 0:
+            raise SIKError("renewal requires an admitted, non-revoked node")
+        old = [c for c in self._caps.values() if c.holder == node_id]
+        if not old:
+            raise SIKError("no live capabilities to renew")
+        if min(c.expires for c in old) - now > window_seconds:
+            raise SIKError("renewal outside the advance window")
+        cell = self.policy.cell(node.observed_function or node.claimed_function,
+                                node.depth)
+        new = [self._mint(node, action, node.depth, now) for action in cell.actions]
+        self._log("cap_renew", {"node_id": node_id, "depth": node.depth,
+                  "revoked_cap_ids": [c.cap_id for c in old],
+                  "capabilities": [c.body() for c in new]}, now)
+        for c in old:
+            self._caps.pop(c.cap_id, None)
+            self._revoked_caps.add(c.cap_id)
+        for c in new:
+            self._caps[c.cap_id] = c
+        return new
+
+    def resume_after_halt(self, reason: str, now: int) -> None:
+        if not self.halted:
+            raise SIKError("kernel is not halted")
+        if not reason:
+            raise SIKError("resume requires a reason")
+        self._log("halt_resumed", {"reason": reason}, now)
+        self.halted = False
+
     def record_anomaly(self, node_id: str, reason: str, now: int) -> None:
         node = self.registry.get(node_id)
         self._log("anomaly", {"node_id": node_id, "reason": reason, "anomalies": node.anomalies + 1}, now)

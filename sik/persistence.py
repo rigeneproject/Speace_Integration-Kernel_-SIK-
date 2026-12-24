@@ -240,15 +240,115 @@ def _node_from_record(rec: Dict[str, Any]) -> Node:
     )
 
 
+
+# --------------------------------------------------------------------- F4-C
+CERT_FORMAT = "sik-instance-cert/1"
+CERT_MAX_VALIDITY = 90 * 86400
+_CERT_FIELDS = {"format", "instance_nonce", "public_key", "profile_sha256",
+                "key_epoch", "valid_from", "valid_until", "signature"}
+
+
+def _public_from_private(private_key: bytes) -> bytes:
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    return Ed25519PrivateKey.from_private_bytes(private_key).public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+
+
+def make_instance_cert(founder_private_key: bytes, *, instance_nonce: str,
+                       public_key: bytes, profile_sha256: str, key_epoch: int,
+                       valid_from: int, valid_until: int) -> Dict[str, Any]:
+    """Founder-signed instance key certificate (test keys in F4-C)."""
+    body = {"format": CERT_FORMAT, "instance_nonce": instance_nonce,
+            "public_key": public_key.hex(), "profile_sha256": profile_sha256,
+            "key_epoch": key_epoch, "valid_from": valid_from,
+            "valid_until": valid_until}
+    signed = envelope("instance_cert", instance_nonce, str(key_epoch), body)
+    return {**body, "signature": ed25519_sign(founder_private_key, signed)}
+
+
+def verify_instance_cert(cert: Any, *, founder_public_key: bytes,
+                         instance_nonce: str, profile_sha256: str,
+                         now: int) -> Dict[str, Any]:
+    if not isinstance(cert, dict) or set(cert) != _CERT_FIELDS:
+        raise RestoreError("malformed instance certificate")
+    body = {k: v for k, v in cert.items() if k != "signature"}
+    if body["format"] != CERT_FORMAT or body["instance_nonce"] != instance_nonce             or body["profile_sha256"] != profile_sha256:
+        raise RestoreError("instance certificate binding mismatch")
+    if body["valid_until"] <= body["valid_from"] or             body["valid_until"] - body["valid_from"] > CERT_MAX_VALIDITY:
+        raise RestoreError("instance certificate validity window invalid")
+    if not body["valid_from"] <= now <= body["valid_until"]:
+        raise RestoreError("instance certificate expired or not yet valid")
+    signed = envelope("instance_cert", instance_nonce,
+                      str(body["key_epoch"]), body)
+    if not Ed25519Root(founder_public_key).verify(signed, cert["signature"]):
+        raise RestoreError("instance certificate founder signature invalid")
+    return cert
+
+
+def _cert_path(home: Path, epoch: int) -> Path:
+    return Path(home) / f"instance-cert-{epoch}.json"
+
+
+def _load_certs(home: Path):
+    certs = []
+    for path in sorted(Path(home).glob("instance-cert-*.json")):
+        try:
+            certs.append(json.loads(path.read_text(encoding="utf-8")))
+        except Exception as exc:
+            raise RestoreError(f"malformed certificate file {path.name}") from exc
+    return sorted(certs, key=lambda c: c.get("key_epoch", -1))
+
+
+def _revoked_epochs(home: Path):
+    epochs = set()
+    for path in Path(home).glob("instance-cert-revoked-*.json"):
+        try:
+            epochs.add(int(path.stem.rsplit("-", 1)[1]))
+        except ValueError:
+            raise RestoreError(f"malformed revocation file {path.name}")
+    return epochs
+
+
+def _current_cert(home: Path, *, founder_public_key, instance_nonce,
+                  profile_sha256, now):
+    certs = _load_certs(home)
+    if not certs:
+        return None
+    if founder_public_key is None:
+        raise RestoreError("certified instance requires founder public key")
+    cert = certs[-1]
+    verify_instance_cert(cert, founder_public_key=founder_public_key,
+                         instance_nonce=instance_nonce,
+                         profile_sha256=profile_sha256, now=now)
+    if cert["key_epoch"] in _revoked_epochs(home):
+        raise RestoreError("instance certificate revoked; halted")
+    return cert
+
+
+def store_instance_cert(home: Path, cert: Dict[str, Any]) -> None:
+    _atomic_write(_cert_path(home, cert["key_epoch"]),
+                  json.dumps(cert, sort_keys=True).encode("utf-8"))
+
 def create_instance(home: Path, *, self_record, root_key, policy, kernel_secret: bytes,
                     profile_sha256: str, instance_nonce: str, now: int,
-                    signing_key: bytes, project_rules=()) -> Kernel:
+                    signing_key: bytes, project_rules=(),
+                    instance_cert=None, founder_public_key=None) -> Kernel:
     """Genesis for a test instance home; a second genesis is refused."""
     home = Path(home)
     if (home / "instance.json").exists() or (home / "ledger.jsonl").exists():
         raise RestoreError(f"instance already exists in {home}; genesis refused")
+    if instance_cert is not None:
+        verify_instance_cert(instance_cert,
+                             founder_public_key=founder_public_key,
+                             instance_nonce=instance_nonce,
+                             profile_sha256=profile_sha256, now=now)
+        if _public_from_private(signing_key).hex() != instance_cert["public_key"]:
+            raise RestoreError("signing key is not the certified instance key")
     home.mkdir(parents=True, exist_ok=True)
     os.chmod(home, 0o700)
+    if instance_cert is not None:
+        store_instance_cert(home, instance_cert)
     lock = InstanceLock.acquire(home)
     instance = {
         "system_id": self_record.system_id,
@@ -267,14 +367,21 @@ def create_instance(home: Path, *, self_record, root_key, policy, kernel_secret:
                     instance_nonce=instance_nonce, project_rules=project_rules)
     os.chmod(home / "ledger.jsonl", 0o600)
     snapshot_kernel(home, kernel, profile_sha256=profile_sha256,
-                    created_at=now, signing_key=signing_key)
+                    created_at=now, signing_key=signing_key,
+                    founder_public_key=founder_public_key)
     kernel._instance_lock = lock
     kernel._fencing_token = 1
     return kernel
 
 
 def snapshot_kernel(home: Path, kernel: Kernel, *, profile_sha256: str,
-                    created_at: int, signing_key: bytes) -> SnapshotInfo:
+                    created_at: int, signing_key: bytes,
+                    founder_public_key=None) -> SnapshotInfo:
+    cert = _current_cert(Path(home), founder_public_key=founder_public_key,
+                         instance_nonce=kernel.instance_nonce,
+                         profile_sha256=profile_sha256, now=created_at)
+    if cert is not None and _public_from_private(signing_key).hex() != cert["public_key"]:
+        raise RestoreError("snapshot signing key is not the certified instance key")
     entries = kernel.ledger.entries()
     return write_snapshot(
         home, system_id=kernel.self_record.system_id,
@@ -303,6 +410,9 @@ _KNOWN_KINDS = {
     "belief_store_refused", "belief_delta", "belief_delta_refused",
     "governance_approve", "governance_refused", "ingest", "ingest_refused",
     "perception_write", "proposal", "proposal_refused",
+    "node_identity", "observation_recorded", "node_key_rotated",
+    "cap_renew", "halt_resumed", "instance_key_rotated",
+    "instance_cert_revoked",
 }
 
 
@@ -311,6 +421,12 @@ def _replay(kernel: Kernel, entries) -> None:
     for e in entries:
         kind, p, ts = e["kind"], e["payload"], e["ts"]
         if kind.startswith(Kernel.NOTE_KINDS):
+            continue
+        if kind.startswith("admin_"):
+            # F4-A receipt entry: the effect entry itself replays; the
+            # admin record only attests actor, reason and command hash.
+            if not {"actor", "reason", "command_id", "command_sha256"} <= set(p):
+                raise RestoreError(f"malformed admin entry at seq {e['seq']}")
             continue
         if kind not in _KNOWN_KINDS:
             raise RestoreError(f"unknown ledger kind {kind!r} at seq {e['seq']}")
@@ -377,12 +493,41 @@ def _replay(kernel: Kernel, entries) -> None:
             raise RestoreError(
                 f"entry kind {kind!r} at seq {e['seq']} after snapshot is not "
                 "replayable in F3-C; snapshot after it instead")
+        elif kind == "node_identity":
+            if p["node_id"] not in kernel.registry._nodes:
+                raise RestoreError(f"identity for unknown node at seq {e['seq']}")
+            kernel.node_identities[p["node_id"]] = dict(p["identity"])
+        elif kind == "observation_recorded":
+            node = kernel.registry._nodes.get(p["node_id"])
+            if node is None:
+                raise RestoreError(f"observation for unknown node at seq {e['seq']}")
+            kernel.observations.append(dict(p))
+            node.observed_function = Function(p["observed_function"])
+        elif kind == "node_key_rotated":
+            ident = kernel.node_identities.get(p["node_id"])
+            if ident is None:
+                raise RestoreError(f"rotation without identity at seq {e['seq']}")
+            ident["public_key"] = p["public_key"]
+            ident["key_epoch"] = p["key_epoch"]
+        elif kind == "cap_renew":
+            for cid in p["revoked_cap_ids"]:
+                kernel._caps.pop(cid, None)
+                kernel._revoked_caps.add(cid)
+            for body in p["capabilities"]:
+                kernel._caps[body["cap_id"]] = Capability(
+                    **body, signature=_sign(kernel._secret, body))
+                kernel._cap_counter = max(
+                    kernel._cap_counter, int(body["cap_id"].split("-")[1]))
+        elif kind == "halt_resumed":
+            kernel.halted = False
+        elif kind in ("instance_key_rotated", "instance_cert_revoked"):
+            pass  # certificate files are the state; entry is the record
         # *_refused kinds change no derived state.
 
 
 def open_instance(home: Path, *, self_record, root_key, policy, kernel_secret: bytes,
                   profile_sha256: str, public_key: bytes, now: int,
-                  epigenome_guard=None):
+                  epigenome_guard=None, founder_public_key=None):
     """Restore a test instance; returns (kernel, RestoreReport). Fail-closed."""
     home = Path(home)
     if not (home / "instance.json").exists():
@@ -392,14 +537,16 @@ def open_instance(home: Path, *, self_record, root_key, policy, kernel_secret: b
         return _open_locked(home, lock, self_record=self_record, root_key=root_key,
                             policy=policy, kernel_secret=kernel_secret,
                             profile_sha256=profile_sha256, public_key=public_key,
-                            now=now, epigenome_guard=epigenome_guard)
+                            now=now, epigenome_guard=epigenome_guard,
+                            founder_public_key=founder_public_key)
     except BaseException:
         lock.release()
         raise
 
 
 def _open_locked(home, lock, *, self_record, root_key, policy, kernel_secret,
-                 profile_sha256, public_key, now, epigenome_guard=None):
+                 profile_sha256, public_key, now, epigenome_guard=None,
+                 founder_public_key=None):
     _check_permissions(home, (home / "instance.json",))
     instance = json.loads((home / "instance.json").read_text(encoding="utf-8"))
     expected = {"system_id": self_record.system_id,
@@ -425,10 +572,32 @@ def _open_locked(home, lock, *, self_record, root_key, policy, kernel_secret,
         raise RestoreError(
             f"clock rollback: now {now} is more than {CLOCK_ROLLBACK_TOLERANCE}s "
             f"before last ledger ts {last_ts}")
-    header, state = read_snapshot(
-        home, expected_system_id=self_record.system_id,
-        expected_profile_sha256=profile_sha256,
-        expected_instance_nonce=instance["instance_nonce"], public_key=public_key)
+    cert = _current_cert(home, founder_public_key=founder_public_key,
+                         instance_nonce=instance["instance_nonce"],
+                         profile_sha256=profile_sha256, now=now)
+    candidate_keys = [public_key]
+    if cert is not None:
+        # Historical snapshots verify with their epoch certificate key.
+        candidate_keys = [bytes.fromhex(c["public_key"])
+                          for c in reversed(_load_certs(home))]
+        for c in _load_certs(home):
+            verify_instance_cert(c, founder_public_key=founder_public_key,
+                                 instance_nonce=instance["instance_nonce"],
+                                 profile_sha256=profile_sha256,
+                                 now=min(max(now, c["valid_from"]), c["valid_until"]))
+    header = state = None
+    last_exc = None
+    for key in candidate_keys:
+        try:
+            header, state = read_snapshot(
+                home, expected_system_id=self_record.system_id,
+                expected_profile_sha256=profile_sha256,
+                expected_instance_nonce=instance["instance_nonce"], public_key=key)
+            break
+        except Exception as exc:  # try historical epoch key
+            last_exc = exc
+    if header is None:
+        raise last_exc
     snap_seq = header["ledger_seq"]
     if snap_seq > load_report.head_seq:
         raise RestoreError("snapshot is ahead of the ledger")
