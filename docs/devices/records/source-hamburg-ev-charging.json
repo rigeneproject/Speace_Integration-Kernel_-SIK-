@@ -1,0 +1,80 @@
+{
+  "aggregate": {
+    "entries": 1287,
+    "freshness": "stale_terms_check_failed",
+    "last_checked_at": "2026-12-24T09:51:56+01:00",
+    "last_success_at": "2026-12-21T09:51:35+01:00",
+    "proposals": 10
+  },
+  "description": "Siti di ricarica elencati tramite OGC SensorThings; non singoli veicoli, non contattati e non ammessi.",
+  "device_types": [
+    "ev_charging_site"
+  ],
+  "display_name": "Amburgo — siti pubblici di ricarica EV",
+  "evidence": [
+    {
+      "basis": "Seed aggregato SIK-IOTREG del 2026-12-24 e routine IoT autorizzata su cataloghi dichiarati aperti; nessun contatto diretto con i dispositivi.",
+      "claim": "Fonte catalogo letta in sola lettura e conteggi aggregati registrati.",
+      "classification": "verified"
+    },
+    {
+      "basis": "Nessuna adozione, ammissione gate/ledger, sessione o trattato per i singoli dispositivi catalogati.",
+      "claim": "Singoli dispositivi connessi o operanti per il SIK.",
+      "classification": "not_verified"
+    }
+  ],
+  "licence": "DL-DE-BY-2.0 (stated by operator; attribution required)",
+  "operator": {
+    "accountable_role": "Operatore della fonte catalogo",
+    "name": "Freie und Hansestadt Hamburg (BWAI; Urban Data Platform, LGV)"
+  },
+  "operator_function": "Pubblicazione di siti e punti di ricarica per veicoli elettrici.",
+  "primary_domain": "smart_city",
+  "prohibitions": [
+    "contatto diretto, scansione, probe o adozione automatica dei dispositivi catalogati",
+    "pubblicazione di candidate ID, endpoint diretti, coordinate precise o dati personali",
+    "presentazione delle entry di catalogo come dispositivi connessi, ammessi o operanti per il SIK"
+  ],
+  "provenance": "P1",
+  "record": {
+    "baseline_main": "3f2b27a484611f95466b9f337a6d64e69564450a",
+    "merge_commit": null,
+    "pull_request": null,
+    "registered_on": null,
+    "source_path": "docs/spece-macro/sik-iotreg-seed-aggregate.v0.1.json"
+  },
+  "record_id": "source-hamburg-ev-charging",
+  "record_kind": "catalogue_source_aggregate",
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può sospendere o revocare il record documentale; licenza/termini ritirati o scaduti impongono quarantena o revoca della fonte."
+  },
+  "schema_version": "sik-device-record/0.1",
+  "secondary_domains": [
+    "mobility",
+    "energy_grid",
+    "infrastructure"
+  ],
+  "sik": {
+    "current_functions": [
+      "discover_candidates"
+    ],
+    "potential_functions": [
+      "report_energy_state",
+      "report_infrastructure_state"
+    ],
+    "roles": [
+      "afferent"
+    ]
+  },
+  "status": {
+    "capabilities_granted": [],
+    "depth_granted": null,
+    "device_sik_connection_state": "catalogued_only",
+    "documentary": "proposed",
+    "external_operational_state": "unknown",
+    "operating_for_sik": false,
+    "sik_connection_state": "source_readonly_stale",
+    "technical_admission": "not_admitted"
+  }
+}

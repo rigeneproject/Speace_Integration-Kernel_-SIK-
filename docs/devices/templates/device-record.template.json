@@ -1,0 +1,63 @@
+{
+  "description": "Descrizione pubblica minima; nessun candidate ID, endpoint, coordinata precisa o dato personale.",
+  "device_types": [
+    "environmental_sensor"
+  ],
+  "display_name": "Nome dispositivo o asset",
+  "evidence": [
+    {
+      "basis": "Evidenza disponibile o limite; dichiarare ciò che non è verificato.",
+      "claim": "Capacità o stato dichiarato",
+      "classification": "not_verified"
+    }
+  ],
+  "licence": "Licenza/termini dichiarati dall'operatore, da verificare e snapshotare prima di qualsiasi uso.",
+  "operator": {
+    "accountable_role": "Ruolo responsabile presso l'operatore",
+    "name": "Operatore proprietario o concessionario"
+  },
+  "operator_function": "Funzione svolta per l'operatore.",
+  "primary_domain": "smart_city",
+  "prohibitions": [
+    "contatto diretto, scansione, probe o adozione automatica",
+    "pubblicazione di candidate ID, endpoint diretti, coordinate precise, credenziali o dati personali",
+    "presentazione come connesso, ammesso o operante per il SIK senza gate/ledger e decisione separata"
+  ],
+  "provenance": "P1",
+  "record": {
+    "baseline_main": "0000000000000000000000000000000000000000",
+    "merge_commit": null,
+    "pull_request": null,
+    "registered_on": null,
+    "source_path": "docs/devices/REGISTRATION.md"
+  },
+  "record_id": "device-example-01",
+  "record_kind": "device",
+  "review": {
+    "review_by": null,
+    "revocation": "Chi può sospendere/revocare il record e con quale atto."
+  },
+  "schema_version": "sik-device-record/0.1",
+  "secondary_domains": [
+    "environment"
+  ],
+  "sik": {
+    "current_functions": [],
+    "potential_functions": [
+      "report_environmental_state"
+    ],
+    "roles": [
+      "afferent"
+    ]
+  },
+  "status": {
+    "capabilities_granted": [],
+    "depth_granted": null,
+    "device_sik_connection_state": "not_contacted",
+    "documentary": "proposed",
+    "external_operational_state": "unknown",
+    "operating_for_sik": false,
+    "sik_connection_state": "not_contacted",
+    "technical_admission": "not_admitted"
+  }
+}
