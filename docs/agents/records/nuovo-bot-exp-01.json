@@ -92,19 +92,21 @@
     "merge_commit": "888b18f48935b0f7023f52662206a60e33deb630",
     "path": "docs/spece-macro/sik-nuovo-bot-associative-node-record.md",
     "pull_request": 73,
-    "registered_on": null
+    "registered_on": "2026-12-24"
   },
   "review": {
     "review_by": null,
     "revocation": "Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato"
   },
   "roles": [
-    "candidate"
+    "scout",
+    "auditor",
+    "simulator"
   ],
   "schema_version": "sik-agent-node-record/0.1",
   "status": {
     "agent_handle": null,
-    "documentary": "proposed",
+    "documentary": "mandate_conferred",
     "nauth_stage": "NA0",
     "session": null,
     "technical_admission": "not_admitted",
