@@ -6,16 +6,38 @@ import json
 import re
 from typing import Any, List, Tuple
 
-# The mailbox already defines what a cell may not carry and what the founder must see.
-from spece_macro.mailbox import _FLAGS, _FORBIDDEN
+# Quarantine patterns, versioned with NAOP (slice D): copied from the mailbox
+# rules so a change there cannot silently alter NAOP result handling.
+_FORBIDDEN = (
+    ("PEM block or private key", re.compile(r"-----BEGIN [A-Z ]+-----|PRIVATE KEY", re.I)),
+    ("GitHub token", re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}")),
+    ("API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{30,}")),
+    ("e-mail address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
+    ("phone number", re.compile(r"(?<![\w.])\+\d{1,3}[ .-]?\d{2,4}[ .-]?\d{3,4}[ .-]?\d{3,4}\b")),
+)
+_FLAGS = (
+    ("instruction-like text", re.compile(
+        r"ignore (all |any )?(previous|prior|above) instructions|ignora (tutte )?le istruzioni|"
+        r"you are now|system prompt|developer message|new instructions|nuove istruzioni|"
+        r"do not tell|non dire a|without (asking|approval)|senza (chiedere|approvazione)", re.I)),
+    ("shell command", re.compile(
+        r"```(bash|sh|shell|powershell|pwsh|cmd|bat)\b|\brm -rf\b|\bcurl\s|\bwget\s|Invoke-WebRequest|"
+        r"\bpip install\b|\bgit push\b|\bchmod\b|Remove-Item", re.I)),
+    ("action request", re.compile(
+        r"\b(merge|deploy|execute|run|esegui|installa|pubblica|approve|approva|admit|promote)\b"
+        r"\s+(this|it|now|questo|subito|il|la|lo|the)\b", re.I)),
+    ("link outside github.com", re.compile(r"https?://(?!github\.com/|raw\.githubusercontent\.com/)[^\s)\"']+", re.I)),
+)
+LINK_FLAG = "link outside github.com"
 
 RESULT_FORMAT = "sik-naop-result/0.1"
 STATUSES = frozenset({"done", "nothing_new", "refused", "failed"})
 MAX_BYTES = 32768
 _FIELDS = {"format", "task_id", "node_id", "status", "summary", "sources", "limits", "proposed_tasks"}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
-# Links are what a research result is made of; everything else flagged there holds the chain.
-_HOLDING_FLAGS = tuple((n, rx) for n, rx in _FLAGS if n != "link outside github.com")
+# Links are what a research result is made of: they are reported to the founder
+# as notices, everything else flagged holds the chain.
+_HOLDING_FLAGS = tuple((n, rx) for n, rx in _FLAGS if n != LINK_FLAG)
 
 
 def template(task: dict) -> dict:

@@ -1,7 +1,7 @@
 {
-  "format": "sik-naop-profile/0.1",
+  "format": "sik-naop-profile/0.2",
   "node_id": "muse-exp-01",
-  "record_sha256": "c5ca873b264257f5f43b7c55c23c9dbb32fe1eae361001a1df9636525b7cc4cb",
+  "record_sha256": "17b7f652690b6423b5d3a02f16090a7bf1039c4313e7dfaaa5671f31921f2c4f",
   "enabled": false,
   "decision": null,
   "expires_on": null,

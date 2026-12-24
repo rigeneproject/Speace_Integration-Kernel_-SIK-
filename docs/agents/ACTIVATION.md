@@ -1,6 +1,7 @@
 # SIK-NAOP — Attivazione e operatività dei nodi
 
-Stato: **proposta v0.1, implementata e testata offline, spenta**. Nessun nodo è
+Stato: **v0.2, implementata e testata offline, spenta**. La configurazione
+v0.1 è rifiutata dal caricatore: migrazione esplicita, nessuna conversione silenziosa. Nessun nodo è
 attivato da questo documento o dal suo merge. Le prove usano nodi sintetici.
 
 ## 1. Che cosa fa
@@ -49,9 +50,12 @@ Prompt da impostare nella pianificazione di ciascun nodo:
   È legato allo SHA-256 del record: se il record cambia, il nodo si ferma.
 - `plans/<plan_id>.json`: catena di passi, ciascuno con nodo, funzione, istruzione.
 
-Ogni abilitazione richiede `decision`, il riferimento alla decisione del
-fondatore. Il motore ne verifica la presenza, non l'autenticità: quella dipende
-dalla protezione di `main`.
+Ogni abilitazione richiede `decision`, registrata in `activation/decisions.json`
+con ambito (`switch`, `profile:<node>`, `plan:<plan>`, `networking:<plan>`),
+SHA-256 della configurazione approvata, scadenza entro 30 giorni e approvatore
+tra i `founders`. Modificare un oggetto abilitato invalida la sua decisione e
+la configurazione viene rifiutata. Approvatore e decisioni sono dichiarati,
+non autenticati: l'autenticità dipende dalla protezione di `main`.
 
 | Trigger | Avvio |
 | :--- | :--- |
@@ -59,8 +63,12 @@ dalla protezione di `main`.
 | `schedule` | ogni `every_days` giorni |
 | `registry_change` | quando i record cambiano |
 
-La cooperazione tra nodi è il piano: il fondatore approva la catena una volta e
-il motore avvia ogni passo quando il precedente è valido. Un nodo non comanda un
+La cooperazione tra nodi è il piano, con approvazione per hop di default
+(`approval_mode: per_hop`): solo il primo passo di un run manuale avviato dal
+fondatore parte con l'avvio, ogni altro passo resta `proposed` finché il
+fondatore non lo approva con `approve`. `per_plan` richiede una decisione
+`networking:<plan>` legata all'hash del piano. Finché nessun nodo è ammesso
+tecnicamente, un piano abilitato ha al massimo 3 passi. Un nodo non comanda un
 altro nodo. Può scrivere `proposed_tasks`, che `status` mostra al fondatore.
 
 | Piano | Catena |
@@ -76,15 +84,20 @@ Un compito parte solo se tutto è vero: interruttore acceso, mandato conferito,
 profilo attivo, non scaduto e legato al record corrente, funzione attivata,
 limiti non superati, nodo non in pausa.
 
-- Un nodo non può verificare un proprio risultato ricevuto in ingresso.
-- Un risultato malformato, tardivo, di un altro nodo o con segreti è rifiutato.
+- Un nodo non può verificare un proprio risultato, neppure indirettamente
+  attraverso passi intermedi (grafo degli input transitivo).
+- Un risultato entra solo con provenienza registrata dall'operatore
+  (`provenance`: PR, commit di merge, `merged_at`); la scadenza è giudicata sul
+  merge, non sul tick. Senza provenienza è ignorato e segnalato, senza strike.
+- Un risultato malformato, mergiato tardi, di un altro nodo o con segreti è rifiutato.
 - Un risultato con testo simile a istruzioni si ferma in attesa di `release`.
 - Un risultato valido è ben formato, non necessariamente vero.
 - Il ledger è una catena di hash: se non verifica, nulla parte.
 
 **Regolazione.** Può solo rallentare. Ogni ciclo `nothing_new` raddoppia
-l'intervallo, fino a 8 volte; tre compiti consecutivi falliti o scaduti mettono
-in pausa il nodo fino a `resume`. Non tocca mandati, trust, depth o capability.
+l'intervallo, fino a 8 volte e mai sotto il dichiarato; tre compiti consecutivi
+falliti o scaduti per la stessa funzione mettono in pausa quella funzione fino a
+`resume`. Non tocca mandati, trust, depth o capability, e non è un punteggio.
 
 ## 5. Uso
 
@@ -92,13 +105,17 @@ in pausa il nodo fino a `resume`. Non tocca mandati, trust, depth o capability.
 python scripts/naop.py status
 python scripts/naop.py simulate
 python scripts/naop.py start wake-gptdot --approver <nome>
+python scripts/naop.py approve <task_id> --approver <nome>
+python scripts/naop.py provenance <task_id> --pr N --commit SHA --merged-at ISO --approver <nome>
+python scripts/naop.py stop --approver <nome> [--node <node_id> | --plan <plan_id>]
 python scripts/naop.py tick
 ```
 
 Prima prova reale, con GPTdot:
 
-1. In `switch.json`, nel profilo di GPTdot e in `plans/wake-gptdot.json`
-   impostare `enabled: true` e `decision`; nel profilo anche `expires_on`.
+1. Registrare le decisioni in `decisions.json` e impostare `enabled: true` e
+   `decision` in `switch.json`, nel profilo di GPTdot e in
+   `plans/wake-gptdot.json`; nel profilo anche `expires_on`.
 2. Eseguire `start wake-gptdot`: emette il compito e scrive le inbox.
 3. Portare `activation/run/` su `main` e attendere il risultato.
 4. Eseguire `tick`. Se il risultato è accettato ed è arrivato senza intervento
@@ -107,9 +124,12 @@ Prima prova reale, con GPTdot:
 Per Muse e Nuovo bot serve prima il mandato nel record; poi
 `naop.py pin <node_id>`, che riallinea il profilo e lo lascia disabilitato.
 
-**Arresto.** `enabled: false` nell'interruttore ferma il motore, ma lascia le
-inbox già pubblicate: per ritirarle, eliminare `activation/run/inbox/`.
-Disabilitare un profilo svuota la sua inbox al `tick` seguente.
+**Arresto.** `stop` chiude i run, ritira i task e svuota le inbox, anche a
+interruttore spento; finché lo svuotamento non è su `main`, la vecchia inbox
+pubblicata resta leggibile. Stop non è disabilitazione: un piano schedulato
+dovuto può ripartire al tick seguente. Il primo run schedulato parte solo da
+`start_at` dichiarato o da approvazione più intervallo; la baseline
+`registry_change` si prende a piano abilitato.
 
 ## 6. Limiti
 
@@ -117,14 +137,15 @@ Disabilitare un profilo svuota la sua inbox al `tick` seguente.
   Vale la revisione della PR. L'autenticazione appartiene a SIK-ACHAN.
 - Il troncamento della coda del ledger non è rilevabile dal solo file: serve la
   storia Git.
-- `tick` va eseguito da un solo operatore alla volta. Non è pianificato.
+- `tick` è protetto da lock singolo operatore (`run/.lock`). Non è pianificato.
 - Il repository è pubblico: inbox e risultati lo sono.
 
 ## 7. Decisioni del fondatore
 
-1. Conferire o no il mandato a Muse e a Nuovo bot (oggi `proposed`).
-2. I record vietano il networking tra nodi senza decisione separata: approvare
-   un piano con più nodi vale come tale decisione, limitata a quella catena?
+1. ~~Conferire o no il mandato a Muse e a Nuovo bot~~ — conferiti il
+   2026-12-24 (PR #78/#79); restano NA0, non ammessi tecnicamente.
+2. Networking tra nodi: in v0.2 `per_plan` richiede decisione
+   `networking:<plan>` esplicita; resta da decidere se e quando usarla.
 3. Muse ha tetto d1, mentre il Charter §16 associa l'apertura di una PR a d2.
    Chiarire se Muse può consegnare con PR propria o tramite il fondatore.
 4. Chi esegue `tick`: il fondatore a mano o un processo pianificato.

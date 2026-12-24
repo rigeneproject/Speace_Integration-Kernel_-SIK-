@@ -1,5 +1,5 @@
 {
-  "format": "sik-naop-plan/0.1",
+  "format": "sik-naop-plan/0.2",
   "plan_id": "registry-integrity",
   "title": "Verifica del registro dopo una modifica",
   "enabled": false,
@@ -7,6 +7,7 @@
   "trigger": {
     "type": "registry_change"
   },
+  "approval_mode": "per_hop",
   "steps": [
     {
       "id": "check",
@@ -26,5 +27,7 @@
       ],
       "ttl_days": 3
     }
-  ]
+  ],
+  "max_runs": null,
+  "expires_on": null
 }
