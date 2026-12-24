@@ -1,0 +1,232 @@
+{
+  "authorises": false,
+  "base_sik_main": "2f11996",
+  "empty_coverage": [
+    {
+      "admitted_records": 0,
+      "note": "Nessuna macchina o linea industriale registrata/ammessa.",
+      "primary_domain": "industry"
+    },
+    {
+      "admitted_records": 0,
+      "note": "Nessun robot registrato/ammesso.",
+      "primary_domain": "robotics"
+    },
+    {
+      "admitted_records": 0,
+      "note": "Nessun dispositivo domestico registrato/ammesso.",
+      "primary_domain": "smart_home"
+    },
+    {
+      "admitted_records": 0,
+      "note": "Nessun veicolo o asset logistico registrato/ammesso.",
+      "primary_domain": "logistics"
+    },
+    {
+      "admitted_records": 0,
+      "note": "Nessun sistema di edificio registrato/ammesso.",
+      "primary_domain": "building"
+    }
+  ],
+  "generated_on": "2026-12-24",
+  "perimeter": "Aggregate catalogue sources only; no candidate IDs, direct device endpoints, precise coordinates, personal data, contacts, admissions or actuation.",
+  "records": [
+    {
+      "aggregate": {
+        "entries": 2,
+        "freshness": "current",
+        "last_checked_at": "2026-12-24T09:51:56+01:00",
+        "last_success_at": "2026-12-24",
+        "proposals": 2
+      },
+      "current_sik_functions": [
+        "discover_candidates"
+      ],
+      "current_sik_roles": [
+        "afferent"
+      ],
+      "description": "Nodi sensore ambientali elencati dal catalogo; dispositivi non contattati e non ammessi.",
+      "device_sik_connection_state": "catalogued_only",
+      "device_types": [
+        "environmental_sensor"
+      ],
+      "display_name": "openSenseMap — query area Roma",
+      "external_operational_state": "unknown",
+      "licence": "PDDL-1.0 (stated by operator; verify)",
+      "operating_for_sik": false,
+      "operator": "openSenseMap (reedu GmbH / Univ. Münster)",
+      "operator_function": "Pubblicazione di misure ambientali da senseBox.",
+      "potential_sik_functions": [
+        "report_environmental_state"
+      ],
+      "primary_domain": "smart_city",
+      "provenance": "P1",
+      "record_id": "iotreg-source-opensensemap-rome",
+      "record_kind": "catalogue_source_aggregate",
+      "secondary_domains": [
+        "environment"
+      ],
+      "sik_admission_state": "candidate",
+      "sik_connection_state": "source_readonly"
+    },
+    {
+      "aggregate": {
+        "entries": 0,
+        "freshness": "current_empty_result",
+        "last_checked_at": "2026-12-24T09:51:56+01:00",
+        "last_success_at": "2026-12-24",
+        "proposals": 0
+      },
+      "current_sik_functions": [
+        "discover_candidates"
+      ],
+      "current_sik_roles": [
+        "afferent"
+      ],
+      "description": "Sensori di qualità dell'aria elencati dal catalogo; la query corrente non ha restituito entry.",
+      "device_sik_connection_state": "catalogued_only",
+      "device_types": [
+        "air_quality_sensor"
+      ],
+      "display_name": "Sensor.Community — query area Roma",
+      "external_operational_state": "unknown",
+      "licence": "DbCL-1.0 (stated by operator)",
+      "operating_for_sik": false,
+      "operator": "Sensor.Community (OK Lab Stuttgart)",
+      "operator_function": "Pubblicazione di misure ambientali e di qualità dell'aria.",
+      "potential_sik_functions": [
+        "report_environmental_state"
+      ],
+      "primary_domain": "smart_city",
+      "provenance": "P1",
+      "record_id": "iotreg-source-sensor-community-rome",
+      "record_kind": "catalogue_source_aggregate",
+      "secondary_domains": [
+        "environment"
+      ],
+      "sik_admission_state": "candidate",
+      "sik_connection_state": "source_readonly"
+    },
+    {
+      "aggregate": {
+        "entries": 1287,
+        "freshness": "stale_terms_check_failed",
+        "last_checked_at": "2026-12-24T09:51:56+01:00",
+        "last_success_at": "2026-12-21T09:51:35+01:00",
+        "proposals": 10
+      },
+      "current_sik_functions": [
+        "discover_candidates"
+      ],
+      "current_sik_roles": [
+        "afferent"
+      ],
+      "description": "Siti di ricarica elencati tramite OGC SensorThings; non singoli veicoli, non contattati e non ammessi.",
+      "device_sik_connection_state": "catalogued_only",
+      "device_types": [
+        "ev_charging_site"
+      ],
+      "display_name": "Amburgo — siti pubblici di ricarica EV",
+      "external_operational_state": "unknown",
+      "licence": "DL-DE-BY-2.0 (stated by operator; attribution required)",
+      "operating_for_sik": false,
+      "operator": "Freie und Hansestadt Hamburg (BWAI; Urban Data Platform, LGV)",
+      "operator_function": "Pubblicazione di siti e punti di ricarica per veicoli elettrici.",
+      "potential_sik_functions": [
+        "report_energy_state",
+        "report_infrastructure_state"
+      ],
+      "primary_domain": "smart_city",
+      "provenance": "P1",
+      "record_id": "iotreg-source-hamburg-ev-charging",
+      "record_kind": "catalogue_source_aggregate",
+      "secondary_domains": [
+        "mobility",
+        "energy_grid",
+        "infrastructure"
+      ],
+      "sik_admission_state": "candidate",
+      "sik_connection_state": "source_readonly_stale"
+    },
+    {
+      "aggregate": {
+        "entries": 529,
+        "freshness": "current",
+        "last_checked_at": "2026-12-24T09:51:56+01:00",
+        "last_success_at": "2026-12-24",
+        "proposals": 10
+      },
+      "current_sik_functions": [
+        "discover_candidates"
+      ],
+      "current_sik_roles": [
+        "afferent"
+      ],
+      "description": "Stazioni meteorologiche stradali in raccolta secondo l'operatore; telecamere escluse, dispositivi non contattati e non ammessi.",
+      "device_sik_connection_state": "catalogued_only",
+      "device_types": [
+        "road_weather_station"
+      ],
+      "display_name": "Fintraffic Digitraffic — stazioni meteo stradali",
+      "external_operational_state": "gathering_for_listed_stations",
+      "licence": "CC-BY-4.0 (stated by operator; attribution required)",
+      "operating_for_sik": false,
+      "operator": "Fintraffic (Digitraffic)",
+      "operator_function": "Misura e pubblicazione di condizioni meteorologiche stradali.",
+      "potential_sik_functions": [
+        "report_environmental_state",
+        "report_infrastructure_state"
+      ],
+      "primary_domain": "infrastructure",
+      "provenance": "P1",
+      "record_id": "iotreg-source-fintraffic-road-weather",
+      "record_kind": "catalogue_source_aggregate",
+      "secondary_domains": [
+        "mobility",
+        "environment",
+        "smart_city"
+      ],
+      "sik_admission_state": "candidate",
+      "sik_connection_state": "source_readonly"
+    }
+  ],
+  "related_infrastructure": [
+    {
+      "current_sik_functions": [
+        "transport_proposals",
+        "transport_receipts"
+      ],
+      "current_sik_roles": [
+        "transport"
+      ],
+      "description": "Processo locale proposal-only sul PC del fondatore; non è un dispositivo IoT e non rende operanti dispositivi collegati al PC.",
+      "device_types": [
+        "gateway"
+      ],
+      "display_name": "cell-b-local-gateway",
+      "external_operational_state": "offline_at_last_recorded_poll",
+      "last_recorded_poll": "2026-12-24T05:31:00+01:00",
+      "operating_for_sik": false,
+      "primary_domain": "research_lab",
+      "record_id": "iotreg-related-cell-b-local-gateway",
+      "record_kind": "gateway",
+      "secondary_domains": [
+        "infrastructure"
+      ],
+      "sik_admission_state": "not_a_device_record",
+      "sik_connection_state": "gateway_proposal_only_offline",
+      "treaty_expires_at": "2026-12-29T17:55:01Z"
+    }
+  ],
+  "schema": "sik-iotreg/0.1-proposal",
+  "status": "proposed_not_adopted",
+  "summary": {
+    "actuator_records_admitted": 0,
+    "admitted_operating_devices_for_sik": 0,
+    "catalogue_sources_readonly": 4,
+    "connected_readonly_devices_for_sik": 0,
+    "industrial_machine_records_admitted": 0,
+    "robot_records_admitted": 0,
+    "vehicle_records_admitted": 0
+  }
+}
