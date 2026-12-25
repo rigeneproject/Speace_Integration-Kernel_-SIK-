@@ -1,0 +1,21 @@
+{
+  "format": "sik-naop-profile/0.2",
+  "node_id": "local-swarm-exp-01",
+  "record_sha256": "e2d1ebfe2c30b63efc52b9c910a5a587eb44c2b04c2faa73482dde0a6f703253",
+  "enabled": false,
+  "decision": null,
+  "expires_on": null,
+  "functions": [
+    "sik-readonly-reading",
+    "documentary-proposals",
+    "local-offline-experimentation",
+    "verification-audit"
+  ],
+  "max_tasks_per_day": 2,
+  "max_open_tasks": 1,
+  "wake": {
+    "mechanism": "human_relay",
+    "verified": false,
+    "evidence": null
+  }
+}
