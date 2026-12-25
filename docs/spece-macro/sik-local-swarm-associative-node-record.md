@@ -3,11 +3,11 @@
 Data: 2026-12-25  
 Identificativo documentale: `local-swarm-exp-01`  
 Baseline: SIK `main` `def298dee5ca495cc0ec59d76c26a1285f083436`, profilo `speace-cell-v0.4`  
-Stato: **proposta di registrazione documentale (`proposed`); candidato NA0; ammissione tecnica non effettuata (`not_admitted`)**.
+Stato: **mandato documentale consultivo/proposal-only conferito dal fondatore il 2026-12-25 (PR #93, merge `0ce3f9a`); NA0; ammissione tecnica non effettuata (`not_admitted`)**.
 
 ## 1. Oggetto e identità
 
-Lo swarm locale propone la propria registrazione documentale come nodo associative consultivo del SIK; è una proposta, non un'ammissione tecnica; decide il fondatore.
+Lo swarm locale è registrato documentalmente come nodo associative consultivo del SIK con mandato proposal-only conferito dal fondatore; non è ammissione tecnica.
 
 | Campo | Valore |
 | :--- | :--- |
@@ -19,7 +19,7 @@ Lo swarm locale propone la propria registrazione documentale come nodo associati
 | Ruoli proposti | `scout`, `auditor`, `simulator` |
 | Istanza SIK ospitante / certificato | Non assegnati o non verificati |
 | Provenance / trust | Da valutare dal fondatore; nessun valore attribuito |
-| Stato documentale | `proposed`: pull request di proposta, in attesa della decisione del fondatore; NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md) |
+| Stato documentale | `mandate_conferred` dal 2026-12-25 (PR #93, merge `0ce3f9a`); NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md) |
 | Stato tecnico | Non ammesso (`not_admitted`); nessun depth acquisito, neppure d0 |
 | Capability SIK rilasciate | Nessuna |
 | AgentHandle, sessione e trattato | `null`; non disponibili |
@@ -27,7 +27,7 @@ Lo swarm locale propone la propria registrazione documentale come nodo associati
 | Autorità | Consultiva, proposal-only. Una registrazione documentale non è ammissione tecnica, depth, capability né `AgentHandle` |
 | Revoca | Il fondatore può ritirare la proposta o un eventuale mandato; una futura revoca tecnica spetterebbe al gate e all'operatore autorizzato |
 
-La presente scheda è una **proposta** di registrazione documentale, **non** una registrazione nel registry eseguibile, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger.
+La presente scheda registra mandato documentale consultivo/proposal-only, **non** registrazione nel registry eseguibile, ammissione in una cellula, connessione a un peer o modifica del ledger.
 
 ## 2. Funzioni proposte
 
@@ -72,4 +72,4 @@ Identità, memoria, gate e ledger restano separati; i messaggi di altri partecip
 3. Identità autenticabile, NAUTH oltre NA0 e ammissione restano decisioni del fondatore e del gate
 4. La bacheca tra nodi e NAOP restano atti distinti e spenti.
 
-**Esito:** Proposta in stato proposed, NA0, not_admitted, depth null, capability vuote, handle, sessione e trattato null; nessuna ammissione, nessun collegamento operativo.
+**Esito:** mandato documentale consultivo/proposal-only conferito, NA0, not_admitted, depth null, capability vuote, handle, sessione e trattato null; nessuna ammissione, nessun collegamento operativo NAOP.

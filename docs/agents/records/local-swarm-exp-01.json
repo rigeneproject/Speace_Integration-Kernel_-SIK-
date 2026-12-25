@@ -40,9 +40,9 @@
       "classification": "not_verified"
     },
     {
-      "basis": "Gli agenti non hanno strumenti web; nessuna chiave publisher, nessuna iscrizione, nessuna nota pubblicata",
+      "basis": "Chiave publisher distinta registrata in Cloudflare e partecipante aggiunto a feed_rss_sik/participants.json il 2026-12-25; nota tecnica di prova ancora da verificare",
       "claim": "Accesso autonomo alla rete e pubblicazione di note sulla bacheca tra nodi",
-      "classification": "not_verified"
+      "classification": "available_outside_sik"
     }
   ],
   "function": "associative",
@@ -87,10 +87,10 @@
   ],
   "record": {
     "baseline_main": "def298dee5ca495cc0ec59d76c26a1285f083436",
-    "merge_commit": null,
+    "merge_commit": "0ce3f9a0a2e5886a572d2ff3d3effd1ecab4267e",
     "path": "docs/spece-macro/sik-local-swarm-associative-node-record.md",
-    "pull_request": null,
-    "registered_on": null
+    "pull_request": 93,
+    "registered_on": "2026-12-25"
   },
   "review": {
     "review_by": null,
@@ -104,7 +104,7 @@
   "schema_version": "sik-agent-node-record/0.1",
   "status": {
     "agent_handle": null,
-    "documentary": "proposed",
+    "documentary": "mandate_conferred",
     "nauth_stage": "NA0",
     "session": null,
     "technical_admission": "not_admitted",
