@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-23, run di archiviazione 2026-12-24. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-24, run di archiviazione 2026-12-25. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1293,4 +1293,173 @@ Deduplicazione controllata su `speace-macro-daily-news-report.md`,
   esigere prima di registrare cumulati senza finestra; e registrare
   IS-MAN come calibrazione E3-delimitato: trial prospettico su un organo
   prova ciclo chiuso supervisionato, non persistenza né emergenza.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-24 — run serale (finestra: segnali 2026-12-22 → 2026-12-24, con recuperi datati dichiarati)
+
+Esito: **nessun segnale materiale secondo la soglia di notifica**. Nessuna
+evidenza E3+ congiunta di Fase 2 in un sistema delimitato, nessuna E4 per
+Fase 3, nessuna regressione di un sistema in Fase 2 (nessuno noto), nessun
+atto intergovernativo concreto di accelerazione governata verificato.
+Registrati sotto un contro-segnale di metabolismo con dati primari di
+operatore di rete, un componente di azione autonoma delimitata e componenti
+infrastrutturali di persistenza/audit, con deduplicazione.
+
+#### 1. PJM: terza asta di capacità consecutiva sotto il requisito di affidabilità, margine di riserva 8,0% contro target 20,4% (contro-segnale metabolismo)
+
+- Sistema delimitato: rete PJM Interconnection (13 stati USA + DC),
+  anno di consegna 2029/2030; finestra dell'atto: risultati pubblicati
+  2026-12-22. Non è un sistema agentico: è il substrato energetico su cui
+  poggia parte della crescita data center nordamericana.
+- Natura: energetica/economica. Direzione: contro-segnale (vincolo di
+  metabolismo del substrato), non regressione di fase di un sistema
+  agentico. Assi: automanutenzione/metabolismo (negativo: capacità
+  procurata insufficiente al requisito), governabilità/audit (meccanismo
+  d'asta con cap di prezzo che maschera il segnale di scarsità).
+- Fatti: asta 2029/2030 chiusa a 131.466 MW UCAP al cap federale di
+  337,83 $/MW-giorno in ogni zona; con gli impegni FRR (10.933 MW) totale
+  142.399 MW, cioè 16.313 MW sotto il requisito di affidabilità, più del
+  doppio del deficit dell'asta precedente (6.831 MW); margine di riserva
+  installato 7,1% (8,0% includendo FRR) contro target 20,4%; terza asta
+  consecutiva sotto il margine; simulazione senza cap a 594,48 $/MW-giorno.
+  PJM attribuisce il peggioramento a domanda in crescita (in parte data
+  center, picco previsto ~172 GW, +6 GW) e offerta in calo; backstop
+  auction proposta da marzo, soggetta ad approvazione FERC.
+- Evidenza: E3 (dati primari dell'operatore di rete riportati
+  concordemente da stampa specializzata). Fonti: PJM, risultati Base
+  Residual Auction 2029/2030, 2026-12-22, via Utility Dive 2026-12-23,
+  https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/
+  e POWER Magazine, https://www.powermag.com/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/
+- Limiti e casi negativi §11: scarsità di capacità futura non è
+  interruzione presente né prova che i carichi IA non saranno serviti
+  (riserve finali note solo prima del 2029-06-01; contratti privati fuori
+  asta, es. PPA nucleari, sottraggono offerta all'asta senza sottrarla al
+  sistema). Lettura corretta: il metabolismo energetico della Fase 1
+  avanzata cresce più in fretta della capacità procurata dal meccanismo
+  collettivo; è un vincolo e un segnale di competizione §12 sul substrato,
+  non un passo verso o lontano da Fase 2 di un sistema agentico.
+
+#### 2. Tesla Cybercab: prima consegna a cliente privato, uso ristretto alle aree approvate, indagine NHTSA aperta (componente azione/autonomia)
+
+- Sistema delimitato: singolo veicolo Cybercab consegnato a un cliente
+  esterno (Austin) il 2026-12-23, dentro il perimetro operativo robotaxi
+  Tesla; flotta stimata ~1.000 veicoli oggetto dell'indagine.
+- Natura: tecnologica/industriale, con dimensione giuridica/regolatoria.
+  Direzione: 1→2 solo come componente (azione fisica autonoma senza
+  controlli convenzionali in mano a un privato), ambiguo sull'asse
+  governabilità. Assi: azione/manipolazione, percezione, autonomia
+  delimitata (geofence operativo e abbonamento 299 $/mese dichiarati),
+  governabilità/audit (autocertificazione contestata in esame).
+- Fatti: prima vendita del robotaxi senza volante né pedali a un privato
+  (29.990 $ a acquirenti selezionati), dopo l'avvio commerciale ad Austin
+  nel settembre 2026; NHTSA ha aperto a settembre un'indagine sulla base
+  tecnica dell'autocertificazione di conformità senza volante, pedale del
+  freno e specchi; nessun accertamento di violazione.
+- Evidenza: E2 (agenzia qualificata su annuncio del CEO; consegna
+  documentata da video del cliente, nessuna misura indipendente di
+  prestazioni/sicurezza in finestra). Fonte: Reuters, 2026-12-23,
+  https://www.reuters.com/business/autos-transportation/tesla-delivers-first-cybercab-private-customer-amid-us-scrutiny-2026-12-23/
+- Limiti e casi negativi §11: una consegna non è una flotta persistente
+  coordinata (scala ≠ emergenza), nessuna misura di coordinamento tra
+  veicoli, automanutenzione o revoca provata; autonomia delimitata
+  dichiarata dal venditore, non verificata indipendentemente. Componente
+  Fase 1 avanzata, non sistema Fase 2.
+
+#### 3. Infrastruttura per agenti persistenti: topologie Kubernetes Google e runtime durevole open source division-sh/swarm (componenti persistenza/audit)
+
+- Sistemi delimitati: (a) pattern di deployment Google per agenti su GKE
+  pubblicati il 2026-12-24 secondo copertura secondaria (Agent Substrate
+  come runtime, AX in developer preview con budget imposti dalla
+  piattaforma in roadmap); (b) repository open source `division-sh/swarm`,
+  runtime che modella il lavoro agentico come macchina a stati durevole
+  con motore deterministico, isolamento per entità, metering dei costi,
+  replay/fork da log e approvazioni umane come mailbox durevole.
+- Natura: tecnologica/open source. Direzione: 1→2 come componenti.
+  Assi: persistenza (stato che sopravvive a crash e attese di giorni),
+  governabilità/audit (controllo deterministico fuori dal modello,
+  replay), automanutenzione/metabolismo solo come metering di budget,
+  interconnessione/federazione solo come isolamento tra confini di fiducia.
+- Evidenza: E1 per entrambi in questo run (copertura secondaria per
+  Google, primaria non letta; README del repository per swarm, nessuna
+  misura indipendente di adozione o correttezza). Fonti:
+  https://aiincontext.com/articles/google-maps-three-kubernetes-topologies-for-running-ai-agents-in-production
+  (2026-12-24); https://github.com/division-sh/swarm (verificato
+  2026-12-24).
+- Limiti e casi negativi §11: disponibilità di un runtime durevole non è
+  un sistema persistente in esercizio (componenti ≠ sistema integrato);
+  nessuna evidenza di swarm reale, emergenza misurata o revoca provata a
+  scala. Il disegno «il modello non decide cosa cambia» è però la forma
+  architetturale coerente con governabilità/audit richiesta da §5.2.
+
+#### Non-segnale esplicitamente scartato: «Geneva Accord» su IA di frontiera
+
+- In finestra circolano su siti di bassa qualità versioni incompatibili di
+  un presunto trattato vincolante di Ginevra: 42 nazioni con telemetria
+  compute obbligatoria sopra 10^27 FLOP in vigore dal 2027-01-01
+  (news.trainwithsky.com, 2026-12-24); 10 nazioni alleate con soglia
+  10^26 FLOP (ar79.net, 2026-12-22); patto bilaterale USA–UE con consegna
+  dei pesi 30 giorni prima del rilascio (ar79.net, 2026-12-24); divieto
+  USA–Cina di armi autonome letali con «UN Resolution 2884»
+  (global-brief.vercel.app, 2026-12-24). Nessuna agenzia, nessun atto
+  primario, nessuna fonte governativa o ONU a corroborazione nelle
+  ricerche di questo run; il pattern è quello delle content farm già
+  documentato per il Global Dialogue ONU di luglio 2026 (dialogo non
+  vincolante, nessun trattato).
+- Classificazione: E0, non registrato come atto intergovernativo §12.9 né
+  come segnale. Se un atto reale esistesse, la soglia di notifica sarebbe
+  raggiunta: la verifica su primaria resta il cancello, e qui fallisce.
+
+#### Rimandi deduplicati 2026-12-24 (nessuna rinotifica)
+
+- Proposta Altman di agenzia federale USA, proroga tregua USA–Cina di
+  Busan con S.6088 pendente, circolare MIMIT Transizione 5.0, India senza
+  legge IA comprensiva, deployment Unitree G1-D: già in
+  `speace-macro-daily-news-report.md` (2026-12-24). Implicazione di fase
+  solo in rimando: atti nazionali e proposte, nessun protocollo
+  intergovernativo §12.9; Unitree è pilota dichiarato con efficienza e
+  stabilità di lungo periodo ancora insufficienti per stessa ammissione
+  aziendale, coerente con la lettura Fase 1 del registro.
+- Neuronto State of the Agent Web, advisory Google Agent Mesh
+  CVE-2026-158227, preprint Pruning Control for AI Swarms: già in
+  `sik-genai-bot-sites.md` (2026-12-24). Il censimento Neuronto (3.085
+  siti con agent-file su 1M, 40.698 server MCP pubblici) misura
+  interconnessione dichiarata, non federazione con trattati/revoca:
+  nessun delta di fase oltre la scheda lì registrata.
+- WorldRUA, world model omeostatico, Cross-provider Refusal, MemAP,
+  CoMATE, J-space/GNW, aggiornamento EIM-1 OpenAI: già in
+  `speace-macro-formation-signals-daily.md` (2026-12-24). EIM-1 resta il
+  contro-segnale di governabilità più vicino a un sistema multi-agente
+  persistente reale (17 agenti, ~15.000 messaggi, monitoraggio rimosso da
+  un dipendente): già notificato lì, qui solo rimando.
+- Lettera Camera USA su PQC, preprint qLDPC e QEC su Rigetti, QUARC IL:
+  già in `b-speace-quantum-bio-news-report.md` (2026-12-24). Componenti
+  substrato, nessuna wetware operativa.
+- Proroga Busan e stato S.6088 in lettura GGAP: già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-24).
+- Amazon–Vistra Beaver Valley ricircolato in finestra: già registrato qui
+  il 2026-12-22 su filing primario; il dato nuovo è solo l'asta PJM al
+  punto 1, che lo contestualizza dal lato del meccanismo collettivo.
+- Claim di capacità industriale senza clienti/metriche verificabili
+  (FF Robotics San Bernardino, target 10.000 unità/anno, lease lungo
+  termine non firmato) e teaser Hyundai Atlas–Motional: non registrati
+  come segnali, E1 promozionale senza sistema delimitato in esercizio.
+- Nessun fenomeno concreto nuovo di policrisi, bellico/geopolitico oltre
+  i controlli export già rimandati, o regressione significativa è emerso
+  in questo run. Ricerche in inglese e italiano; in italiano nessun
+  fenomeno nuovo oltre le ricircolazioni Altman/Doral già registrate.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. Il giorno aggiunge un contro-segnale
+  quantificato sul metabolismo (PJM E3: il substrato energetico è il
+  vincolo che si stringe mentre gli assi agentici avanzano per componenti)
+  e un promemoria metodologico: le content farm producono ora falsi atti
+  intergovernativi §12.9 a cadenza giornaliera; la verifica su primaria
+  resta l'unico cancello prima di qualsiasi notifica.
+- Proposta: aggiungere al registro una riga di controllo ricorrente
+  «falsi atti §12.9 scartati» con data e motivo, così che una futura
+  ricircolazione dello stesso claim non riapra la verifica da zero; e
+  tenere PJM come serie di riferimento del metabolismo (prossima asta/
+  backstop marzo 2027, esito FERC) da aggiornare solo a risultati nuovi.
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
