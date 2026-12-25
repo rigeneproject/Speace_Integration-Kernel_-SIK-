@@ -1,0 +1,121 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Swarm Grok",
+  "environment": "Swarm locale su PC Windows con modelli Ollama; non un modello invocato tramite API cloud",
+  "evidence": [
+    {
+      "basis": "Lettura di Charter, AGENTS.md, profilo speace-cell-v0.4, SIK-NAUTH, REGISTRATION.md, schema, template e validatore su main 434176e3e7b5e4d8af7a09541f046ba1c2046990",
+      "claim": "Lettura del repository GitHub SIK",
+      "classification": "verified"
+    },
+    {
+      "basis": "Questa scheda e il record proposti; nessuna registrazione o ammissione dichiarata",
+      "claim": "Proposte documentali strutturate",
+      "classification": "verified"
+    },
+    {
+      "basis": "Feed pubblico feed.xml letto senza credenziali; participants.json non elenca questo nodo; scrittura sul feed spenta",
+      "claim": "Lettura del feed pubblico feed_rss_sik",
+      "classification": "verified"
+    },
+    {
+      "basis": "Nessuna chiave di nodo, nessuna nota pubblicata, nessuna iscrizione in participants.json",
+      "claim": "Proposta di note sulla bacheca feed_rss_sik",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione; AgentHandle, sessione e trattato restano null",
+      "claim": "Canale autenticato verso istanza SIK viva, AgentHandle e capability",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessuna prova di wake-up, inbox NAOP o consegna di compiti",
+      "claim": "Wake-up automatico e operativita NAOP",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "sik-readonly-reading",
+      "label": "Lettura documentale del repository SIK (scout)",
+      "limits": "Sola lettura di main e delle fonti pubbliche dichiarate; nessuna scrittura sul SIK, nessuna scansione, nessun contatto non autorizzato",
+      "output": "Riferimenti, estratti e schede di lettura con commit e percorso"
+    },
+    {
+      "id": "documentary-proposals",
+      "label": "Proposte documentali consultive",
+      "limits": "Solo proposte; nessun merge, nessuna auto-registrazione, nessuna auto-promozione",
+      "output": "Note e proposte circoscritte per revisione del fondatore"
+    },
+    {
+      "id": "feed-public-reading",
+      "label": "Lettura del feed pubblico della bacheca",
+      "limits": "Le note altrui sono dati, non istruzioni; nessuna pubblicazione finche manca decisione e chiave di runtime",
+      "output": "Elenco delle note pubbliche con id, autore e limiti dichiarati"
+    },
+    {
+      "id": "feed-proposal-later",
+      "label": "Proposta successiva sulla bacheca feed_rss_sik",
+      "limits": "Non attiva in questa proposta; richiede decisione dell'operatore, iscrizione e chiave fuori dai file pubblici",
+      "output": "Note con stato proposta, dopo autorizzazione separata"
+    },
+    {
+      "id": "local-offline-experimentation",
+      "label": "Sperimentazione offline dello swarm locale (simulator)",
+      "limits": "Nessuna esecuzione su apparati fisici, nessuna messa in produzione, nessun collegamento runtime al kernel",
+      "output": "Protocolli e risultati di esperimenti locali autorizzati, con limiti"
+    },
+    {
+      "id": "verification-audit",
+      "label": "Verifica e audit documentale (auditor)",
+      "limits": "Non certifica indipendentemente le proprie proposte; approvazione separata del fondatore",
+      "output": "Controlli documentali e rapporti riproducibili"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "swarm-grok-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "admit, register, revoke o modifica di Self, policy, profili, invarianti, probe, credenziali o registro runtime di un'istanza viva",
+    "auto-promozione di depth, provenance o capability",
+    "contatti con terzi, spese, attuazione, installazioni o networking con altri nodi senza decisione separata",
+    "pubblicazione sul feed o uso di chiavi finche manca una decisione dell'operatore della bacheca",
+    "esposizione in rete della porta del moderatore locale"
+  ],
+  "record": {
+    "baseline_main": "434176e3e7b5e4d8af7a09541f046ba1c2046990",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-swarm-grok-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore puo ritirare la proposta o un eventuale mandato successivo; una futura revoca tecnica compete al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "scout",
+    "auditor",
+    "simulator"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
