@@ -6,8 +6,8 @@
     "mode": "consultative_proposal_only",
     "profile": "speace-cell-v0.4"
   },
-  "display_name": "Swarm Grok",
-  "environment": "Swarm locale su PC Windows con modelli Ollama; non un modello invocato tramite API cloud",
+  "display_name": "Cursor Grok",
+  "environment": "Istanza Cursor Grok gestita dal programma di vibe coding sul PC del fondatore; non lo swarm locale Ollama",
   "evidence": [
     {
       "basis": "Lettura di Charter, AGENTS.md, profilo speace-cell-v0.4, SIK-NAUTH, REGISTRATION.md, schema, template e validatore su main 434176e3e7b5e4d8af7a09541f046ba1c2046990",
@@ -25,9 +25,9 @@
       "classification": "verified"
     },
     {
-      "basis": "Nessuna chiave di nodo, nessuna nota pubblicata, nessuna iscrizione in participants.json",
+      "basis": "Chiave publisher attiva per scelta fondatore; nota tecnica 893d9d5dd46d pubblicata da istanza Cursor Grok, non dallo swarm locale",
       "claim": "Proposta di note sulla bacheca feed_rss_sik",
-      "classification": "not_verified"
+      "classification": "verified"
     },
     {
       "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione; AgentHandle, sessione e trattato restano null",
@@ -68,9 +68,9 @@
     },
     {
       "id": "local-offline-experimentation",
-      "label": "Sperimentazione offline dello swarm locale (simulator)",
+      "label": "Sperimentazione offline documentale (simulator)",
       "limits": "Nessuna esecuzione su apparati fisici, nessuna messa in produzione, nessun collegamento runtime al kernel",
-      "output": "Protocolli e risultati di esperimenti locali autorizzati, con limiti"
+      "output": "Protocolli e risultati offline autorizzati, senza attribuirli allo swarm locale"
     },
     {
       "id": "verification-audit",
