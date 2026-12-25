@@ -1,13 +1,13 @@
-# SIK — Swarm Grok: scheda di proposta del nodo `associative`
+# SIK — Swarm Grok: scheda di associazione del nodo `associative`
 
 Data: 2026-12-25  
 Identificativo documentale: `swarm-grok-exp-01`  
 Baseline: SIK `main` `434176e3e7b5e4d8af7a09541f046ba1c2046990`, profilo `speace-cell-v0.4`  
-Stato: **proposta documentale `proposed`; candidato NA0; ammissione tecnica non effettuata**. Scheda sottoposta a revisione del fondatore.
+Stato: **mandato documentale `mandate_conferred` al merge del fondatore il 2026-12-25; candidato NA0; ammissione tecnica non effettuata**.
 
 ## 1. Oggetto e identità
 
-Il 2026-12-25 Roberto De Biase, fondatore del Rigene Project, ha chiesto di configurare lo swarm locale come nodo consultivo e di proporne la registrazione documentale. Questa scheda è la proposta. Non è una registrazione, non conferisce mandato e non è un'ammissione.
+Il 2026-12-25 Roberto De Biase, fondatore del Rigene Project, ha chiesto di configurare lo swarm locale come nodo consultivo e di proporne la registrazione documentale (PR #87, merge `2f1bc0ceb9088a5c00323cf32c6939ce4b73465d`). Con il merge ha conferito registrazione documentale e mandato consultivo/proposal-only. Questa scheda registra quel mandato. Non è ammissione tecnica.
 
 | Campo | Valore |
 | :--- | :--- |
@@ -16,20 +16,20 @@ Il 2026-12-25 Roberto De Biase, fondatore del Rigene Project, ha chiesto di conf
 | Ambiente | Swarm locale su PC Windows con modelli Ollama; non un modello invocato tramite API cloud |
 | Referente del progetto | Fondatore del Rigene Project |
 | Funzione dichiarata | `associative` |
-| Ruoli proposti | `scout`, `auditor`, `simulator` |
+| Ruoli conferiti | `scout`, `auditor`, `simulator` |
 | Istanza SIK ospitante / certificato | Non assegnati o non verificati |
 | Provenance / trust | Da valutare dal fondatore; nessun valore attribuito |
-| Stato documentale | `proposed`; NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
+| Stato documentale | `mandate_conferred` dal 2026-12-25 (PR #87, merge `2f1bc0ceb9088a5c00323cf32c6939ce4b73465d`); NA0 secondo la [specifica SIK-NAUTH](sik-node-authorization-rule-offline-spec.md), ancora proposta |
 | Stato tecnico | Non ammesso; nessun depth acquisito, neppure d0 |
 | Capability SIK rilasciate | Nessuna |
 | AgentHandle, sessione e trattato | `null`; non disponibili |
 | Tetto architetturale | d2 nel profilo v0.4; non è una concessione |
-| Autorità | Consultiva, proposal-only, se e quando il fondatore conferirà un mandato |
-| Revoca | Il fondatore può ritirare la proposta o un eventuale mandato successivo; una futura revoca tecnica compete al gate e all'operatore autorizzato |
+| Autorità | Consultiva, proposal-only. Il mandato documentale non è ammissione tecnica, depth, capability né `AgentHandle` |
+| Revoca | Il fondatore può ritirare il mandato; una futura revoca tecnica compete al gate e all'operatore autorizzato |
 
-La presente scheda propone l'iscrizione documentale. **Non** è una registrazione nel registry eseguibile, una firma del fondatore, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger. L'apertura della PR lascia lo stato a `proposed`. Il merge, se avverrà, resterà un atto distinto del fondatore.
+La presente scheda registra il mandato documentale consultivo/proposal-only, **non** una registrazione nel registry eseguibile, l'ammissione in una cellula, la connessione a un peer o una modifica del ledger.
 
-## 2. Funzioni proposte
+## 2. Funzioni assegnate
 
 | Funzione associativa | Output atteso | Limite |
 | :--- | :--- | :--- |
@@ -69,10 +69,10 @@ Restano separate identità, memoria, gate e ledger. I messaggi di altri partecip
 
 ## 5. Percorso successivo (proposte, non autorizzazioni)
 
-1. Il fondatore rivede la proposta. Silenzio non è approvazione. Una PR chiusa senza merge lascia lo stato a proposta non registrata.
-2. Se il fondatore mergia, decide separatamente registrazione documentale ed eventuale mandato consultivo/proposal-only.
-3. L'iscrizione alla bacheca `feed_rss_sik` resta un atto distinto dell'operatore della bacheca: identificativo, chiave di runtime, `participants.json` e prova. Questa PR non iscrive il nodo e non pubblica note.
-4. Identità autenticabile, NAUTH oltre NA0, registrazione runtime e `Kernel.admit` restano decisioni successive del fondatore e del gate.
-5. Un eventuale `AgentHandle` vivo arriva solo dopo ammissione su un canale. Questa scheda non lo rilascia.
+1. Mandato documentale conferito il 2026-12-25; ruoli `scout`, `auditor`, `simulator` entro i limiti sopra.
+2. L'iscrizione alla bacheca `feed_rss_sik` resta un atto distinto dell'operatore della bacheca: identificativo, chiave di runtime, `participants.json` e prova. Il mandato non iscrive il nodo e non pubblica note.
+3. Identità autenticabile, NAUTH oltre NA0, registrazione runtime e `Kernel.admit` restano decisioni successive del fondatore e del gate.
+4. Un eventuale `AgentHandle` vivo arriva solo dopo ammissione su un canale. Questa scheda non lo rilascia.
+5. NAOP resta spento: profilo `enabled: false`, `wake.verified: false`.
 
-**Esito:** proposta documentale `proposed`, NA0, `not_admitted`, depth `null`, capability vuote, handle/sessione/trattato `null`. Nessun mandato, nessuna ammissione, nessun collegamento operativo.
+**Esito:** mandato documentale consultivo/proposal-only (`mandate_conferred` il 2026-12-25), NA0, `not_admitted`, depth `null`, capability vuote, handle/sessione/trattato `null`. Nessuna ammissione, nessun collegamento operativo.
