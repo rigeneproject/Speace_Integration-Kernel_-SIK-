@@ -107,10 +107,18 @@ class Sandbox:
                   "sources": [{"ref": "synthetic", "sha256": None}], "limits": "Synthetic.", **changes}
         folder = self.root / RUN_DIR / "results"
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / f"{task_id}.json").write_text(json.dumps(result), encoding="utf-8")
+        raw = json.dumps(result).encode("utf-8")
+        (folder / f"{task_id}.json").write_bytes(raw)
+        # Simulate the files of a merged PR landing on disk, in the exact
+        # shape the engine now requires of a real sidecar: a positive PR
+        # number and result_sha256 bound to the result bytes. This is not
+        # the operator act (record_provenance): a result can also land
+        # after a stop, and the engine must refuse it on state, so the
+        # fixture writes files and lets _collect judge them.
         (folder / f"{task_id}.provenance.json").write_text(json.dumps(
-            {"pr_number": 0, "merge_commit": "0" * 40,
-             "merged_at": task["issued"] + 60}), encoding="utf-8")
+            {"pr_number": 1, "merge_commit": "0" * 40,
+             "merged_at": task["issued"] + 60,
+             "result_sha256": hashlib.sha256(raw).hexdigest()}), encoding="utf-8")
 
 
 def _switched_off(box: Sandbox) -> dict:

@@ -25,6 +25,11 @@ RUN_DIR = ACTIVATION / "run"
 DAY = 86400
 MAX_BACKOFF = 8  # a quiet plan slows down to at most 8x its declared interval
 STRIKES = 3      # consecutive failed or expired tasks that pause a node
+# A merge timestamp may run slightly ahead of the operator clock (GitHub vs
+# local time); beyond this allowance it is not a plausible merge time.
+MERGED_AT_SKEW_SECONDS = 300
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 
 
 class RunLedger(Ledger):
@@ -123,7 +128,11 @@ class Engine:
                 self.strikes[key] = 0
             # nothing_new / refused neither add nor clear strikes
         elif kind == "naop_result_rejected":
-            self.rejected.add((p["task_id"], p["sha256"]))
+            # Dedup key includes the issues: the same bytes rejected again for
+            # the same reason add no entry, a new reason is a new audit fact.
+            # The payload shape is unchanged, so old ledgers replay as before
+            # and a rejection never strikes the node or closes the task.
+            self.rejected.add((p["task_id"], p["sha256"], tuple(p["issues"])))
         elif kind == "naop_result_released":
             task = self.tasks.get(p["task_id"])
             need(task is not None and task["state"] == "held",
@@ -201,7 +210,13 @@ class Engine:
         return report
 
     def _provenance(self, task_id: str) -> Optional[dict]:
-        """Operator-recorded merge provenance sidecar, or None if absent/invalid."""
+        """Operator-recorded merge provenance sidecar, or None if absent/invalid.
+
+        The sidecar must carry exactly pr_number (> 0), merge_commit,
+        merged_at and result_sha256: a legacy three-key sidecar, a missing
+        result hash or a placeholder PR number is not provenance, so the
+        result stays unprovenanced and is never accepted.
+        """
         path = self.root / RUN_DIR / "results" / f"{task_id}.provenance.json"
         if not path.exists():
             return None
@@ -209,29 +224,99 @@ class Engine:
             obj = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             return None
-        if not isinstance(obj, dict) or set(obj) != {"pr_number", "merge_commit", "merged_at"}:
+        if not isinstance(obj, dict) or set(obj) != {
+                "pr_number", "merge_commit", "merged_at", "result_sha256"}:
             return None
         if not isinstance(obj["pr_number"], int) or isinstance(obj["pr_number"], bool) \
-                or obj["pr_number"] < 0:
+                or obj["pr_number"] <= 0:
             return None
         if not isinstance(obj["merge_commit"], str) \
-                or not re.fullmatch(r"[0-9a-f]{7,40}", obj["merge_commit"]):
+                or not _COMMIT.fullmatch(obj["merge_commit"]):
             return None
         if not isinstance(obj["merged_at"], int) or isinstance(obj["merged_at"], bool):
+            return None
+        if not isinstance(obj["result_sha256"], str) \
+                or not _SHA256.fullmatch(obj["result_sha256"]):
             return None
         return obj
 
     def record_provenance(self, task_id: str, pr_number: int, merge_commit: str,
-                          merged_at: int, approver: str) -> None:
-        """Record that a result arrived through a merged PR (operator act)."""
+                          merged_at: int, approver: str, now: int,
+                          result_sha256: Optional[str] = None) -> None:
+        """Record that a result arrived through a merged PR (operator act).
+
+        Fail-fast, under the operator lock, on a fresh fold of the ledger:
+        only an open task can receive provenance (a proposed task has no
+        issue window yet; a held/done/expired/withdrawn task already has
+        its outcome in the ledger and its provenance must not be rewritten
+        through the sidecar). The merge must satisfy
+        issued <= merged_at <= now + MERGED_AT_SKEW_SECONDS on the injected
+        clock; a merge at or after expires is still recorded as a fact and
+        the next tick expires the task, as before. result_sha256 binds the
+        sidecar to the exact result bytes: taken from the result file when
+        present, otherwise it must be supplied by the operator; a supplied
+        hash that disagrees with the file on disk is an integrity error.
+        A refused record writes nothing and adds no ledger entry.
+        """
         self._founder(approver)
-        if task_id not in self.tasks:
-            raise ConfigError(f"{task_id} is not a known task")
-        folder = self.root / RUN_DIR / "results"
-        folder.mkdir(parents=True, exist_ok=True)
-        self._atomic_write(folder / f"{task_id}.provenance.json", json.dumps(
-            {"pr_number": pr_number, "merge_commit": merge_commit,
-             "merged_at": merged_at}, ensure_ascii=False, indent=2) + "\n")
+        with self._locked():
+            # Re-fold inside the lock so the state check is not a stale
+            # snapshot from before another operator acted.
+            self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
+            self._fold()
+            task = self.tasks.get(task_id)
+            if task is None:
+                raise ConfigError(f"{task_id} is not a known task")
+            if task["state"] != "open":
+                raise ConfigError(
+                    f"{task_id} is {task['state']}, not open: provenance is "
+                    "recorded only for an open task")
+            if not isinstance(pr_number, int) or isinstance(pr_number, bool) \
+                    or pr_number <= 0:
+                raise ConfigError("pr_number must be a positive integer")
+            if not isinstance(merge_commit, str) or not _COMMIT.fullmatch(merge_commit):
+                raise ConfigError("merge_commit must be a 7..40 character hex commit")
+            if not isinstance(merged_at, int) or isinstance(merged_at, bool) \
+                    or not isinstance(now, int) or isinstance(now, bool):
+                raise ConfigError("merged_at and now must be epoch seconds (integers)")
+            if merged_at < task["issued"]:
+                raise ConfigError("merged_at is before the task was issued")
+            if merged_at > now + MERGED_AT_SKEW_SECONDS:
+                raise ConfigError("merged_at is in the future beyond the clock skew allowance")
+            if result_sha256 is not None and (
+                    not isinstance(result_sha256, str)
+                    or not _SHA256.fullmatch(result_sha256)):
+                raise ConfigError("result_sha256 must be a SHA-256 hex digest")
+            folder = self.root / RUN_DIR / "results"
+            result_path = folder / f"{task_id}.json"
+            if result_path.exists():
+                digest = hashlib.sha256(result_path.read_bytes()).hexdigest()
+                if result_sha256 is not None and result_sha256 != digest:
+                    raise ConfigError(
+                        "result_sha256 does not match the result file: integrity error")
+                result_sha256 = digest
+            elif result_sha256 is None:
+                raise ConfigError(
+                    "no result file on disk and no result_sha256 supplied: "
+                    "provenance must bind the exact result bytes")
+            folder.mkdir(parents=True, exist_ok=True)
+            self._atomic_write(folder / f"{task_id}.provenance.json", json.dumps(
+                {"pr_number": pr_number, "merge_commit": merge_commit,
+                 "merged_at": merged_at, "result_sha256": result_sha256},
+                ensure_ascii=False, indent=2) + "\n")
+
+    def _reject(self, task_id: str, digest: str, issues: List[str],
+                now: int, report: dict) -> None:
+        """Record a refused result once per (task, bytes, issues).
+
+        Rejection is an audit fact, not a verdict on the node: the task
+        stays open, no strike is counted, and a corrected sidecar or
+        result can still be accepted afterwards.
+        """
+        if (task_id, digest, tuple(issues)) not in self.rejected:
+            self._log("naop_result_rejected",
+                      {"task_id": task_id, "sha256": digest, "issues": issues}, now)
+        report["rejected"].append({"task_id": task_id, "issues": issues})
 
     def _collect(self, now: int, report: dict) -> None:
         folder = self.root / RUN_DIR / "results"
@@ -253,8 +338,30 @@ class Engine:
             provenance = self._provenance(task_id)
             if provenance is None:
                 # Delivered but not yet recorded as merged: neither accepted
-                # nor expired, and no strike against the node.
+                # nor expired, and no strike against the node. This is
+                # deliberate even past expires: the delay may be the
+                # operator's, and a merge that was in time must stay
+                # recordable late. status() surfaces the stall instead.
                 report["unprovenanced"].append(task_id)
+                continue
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            # The merge must fall inside the task window and not in the
+            # future: issued <= merged_at < expires and
+            # merged_at <= now + skew, on the injected clock. A merge
+            # claimed before issue or in the future cannot be this task's
+            # answer, so it is refused as an integrity error, without a
+            # strike; a merge at or after expires expires the task, as
+            # before.
+            if provenance["merged_at"] < task["issued"]:
+                self._reject(task_id, digest,
+                             ["provenance merged_at is before the task was issued"],
+                             now, report)
+                continue
+            if provenance["merged_at"] > now + MERGED_AT_SKEW_SECONDS:
+                self._reject(task_id, digest,
+                             ["provenance merged_at is in the future beyond "
+                              "the clock skew allowance"], now, report)
                 continue
             if provenance["merged_at"] >= task["expires"]:
                 self._log("naop_task_expired", {"task_id": task_id}, now)
@@ -264,14 +371,17 @@ class Engine:
             if blockers:  # revoking a node also stops what it returns
                 report["blocked"][task["run_id"]] = [f"{task['node']}: {b}" for b in blockers]
                 continue
-            raw = path.read_bytes()
-            digest = hashlib.sha256(raw).hexdigest()
+            if provenance["result_sha256"] != digest:
+                # The bytes on disk are not the bytes the operator bound
+                # to the merge: an integrity error, reported as such, not
+                # silently unprovenanced and not a strike against the node.
+                self._reject(task_id, digest,
+                             ["result_sha256 does not match the result file: "
+                              "integrity error"], now, report)
+                continue
             result, issues, flags = results.check(raw, task)
             if issues:
-                if (task_id, digest) not in self.rejected:
-                    self._log("naop_result_rejected",
-                              {"task_id": task_id, "sha256": digest, "issues": issues}, now)
-                report["rejected"].append({"task_id": task_id, "issues": issues})
+                self._reject(task_id, digest, issues, now, report)
                 continue
             holding = [f for f in flags if f != results.LINK_FLAG]
             if results.LINK_FLAG in flags:
@@ -516,7 +626,17 @@ class Engine:
                 "wake_verified": wake_ok,
                 "open_tasks": [t["task_id"] for t in self.tasks.values()
                                if t["node"] == node_id and t["state"] == "open"]}
+        # A delivered result without valid provenance never expires on its
+        # own (see _collect): make the stall, and how long it has lasted
+        # past the task expiry, visible to the founder instead.
+        results_dir = self.root / RUN_DIR / "results"
+        unprovenanced = [t for t in self.tasks.values() if t["state"] == "open"
+                         and (results_dir / f"{t['task_id']}.json").exists()
+                         and self._provenance(t["task_id"]) is None]
         return {"enabled": self.config.enabled, "nodes": nodes,
+                "unprovenanced": [t["task_id"] for t in unprovenanced],
+                "provenance_overdue": [t["task_id"] for t in unprovenanced
+                                       if now >= t["expires"]],
                 "held": [t["task_id"] for t in self.tasks.values() if t["state"] == "held"],
                 "awaiting_approval": [t["task_id"] for t in self.tasks.values()
                                       if t["state"] == "proposed"],

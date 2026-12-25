@@ -87,8 +87,14 @@ limiti non superati, nodo non in pausa.
 - Un nodo non può verificare un proprio risultato, neppure indirettamente
   attraverso passi intermedi (grafo degli input transitivo).
 - Un risultato entra solo con provenienza registrata dall'operatore
-  (`provenance`: PR, commit di merge, `merged_at`); la scadenza è giudicata sul
-  merge, non sul tick. Senza provenienza è ignorato e segnalato, senza strike.
+  (`provenance`: PR positiva, commit di merge, `merged_at`, `result_sha256`
+  dei byte del risultato); il merge deve cadere in
+  `issued <= merged_at < expires` e non nel futuro oltre lo skew di clock
+  ammesso, e l'hash deve coincidere con il file, altrimenti è un errore di
+  integrità rifiutato senza strike. La scadenza è giudicata sul merge, non
+  sul tick. Senza provenienza valida è ignorato e segnalato (`status` lo
+  mostra, anche oltre scadenza), senza strike e senza scadere da solo: un
+  merge in tempo registrato tardi resta registrabile.
 - Un risultato malformato, mergiato tardi, di un altro nodo o con segreti è rifiutato.
 - Un risultato con testo simile a istruzioni si ferma in attesa di `release`.
 - Un risultato valido è ben formato, non necessariamente vero.
