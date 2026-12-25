@@ -2,9 +2,9 @@
   "format": "sik-naop-profile/0.2",
   "node_id": "muse-exp-01",
   "record_sha256": "17b7f652690b6423b5d3a02f16090a7bf1039c4313e7dfaaa5671f31921f2c4f",
-  "enabled": false,
-  "decision": null,
-  "expires_on": null,
+  "enabled": true,
+  "decision": "D-NAOP-WAKE-MUSE-PROFILE-2026-12-25",
+  "expires_on": "2027-01-01",
   "functions": [
     "documentary-research",
     "engineering-coordination",

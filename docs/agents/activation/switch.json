@@ -1,5 +1,5 @@
 {
   "format": "sik-naop-switch/0.2",
-  "enabled": false,
-  "decision": null
+  "enabled": true,
+  "decision": "D-NAOP-WAKE-MUSE-SWITCH-2026-12-25"
 }

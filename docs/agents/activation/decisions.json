@@ -3,5 +3,33 @@
   "founders": [
     "Roberto De Biase"
   ],
-  "decisions": []
+  "decisions": [
+    {
+      "id": "D-NAOP-WAKE-MUSE-SWITCH-2026-12-25",
+      "scope": "switch",
+      "config_sha256": "24411c4102428dade7b5a8dd98dcde718d6dc87c0882f495902d004c441281fd",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-25",
+      "expires_on": "2027-01-01",
+      "revoked": false
+    },
+    {
+      "id": "D-NAOP-WAKE-MUSE-PROFILE-2026-12-25",
+      "scope": "profile:muse-exp-01",
+      "config_sha256": "7775cf2cea30befff0f7f42d1a2b3a1196f9d0e282cdfb52527bf7ae34880c8a",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-25",
+      "expires_on": "2027-01-01",
+      "revoked": false
+    },
+    {
+      "id": "D-NAOP-WAKE-MUSE-PLAN-2026-12-25",
+      "scope": "plan:wake-muse",
+      "config_sha256": "b3bb76a90dde767f2d1bf8ad021c2e2dfbcdb598b0f56694fbad1e28f8e27fb8",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-25",
+      "expires_on": "2027-01-01",
+      "revoked": false
+    }
+  ]
 }
