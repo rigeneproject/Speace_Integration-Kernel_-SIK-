@@ -15,7 +15,7 @@
       "classification": "verified"
     },
     {
-      "basis": "Questa scheda e il record proposti; nessuna registrazione o ammissione dichiarata",
+      "basis": "Scheda e record pubblicati con PR #87; nessuna ammissione dichiarata",
       "claim": "Proposte documentali strutturate",
       "classification": "verified"
     },
@@ -95,10 +95,10 @@
   ],
   "record": {
     "baseline_main": "434176e3e7b5e4d8af7a09541f046ba1c2046990",
-    "merge_commit": null,
+    "merge_commit": "2f1bc0ceb9088a5c00323cf32c6939ce4b73465d",
     "path": "docs/spece-macro/sik-swarm-grok-associative-node-record.md",
-    "pull_request": null,
-    "registered_on": null
+    "pull_request": 87,
+    "registered_on": "2026-12-25"
   },
   "review": {
     "review_by": null,
@@ -112,7 +112,7 @@
   "schema_version": "sik-agent-node-record/0.1",
   "status": {
     "agent_handle": null,
-    "documentary": "proposed",
+    "documentary": "mandate_conferred",
     "nauth_stage": "NA0",
     "session": null,
     "technical_admission": "not_admitted",

@@ -1,7 +1,7 @@
 {
   "format": "sik-naop-profile/0.2",
   "node_id": "swarm-grok-exp-01",
-  "record_sha256": "f1776520b9bf750160032a4c02a94738b0b88f40c221115d3e3d950c7eb98bf2",
+  "record_sha256": "56ec7aa321cd29699b362cde984485ea678b5798ec39a7b2488c3733c6ff8a1b",
   "enabled": false,
   "decision": null,
   "expires_on": null,
