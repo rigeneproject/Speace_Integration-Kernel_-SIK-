@@ -1,6 +1,7 @@
 """Probes for SIK-NAOP (docs/agents/ACTIVATION.md). Every mandate and answer here is synthetic."""
 import ast
 import contextlib
+import hashlib
 import io
 import json
 import sys
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import naop  # noqa: E402
 from sik_naop.config import ACTIVATION, RECORDS, Config, ConfigError  # noqa: E402
-from sik_naop.engine import DAY, RUN_DIR  # noqa: E402
+from sik_naop.engine import DAY, MERGED_AT_SKEW_SECONDS, RUN_DIR  # noqa: E402
 from sik_naop.results import check, template  # noqa: E402
 from sik_naop.simulator import CHAIN, T0, Sandbox, simulate  # noqa: E402
 
@@ -455,7 +456,8 @@ class Stopping(NaopTest):
     def test_result_merged_late_expires(self):
         self.begin()
         self.box.answer(PROBE)
-        self.box.engine().record_provenance(PROBE, 1, "a" * 40, T0 + 3 * DAY, "synthetic")
+        self.box.engine().record_provenance(PROBE, 1, "a" * 40, T0 + 3 * DAY,
+                                            "synthetic", T0 + 3 * DAY)
         report = self.box.engine().tick(T0 + 3 * DAY)
         self.assertEqual((report["expired"], report["accepted"]), ([PROBE], []))
 
@@ -485,6 +487,215 @@ class Stopping(NaopTest):
         self.assertTrue(any("paused" in b for b in engine.blockers(step, "schedule", T0)))
         other = {"node": "muse-exp-01", "function": "documentary-research"}
         self.assertFalse(any("paused" in b for b in engine.blockers(other, "manual", T0)))
+
+
+class ProvenancePreflight(NaopTest):
+    """NAOP-PREFLIGHT-01 A0: merge window, result hash, fail-fast recording."""
+
+    def sidecar_path(self, box=None, task_id=PROBE):
+        return (box or self.box).root / RUN_DIR / "results" / f"{task_id}.provenance.json"
+
+    def write_sidecar(self, obj, box=None, task_id=PROBE):
+        self.sidecar_path(box, task_id).write_text(json.dumps(obj), encoding="utf-8")
+
+    def valid_sidecar(self, box=None, task_id=PROBE, **changes):
+        box = box or self.box
+        raw = (box.root / RUN_DIR / "results" / f"{task_id}.json").read_bytes()
+        return {"pr_number": 1, "merge_commit": "a" * 40, "merged_at": T0 + 60,
+                "result_sha256": hashlib.sha256(raw).hexdigest(), **changes}
+
+    def rejected_entries(self, box=None):
+        engine = (box or self.box).engine()
+        return [e for e in engine.ledger.entries() if e["kind"] == "naop_result_rejected"]
+
+    def test_positive_control_accepted_exactly_once(self):
+        self.begin()
+        self.box.answer(PROBE)
+        sidecar = json.loads(self.sidecar_path().read_text(encoding="utf-8"))
+        raw = (self.box.root / RUN_DIR / "results" / f"{PROBE}.json").read_bytes()
+        self.assertEqual(set(sidecar),
+                         {"pr_number", "merge_commit", "merged_at", "result_sha256"})
+        self.assertGreater(sidecar["pr_number"], 0)
+        self.assertEqual(sidecar["result_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(self.box.engine().tick(T0 + 60)["accepted"], [PROBE])
+        self.assertEqual(self.box.engine().tick(T0 + 120)["accepted"], [])
+        results = [e for e in self.box.engine().ledger.entries()
+                   if e["kind"] == "naop_result"]
+        self.assertEqual(len(results), 1)
+
+    def test_legacy_three_key_sidecar_is_unprovenanced_not_accepted(self):
+        self.begin()
+        self.box.answer(PROBE)
+        legacy = self.valid_sidecar()
+        del legacy["result_sha256"]
+        self.write_sidecar(legacy)
+        report = self.box.engine().tick(T0 + 60)
+        self.assertEqual((report["accepted"], report["unprovenanced"]), ([], [PROBE]))
+        # Past expiry it still does not expire or strike: the stall is
+        # surfaced in status() so a late-recorded in-time merge stays possible.
+        report = self.box.engine().tick(T0 + 4 * DAY)
+        self.assertEqual((report["accepted"], report["expired"]), ([], []))
+        engine = self.box.engine()
+        self.assertEqual(engine.tasks[PROBE]["state"], "open")
+        self.assertEqual(engine.strikes, {})
+        status = engine.status(T0 + 4 * DAY)
+        self.assertEqual(status["unprovenanced"], [PROBE])
+        self.assertEqual(status["provenance_overdue"], [PROBE])
+
+    def test_merge_before_issue_rejected_without_strike_then_correctable(self):
+        self.begin()
+        self.box.answer(PROBE)
+        self.write_sidecar(self.valid_sidecar(merged_at=T0 - 1))
+        report = self.box.engine().tick(T0 + 60)
+        self.assertEqual(report["accepted"], [])
+        self.assertIn("before the task was issued", report["rejected"][0]["issues"][0])
+        self.box.engine().tick(T0 + 120)  # same bytes, same reason: deduplicated
+        self.assertEqual(len(self.rejected_entries()), 1)
+        engine = self.box.engine()
+        self.assertEqual((engine.tasks[PROBE]["state"], engine.strikes), ("open", {}))
+        engine.record_provenance(PROBE, 2, "b" * 40, T0 + 60, "synthetic", T0 + 120)
+        self.assertEqual(self.box.engine().tick(T0 + 120)["accepted"], [PROBE])
+
+    def test_merge_at_issue_and_within_skew_accepted_beyond_skew_rejected(self):
+        self.begin()
+        self.box.answer(PROBE)
+        self.write_sidecar(self.valid_sidecar(
+            merged_at=T0 + 60 + MERGED_AT_SKEW_SECONDS + 1))
+        report = self.box.engine().tick(T0 + 60)
+        self.assertEqual(report["accepted"], [])
+        self.assertIn("in the future", report["rejected"][0]["issues"][0])
+        self.write_sidecar(self.valid_sidecar(
+            merged_at=T0 + 60 + MERGED_AT_SKEW_SECONDS))
+        self.assertEqual(self.box.engine().tick(T0 + 60)["accepted"], [PROBE])
+
+    def test_result_sha256_mismatch_is_integrity_error_not_unprovenanced(self):
+        self.begin()
+        self.box.answer(PROBE)
+        result_path = self.box.root / RUN_DIR / "results" / f"{PROBE}.json"
+        original = result_path.read_bytes()
+        obj = json.loads(original)
+        obj["summary"] = "Tampered after the merge."
+        result_path.write_text(json.dumps(obj), encoding="utf-8")
+        report = self.box.engine().tick(T0 + 60)
+        self.assertEqual((report["accepted"], report["unprovenanced"]), ([], []))
+        self.assertIn("integrity error", report["rejected"][0]["issues"][0])
+        self.box.engine().tick(T0 + 120)
+        self.assertEqual(len(self.rejected_entries()), 1)  # deduplicated
+        engine = self.box.engine()
+        self.assertEqual((engine.tasks[PROBE]["state"], engine.strikes), ("open", {}))
+        result_path.write_bytes(original)  # restoring the merged bytes recovers
+        self.assertEqual(self.box.engine().tick(T0 + 180)["accepted"], [PROBE])
+
+    def test_no_unauthorized_acceptance_across_invalid_provenance(self):
+        cases = {
+            "legacy_three_keys": lambda s: {k: v for k, v in s.items()
+                                            if k != "result_sha256"},
+            "pr_number_zero": lambda s: {**s, "pr_number": 0},
+            "merged_before_issue": lambda s: {**s, "merged_at": T0 - 1},
+            "merged_in_future": lambda s: {**s, "merged_at": T0 + 60
+                                           + MERGED_AT_SKEW_SECONDS + 1},
+            "merged_beyond_expiry": lambda s: {**s, "merged_at": T0 + 3 * DAY},
+            "sha_mismatch": lambda s: {**s, "result_sha256": "0" * 64},
+            "sha_missing_value": lambda s: {**s, "result_sha256": None},
+        }
+        accepted = 0
+        for name, mutate in cases.items():
+            with self.subTest(case=name):
+                folder = tempfile.TemporaryDirectory()
+                self.addCleanup(folder.cleanup)
+                box = Sandbox(ROOT, Path(folder.name))
+                box.enable(["wake-gptdot"])
+                box.engine().start("wake-gptdot", "synthetic", T0)
+                box.engine().tick(T0)
+                box.answer(PROBE)
+                self.write_sidecar(mutate(self.valid_sidecar(box)), box)
+                report = box.engine().tick(T0 + 60)
+                accepted += len(report["accepted"]) + len(report["held"])
+                self.assertEqual(report["accepted"], [])
+        self.assertEqual(accepted, 0)
+
+    def test_record_provenance_fail_fast_and_writes_nothing(self):
+        self.begin()
+        self.box.answer(PROBE)
+        self.sidecar_path().unlink()
+        engine = self.box.engine()
+        bad_calls = [
+            dict(pr_number=0), dict(pr_number=-1), dict(pr_number=True),
+            dict(merge_commit="not-hex!"), dict(merged_at=T0 - 1),
+            dict(merged_at=T0 + 60 + MERGED_AT_SKEW_SECONDS + 1),
+            dict(result_sha256="xyz"), dict(result_sha256="0" * 64),
+            dict(approver="someone-else"),
+        ]
+        for changes in bad_calls:
+            with self.subTest(changes=changes):
+                call = dict(task_id=PROBE, pr_number=1, merge_commit="a" * 40,
+                            merged_at=T0 + 60, approver="synthetic", now=T0 + 60)
+                call.update(changes)
+                with self.assertRaises(ConfigError):
+                    engine.record_provenance(**call)
+                self.assertFalse(self.sidecar_path().exists())
+        with self.assertRaises(ConfigError):
+            engine.record_provenance("ghost.1.step", 1, "a" * 40, T0 + 60,
+                                     "synthetic", T0 + 60)
+        # A valid record binds the hash of the bytes on disk.
+        engine.record_provenance(PROBE, 3, "c" * 40, T0 + 60, "synthetic", T0 + 60)
+        sidecar = json.loads(self.sidecar_path().read_text(encoding="utf-8"))
+        raw = (self.box.root / RUN_DIR / "results" / f"{PROBE}.json").read_bytes()
+        self.assertEqual(sidecar["result_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(self.box.engine().tick(T0 + 60)["accepted"], [PROBE])
+        # Once accepted, provenance cannot be rewritten through the sidecar.
+        with self.assertRaises(ConfigError):
+            self.box.engine().record_provenance(PROBE, 4, "d" * 40, T0 + 60,
+                                                "synthetic", T0 + 120)
+
+    def test_record_provenance_needs_result_bytes_or_supplied_hash(self):
+        self.begin()
+        engine = self.box.engine()
+        with self.assertRaises(ConfigError):
+            engine.record_provenance(PROBE, 1, "a" * 40, T0 + 60,
+                                     "synthetic", T0 + 60)
+        self.assertFalse(self.sidecar_path().exists())
+        engine.record_provenance(PROBE, 1, "a" * 40, T0 + 60, "synthetic",
+                                 T0 + 60, result_sha256="0" * 64)
+        self.box.answer(PROBE)  # real bytes differ from the recorded hash
+        # answer() rewrote the sidecar; restore the operator-recorded one.
+        self.write_sidecar(self.valid_sidecar(result_sha256="0" * 64))
+        report = self.box.engine().tick(T0 + 60)
+        self.assertEqual(report["accepted"], [])
+        self.assertIn("integrity error", report["rejected"][0]["issues"][0])
+
+    def test_post_stop_result_refused_and_reactivation_issues_new_task(self):
+        self.begin()
+        self.box.engine().stop("synthetic", T0 + 60)
+        self.box.answer(PROBE)  # merged files land after the stop
+        report = self.box.engine().tick(T0 + 120)
+        self.assertEqual(report["accepted"], [])
+        self.assertEqual(self.box.engine().tasks[PROBE]["state"], "withdrawn")
+        with self.assertRaises(ConfigError):  # withdrawn: no provenance either
+            self.box.engine().record_provenance(PROBE, 1, "a" * 40, T0 + 60,
+                                                "synthetic", T0 + 120)
+        # Reactivation is a new run and a new task; the old result is not
+        # recycled into it.
+        self.box.engine().start("wake-gptdot", "synthetic", T0 + 180)
+        report = self.box.engine().tick(T0 + 180)
+        self.assertEqual(report["issued"], ["wake-gptdot.2.probe"])
+        self.box.answer("wake-gptdot.2.probe")
+        report = self.box.engine().tick(T0 + 240)
+        self.assertEqual(report["accepted"], ["wake-gptdot.2.probe"])
+        self.assertEqual(self.box.engine().tasks[PROBE]["state"], "withdrawn")
+
+    def test_cli_merged_at_requires_timezone(self):
+        self.assertEqual(naop.parse_merged_at("1970-01-01T00:01:00Z"), 60)
+        self.assertEqual(naop.parse_merged_at("1970-01-01T01:01:00+01:00"), 60)
+        for value in ("2026-12-24T10:00:00", "2026-12-24", "not-a-date", ""):
+            with self.subTest(value=value):
+                with self.assertRaises(ConfigError):
+                    naop.parse_merged_at(value)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(naop.main(
+                ["--root", str(self.box.root), "provenance", PROBE, "--pr", "1",
+                 "--commit", "a" * 40, "--merged-at", "2026-12-24T10:00:00",
+                 "--approver", "synthetic"]), 2)
 
 
 class Results(unittest.TestCase):

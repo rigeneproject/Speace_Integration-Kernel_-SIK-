@@ -11,6 +11,9 @@
     python scripts/naop.py resume NODE --approver NAME    resume a paused node
     python scripts/naop.py provenance TASK --pr N --commit SHA --merged-at ISO --approver NAME
                                                           record merged-PR provenance of a result
+                                                          (--merged-at needs a timezone, e.g. Z;
+                                                          --result-sha256 optional if the result
+                                                          file is already on disk)
     python scripts/naop.py stop --approver NAME [--node NODE | --plan PLAN]
                                                           close runs and empty inboxes, also while off
     python scripts/naop.py pin NODE                   re-pin a profile to its record, and disable it
@@ -32,6 +35,25 @@ from sik.canonical import sha256_canonical  # noqa: E402
 from sik_naop.config import ACTIVATION, RECORDS, Config, ConfigError  # noqa: E402
 from sik_naop.engine import Engine  # noqa: E402
 from sik_naop.simulator import simulate  # noqa: E402
+
+
+def parse_merged_at(value: str) -> int:
+    """ISO 8601 merge time to epoch seconds; a timezone is mandatory.
+
+    A naive timestamp would silently be read in the operator's local zone,
+    so it is refused instead of guessed.
+    """
+    import datetime
+    try:
+        merged = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ConfigError(f"--merged-at is not ISO 8601: {value!r}") from exc
+    if merged.tzinfo is None or merged.utcoffset() is None:
+        raise ConfigError("--merged-at must carry a timezone (e.g. 2026-12-24T10:00:00Z)")
+    try:
+        return int(merged.timestamp())
+    except (OverflowError, OSError, ValueError) as exc:
+        raise ConfigError(f"--merged-at is out of range: {value!r}") from exc
 
 
 def pin(root: Path, node_id: str) -> None:
@@ -60,7 +82,11 @@ def main(argv=None) -> int:
     prov.add_argument("target")
     prov.add_argument("--pr", type=int, required=True)
     prov.add_argument("--commit", required=True)
-    prov.add_argument("--merged-at", required=True, help="ISO 8601 UTC, e.g. 2026-12-24T10:00:00Z")
+    prov.add_argument("--merged-at", required=True,
+                      help="ISO 8601 with timezone, e.g. 2026-12-24T10:00:00Z")
+    prov.add_argument("--result-sha256",
+                      help="SHA-256 of the merged result bytes; computed from the "
+                           "result file when omitted and the file is on disk")
     prov.add_argument("--approver", required=True)
     stop = sub.add_parser("stop")
     stop.add_argument("--approver", required=True)
@@ -83,11 +109,10 @@ def main(argv=None) -> int:
         else:
             engine = Engine(args.root)
             if args.cmd == "provenance":
-                import datetime
-                merged = int(datetime.datetime.fromisoformat(
-                    args.merged_at.replace("Z", "+00:00")).timestamp())
+                merged = parse_merged_at(args.merged_at)
                 engine.record_provenance(args.target, args.pr, args.commit, merged,
-                                         args.approver)
+                                         args.approver, now,
+                                         result_sha256=args.result_sha256)
                 out = engine.tick(now)
             elif args.cmd == "stop":
                 out = engine.stop(args.approver, now, node=args.node, plan=args.plan)
