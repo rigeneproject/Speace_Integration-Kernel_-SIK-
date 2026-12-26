@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-24, run di archiviazione 2026-12-25. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-25, run di archiviazione 2026-12-26. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1462,4 +1462,165 @@ infrastrutturali di persistenza/audit, con deduplicazione.
   ricircolazione dello stesso claim non riapra la verifica da zero; e
   tenere PJM come serie di riferimento del metabolismo (prossima asta/
   backstop marzo 2027, esito FERC) da aggiornare solo a risultati nuovi.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-25 — run serale (finestra: segnali 2026-12-24 → 2026-12-25, con recuperi datati dichiarati)
+
+Esito: **nessun segnale materiale secondo la soglia di notifica**. Nessuna
+evidenza E3+ congiunta di Fase 2 in un sistema delimitato, nessuna E4 per
+Fase 3, nessuna regressione significativa, nessun atto intergovernativo
+concreto di accelerazione governata verificato su primaria. Registrati
+sotto componenti industriali/open source a evidenza bassa e un falso atto
+§12.9 scartato, con deduplicazione incrociata.
+
+#### 1. Hangcha: 11 carrelli elevatori IA su 12 rotte in base batterie al litio, successo dichiarato >95% (componente azione/coordinamento)
+
+- Sistema delimitato: flotta di 11 robot carrello della serie Lingyun in
+  una base produttiva di batterie al litio (Cina), 12 rotte di trasporto
+  materiali; finestra: presentazione aziendale il 2026-12-24 alla finale di
+  una competizione embodied intelligence a Hangzhou.
+- Natura: industriale/tecnologica. Direzione: 1→2 solo come componente.
+  Assi: percezione (navigazione senza marcatori/linee guida né modifiche al
+  sito, dichiarata), azione/manipolazione, coordinamento/emergenza solo
+  come allocazione multi-rotta dichiarata, autonomia delimitata (rotte di
+  fabbrica).
+- Fatti dichiarati: tasso di successo dei compiti >95%, dispiegamento più
+  rapido di una singola rotta in due ore; nessun metodo di misura, periodo
+  di osservazione, certificazione di sicurezza o verifica indipendente
+  nelle fonti lette.
+- Evidenza: E1 (claim aziendale via copertura secondaria). Fonti:
+  https://www.tmgmoops.com/news/Material_Handling/Automated_Forklifts/Hangcha_Says_11_AI_Forklift_Robots_Serve_12_Material_Handling_Routes.html
+  e https://www.sectorreviewhq.com/news/AS_RS_Stacker_Cranes/WCS_3D_Pathfinding/Hangcha_Says_11_AI_Forklift_Robots_Handle_12_Transport_Routes.html
+  (entrambe 2026-12-24/25, su report Phoenix News del 2026-12-24).
+- Limiti e casi negativi §11: flotta multi-rotta con metrica auto-riportata
+  senza finestra non è persistenza dimostrata né emergenza (scala ≠
+  emergenza); nessuna misura di automanutenzione, revoca, audit o
+  coordinamento emergente tra robot. Componente Fase 1 avanzata.
+
+#### 2. Geekplus Gino 1: spedizioni in lotto verso magazzini cliente per validazione con AMR e bracci robotici (componente azione)
+
+- Sistema delimitato: umanoidi Gino 1 spediti il 2026-12-25 verso magazzini
+  operativi di clienti non nominati, in combinazione dichiarata con flotte
+  AMR e stazioni di picking a braccio robotico; numero di unità, compiti e
+  clienti non specificati.
+- Natura: industriale/tecnologica. Direzione: 1→2 solo come componente.
+  Assi: azione/manipolazione, percezione, coordinamento solo come disegno
+  di integrazione dichiarato; obiettivo «magazzino autonomo 24 ore»
+  dichiarato, non dimostrato.
+- Evidenza: E1 (annuncio aziendale via copertura secondaria, nessuna
+  prestazione misurata ai siti). Fonte:
+  https://www.chinaspecialmetal.com/news/supply-chain/robotics/Geekplus-Begins-Batch-Shipments-of-Gino-1-Humanoid-Robot-for-Warehouse-Deployment.html
+  (2026-12-25).
+- Limiti e casi negativi §11: spedizione per validazione non è esercizio
+  persistente (demo/pilota ≠ persistenza); il feedback dai compiti reali è
+  dichiarato come input per iterare i modelli, senza gate di verifica
+  documentato. Nessun delta di fase.
+
+#### 3. Componenti open source di persistenza/automodificazione: Ouroboros e agent-swarm (componenti, non sistemi in esercizio)
+
+- Sistemi delimitati: (a) `razzant/ouroboros`, agente open source con
+  identità persistente, memoria durevole tra restart, coordinamento di
+  agenti specialisti e riscrittura del proprio codice/architettura
+  dichiarate nel README (progetto dal 2026-02-16, release v7.14.8 citata
+  in copertura del 2026-12-25); (b) `AlexZihaoXu/agent-swarm`, piattaforma
+  self-hosted di flotta di agenti di coding in container isolati con layer
+  MCP di messaggistica/file condivisi/ruoli, persistenza su disco e restart
+  con l'host, memoria continua dichiarata come lavoro pianificato.
+- Natura: tecnologica/open source. Direzione: 1→2 come componenti; ambiguo
+  sull'asse governabilità per (a). Assi: persistenza, automodificazione/
+  coevoluzione (a, dichiarata senza gate documentato), interconnessione/
+  federazione solo come messaggistica intra-flotta (b), coordinamento/
+  emergenza non misurata in entrambi.
+- Evidenza: E1 per entrambi (README/copertura secondaria, nessuna misura
+  indipendente di adozione, correttezza o comportamento a lungo termine).
+  Fonti: https://aionradar.com/article/ouroboros-self-creating-ai-agent-589f35c6
+  (2026-12-25); https://github.com/AlexZihaoXu/agent-swarm (verificato
+  2026-12-25).
+- Limiti e casi negativi §11: disponibilità di codice auto-modificante o di
+  una flotta containerizzata non è un sistema persistente in esercizio
+  (componenti ≠ sistema integrato); automodificazione senza verificatore,
+  revoca o audit documentati è contro-segnale potenziale di governabilità,
+  non evidenza di Fase 2. Da non confondere con SMAT/Agentix già registrati
+  in `sik-genai-bot-sites.md`.
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-25: 6e.au pubblica un presunto vertice di Ginevra concluso con
+  linee guida IA concordate da oltre 60 nazioni e accordo firmato da 45
+  paesi (https://6e.au/20261225/regulating.html). Nessuna agenzia, atto
+  primario o fonte governativa/ONU a corroborazione nelle ricerche di
+  questo run; incompatibile con le versioni «Geneva Accord» già scartate
+  il 2026-12-24. Classificazione: E0, non registrato come atto
+  intergovernativo §12.9 né come segnale.
+
+#### Rimandi deduplicati 2026-12-25 (nessuna rinotifica)
+
+- Obs2Act, LoopRUA, Organizational AGI (arXiv:2612.31967 v2 2026-12-24),
+  RSI-Scale e contro-segnale Gravitee su identità/revoca: già in
+  `speace-macro-formation-signals-daily.md` (2026-12-25), con notifica lì
+  per convergenza corporeità/memoria/autoevoluzione e contro-segnale di
+  governabilità. Implicazione di fase solo in rimando: anche letti insieme
+  non danno E3 congiunto §5.2 in un unico sistema delimitato — i sistemi
+  sono diversi, RSI-Scale è auto-riportato e Organizational AGI è sintesi
+  E1/E2 senza organizzazione longeva dimostrata; baseline Fase 1 avanzata
+  invariata, nessun pattern convergente ai sensi della soglia di questo
+  registro oltre quanto già notificato lì.
+- New York Responsible Data Center Development Act (firmato 2026-12-23,
+  annunciato 2026-12-24; moratoria ≥36 MW, 70% rinnovabili entro 2040 per
+  ≥20 MW), consultation paper MeitY India, aggiornamento S.6088 (Trump
+  dichiara il 2026-12-24 che firmerà, firma non annunciata al mattino del
+  25) e scadenza EUDI Wallet senza wallet certificati: già in
+  `speace-macro-daily-news-report.md` (2026-12-25). Implicazione di fase
+  solo in rimando: la legge di New York, letta con l'asta PJM registrata
+  qui il 2026-12-24, rafforza il contro-segnale di metabolismo del
+  substrato (vincolo politico-energetico che si stringe mentre gli assi
+  agentici avanzano per componenti); nessun protocollo intergovernativo
+  §12.9, atti subnazionali/nazionali e consultazioni.
+- Tencent Cloud AI Gateway/AI Registry, Hao Protocol, Agentix e advisory
+  CVE-2026-159434/CVE-2026-159135 su bridge/gateway MCP: già in
+  `sik-genai-bot-sites.md` (2026-12-25). Le due advisory sono
+  contro-segnali di governabilità/audit del substrato agentico (loopback
+  non è un confine; custodia credenziali concentrata), già schedate lì.
+- Voci quantistiche del 2026-12-24 (TU Delft/QuTech, decoder BMPE, etica
+  computazione vivente): già in `b-speace-quantum-bio-news-report.md`.
+  Componenti substrato, nessuna wetware operativa.
+- Proroga Busan, S.6088 in lettura GGAP, MeitY/EUDI/New York in rimando:
+  già in `sik-ggap-g20-consequences-daily.md` (2026-12-25).
+- PJM ricircolato il 2026-12-25 con gli stessi numeri: già registrato qui
+  il 2026-12-24; nessuna evidenza nuova oltre la legge di New York sopra
+  rimandata. Unitree G1-D ricircolato: già in notizie/formazione
+  2026-12-23/24. DHL orchestrazione IA in magazzino (copertura
+  2026-12-24, cumulati senza finestra: >9.000 robot, 1,5 miliardi di pick)
+  e claim Amazon FAR-1 su ~500 robot (copertura secondaria 2026-12-24,
+  primaria non letta): non registrati come segnali, E1 promozionale/
+  secondario senza sistema delimitato misurato in finestra, in continuità
+  con la scheda «claim di flotta/persistenza» già proposta.
+- Claim «Pentagon approva drone letale pienamente autonomo SkyHunter»
+  (trackfuture.ai, ricircolato 2026-12-25): E0, nessuna primaria né agenzia
+  a corroborazione; non registrato. Le dimostrazioni reali di sciami
+  militari di dicembre (Lockheed Lion Swarm 2026-12-10, AVO 2026-12-11,
+  CCA Emerald Flag) sono fuori finestra e già in continuità con i
+  monitoraggi esistenti; nessun fenomeno bellico/geopolitico nuovo in
+  finestra oltre i controlli export già rimandati.
+- Ricerche in inglese e italiano; in italiano nessun fenomeno nuovo oltre
+  ricircolazioni (autogoverno sciami DeepMind del 2026-12-04 già noto).
+  Nessun fenomeno concreto nuovo di policrisi o regressione significativa
+  è emerso in questo run.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. La giornata è dominata da rimandi: il
+  materiale più vicino alla transizione (autoevoluzione con memoria
+  eseguibile, scheduling evoluto live a scala dichiarata, organizzazione
+  agentica persistente come obiettivo formale) è già stato notificato dal
+  monitoraggio formazione, e il contro-segnale più solido resta di
+  governabilità (identità/revoca rare a scala, advisory MCP) più il
+  vincolo di metabolismo energetico (PJM + New York).
+- Proposta: nessuna nuova; restano a scelta di Roberto la riga di
+  controllo «falsi atti §12.9» (applicata qui in forma minima dal run
+  precedente), la serie PJM/metabolismo da aggiornare solo a risultati
+  nuovi (prossimo: chapter amendment New York a gennaio 2027, backstop
+  PJM marzo 2027) e la scheda «claim di flotta/persistenza» con finestra
+  e soglia dichiarate in anticipo.
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
