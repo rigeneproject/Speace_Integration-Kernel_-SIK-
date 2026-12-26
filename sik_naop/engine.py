@@ -13,10 +13,11 @@ import hashlib
 import json
 import os
 import re
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from sik.ledger import Ledger
+from sik.ledger import Ledger, LedgerEmptyError, LedgerError
 
 from . import results
 from .config import ACTIVATION, Config, ConfigError
@@ -33,19 +34,80 @@ _COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 
 
 class RunLedger(Ledger):
-    """The kernel's ledger format, reloaded from disk. A broken chain stops everything."""
+    """Kernel ledger format, verified on load; empty/truncated/rolled-back stops all."""
 
     def __init__(self, path: Path):
         super().__init__(path)
-        if self._path.exists():
+        if not self._path.exists():
+            return
+        for attempt in range(4):
             try:
-                self._entries = [json.loads(line) for line in
-                                 self._path.read_text(encoding="utf-8").split("\n") if line.strip()]
-                intact = self.verify_chain()
-            except (ValueError, KeyError, TypeError):
-                intact = False
-            if not intact:
-                raise ConfigError("run ledger does not verify: nothing runs until the founder restores it")
+                loaded, report = Ledger.load(self._path)
+                break
+            except LedgerEmptyError as exc:
+                raise ConfigError("run ledger is empty: nothing runs until the founder restores it") from exc
+            except LedgerError as exc:
+                raise ConfigError("run ledger does not verify: nothing runs until the founder restores it") from exc
+            except OSError as exc:
+                raise ConfigError("run ledger cannot be read: nothing runs until the founder restores it") from exc
+        self._entries = loaded._entries
+        self._valid_bytes = loaded._valid_bytes
+        self._needs_newline = loaded._needs_newline
+        if report.truncated_tail:
+            # A lock-free reader may catch another operator mid-append: retry
+            # briefly only while the operator lock exists, then fail closed.
+            if (self._path.parent / ".lock").exists():
+                for _ in range(3):
+                    time.sleep(0.05)
+                    try:
+                        loaded, report = Ledger.load(self._path)
+                    except LedgerError:
+                        break
+                    if not report.truncated_tail:
+                        self._entries = loaded._entries
+                        self._valid_bytes = loaded._valid_bytes
+                        self._needs_newline = loaded._needs_newline
+                        break
+            if report.truncated_tail:
+                raise ConfigError("run ledger has a truncated tail: nothing runs until the founder restores it")
+        self._verify_checkpoint()
+
+    @property
+    def _checkpoint_path(self) -> Path:
+        return self._path.parent / "checkpoint.json"
+
+    def _verify_checkpoint(self) -> None:
+        if not self._checkpoint_path.exists():
+            return
+        try:
+            checkpoint = json.loads(self._checkpoint_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise ConfigError("run ledger checkpoint does not verify") from exc
+        entries = self.entries()
+        if not isinstance(checkpoint, dict) or checkpoint.get("format") != "sik-naop-checkpoint/1" \
+                or not entries or checkpoint.get("genesis_hash") != entries[0]["entry_hash"] \
+                or not isinstance(checkpoint.get("seq"), int) or isinstance(checkpoint.get("seq"), bool) \
+                or checkpoint["seq"] < 0 or checkpoint["seq"] >= len(entries) \
+                or checkpoint.get("head_hash") != entries[checkpoint["seq"]]["entry_hash"]:
+            raise ConfigError("run ledger checkpoint mismatch: rollback or fork detected")
+
+    def write_checkpoint(self) -> None:
+        entries = self.entries()
+        if not entries:
+            return
+        checkpoint = {"format": "sik-naop-checkpoint/1", "seq": entries[-1]["seq"],
+                      "head_hash": entries[-1]["entry_hash"],
+                      "genesis_hash": entries[0]["entry_hash"]}
+        tmp = self._checkpoint_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(checkpoint, sort_keys=True) + "\n", encoding="utf-8")
+        with open(tmp, "r+b") as f:
+            os.fsync(f.fileno())
+        os.replace(tmp, self._checkpoint_path)
+        fd = os.open(self._checkpoint_path.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
 
 
 def _date(now: int) -> datetime.date:
@@ -185,8 +247,22 @@ class Engine:
         finally:
             path.unlink(missing_ok=True)
 
+    def _reload_locked(self, now: Optional[int] = None) -> None:
+        """Reload config, ledger/checkpoint and folded state inside the lock."""
+        self.config = Config.load(self.root)
+        self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
+        self._fold()
+        entries = self.ledger.entries()
+        if now is not None and entries and now < entries[-1]["ts"]:
+            raise ConfigError("clock is behind the run ledger")
+
     def _log(self, kind: str, payload: Dict[str, Any], now: int) -> None:
-        self._apply(self.ledger.append(kind, payload, now, self.config.config_hash()))
+        entries = self.ledger.entries()
+        if entries and now < entries[-1]["ts"]:
+            raise ConfigError("clock is behind the run ledger")
+        entry = self.ledger.append(kind, payload, now, self.config.config_hash())
+        self.ledger.write_checkpoint()
+        self._apply(entry)
 
     # ---------------------------------------------------------------- tick
 
@@ -195,12 +271,11 @@ class Engine:
         report: Dict[str, Any] = {"enabled": self.config.enabled, "issued": [], "proposed": [],
                                   "accepted": [], "held": [], "rejected": [], "expired": [],
                                   "unprovenanced": [], "notices": [], "blocked": {}}
-        if not self.config.enabled:
-            return report
         with self._locked():
-            entries = self.ledger.entries()
-            if entries and now < entries[-1]["ts"]:
-                raise ConfigError("clock is behind the run ledger")
+            self._reload_locked(now)
+            report["enabled"] = self.config.enabled
+            if not self.config.enabled:
+                return report
             self._collect(now, report)
             for plan_id in self._due(now):
                 self._start(plan_id, self.config.plans[plan_id]["trigger"]["type"], now)
@@ -258,12 +333,9 @@ class Engine:
         hash that disagrees with the file on disk is an integrity error.
         A refused record writes nothing and adds no ledger entry.
         """
-        self._founder(approver)
         with self._locked():
-            # Re-fold inside the lock so the state check is not a stale
-            # snapshot from before another operator acted.
-            self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
-            self._fold()
+            self._reload_locked(now)
+            self._founder(approver)
             task = self.tasks.get(task_id)
             if task is None:
                 raise ConfigError(f"{task_id} is not a known task")
@@ -534,47 +606,53 @@ class Engine:
 
     def approve(self, task_id: str, approver: str, now: int) -> None:
         """Approve one proposed hop. The next tick issues it if unblocked."""
-        self._founder(approver)
-        task = self.tasks.get(task_id)
-        if task is None or task["state"] != "proposed":
-            raise ConfigError(f"{task_id} is not a proposed task")
-        plan = self.config.plans[self.runs[task["run_id"]]["plan_id"]]
         with self._locked():
+            self._reload_locked(now)
+            self._founder(approver)
+            task = self.tasks.get(task_id)
+            if task is None or task["state"] != "proposed":
+                raise ConfigError(f"{task_id} is not a proposed task")
+            plan = self.config.plans[self.runs[task["run_id"]]["plan_id"]]
             self._log("naop_task_approved", {"task_id": task_id, "approver": approver,
                                              "decision": plan["decision"]}, now)
 
     def start(self, plan_id: str, approver: str, now: int) -> str:
-        self._founder(approver)
-        plan = self.config.plans.get(plan_id)
-        if plan is None or not plan["enabled"]:
-            raise ConfigError(f"plan {plan_id} is unknown or disabled")
-        if self._open_run(plan_id):
-            raise ConfigError(f"plan {plan_id} already has an open run")
         with self._locked():
+            self._reload_locked(now)
+            self._founder(approver)
+            plan = self.config.plans.get(plan_id)
+            if plan is None or not plan["enabled"]:
+                raise ConfigError(f"plan {plan_id} is unknown or disabled")
+            if self._open_run(plan_id):
+                raise ConfigError(f"plan {plan_id} already has an open run")
             return self._start(plan_id, "manual", now, approver)
 
     def release(self, task_id: str, approver: str, now: int) -> None:
-        self._founder(approver)
-        if self.tasks.get(task_id, {}).get("state") != "held":
-            raise ConfigError(f"{task_id} is not held")
         with self._locked():
+            self._reload_locked(now)
+            self._founder(approver)
+            if self.tasks.get(task_id, {}).get("state") != "held":
+                raise ConfigError(f"{task_id} is not held")
             self._log("naop_result_released", {"task_id": task_id, "approver": approver}, now)
 
     def close(self, run_id: str, approver: str, now: int) -> None:
         """Stop a run. An open task is withdrawn: its result is no longer accepted."""
-        self._founder(approver)
-        if not self.runs.get(run_id, {}).get("open"):
-            raise ConfigError(f"{run_id} is not an open run")
         with self._locked():
+            self._reload_locked(now)
+            self._founder(approver)
+            if not self.runs.get(run_id, {}).get("open"):
+                raise ConfigError(f"{run_id} is not an open run")
             self._log("naop_run_closed", {"run_id": run_id, "outcome": "stopped",
                                           "approver": approver}, now)
+            self._write_inboxes(now)
 
     def resume(self, node_id: str, approver: str, now: int) -> None:
-        self._founder(approver)
-        if not any(v >= STRIKES for k, v in self.strikes.items()
-                   if k.startswith(node_id + "|")):
-            raise ConfigError(f"{node_id} is not paused")
         with self._locked():
+            self._reload_locked(now)
+            self._founder(approver)
+            if not any(v >= STRIKES for k, v in self.strikes.items()
+                       if k.startswith(node_id + "|")):
+                raise ConfigError(f"{node_id} is not paused")
             self._log("naop_node_resumed", {"node_id": node_id, "approver": approver}, now)
 
     def stop(self, approver: str, now: int, node: Optional[str] = None,
@@ -582,12 +660,13 @@ class Engine:
         """Effective stop, also while switched off: close runs, withdraw tasks,
         empty inboxes. Stopping is not disabling: due plans may start again on
         the next tick unless switch, profile or plan are disabled."""
-        if approver not in self.config.founders:
-            raise ConfigError(f"{approver!r} is not a registered founder")
         if node is not None and plan is not None:
             raise ConfigError("stop takes at most one of node and plan")
         scope = f"node:{node}" if node else f"plan:{plan}" if plan else "all"
         with self._locked():
+            self._reload_locked(now)
+            if approver not in self.config.founders:
+                raise ConfigError(f"{approver!r} is not a registered founder")
             closed = []
             for run_id, run in list(self.runs.items()):
                 if not run["open"]:

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import naop  # noqa: E402
 from sik_naop.config import ACTIVATION, RECORDS, Config, ConfigError  # noqa: E402
-from sik_naop.engine import DAY, MERGED_AT_SKEW_SECONDS, RUN_DIR  # noqa: E402
+from sik_naop.engine import DAY, MERGED_AT_SKEW_SECONDS, RUN_DIR, RunLedger  # noqa: E402
 from sik_naop.results import check, template  # noqa: E402
 from sik_naop.simulator import CHAIN, T0, Sandbox, simulate  # noqa: E402
 
@@ -696,6 +696,52 @@ class ProvenancePreflight(NaopTest):
                 ["--root", str(self.box.root), "provenance", PROBE, "--pr", "1",
                  "--commit", "a" * 40, "--merged-at", "2026-12-24T10:00:00",
                  "--approver", "synthetic"]), 2)
+
+
+class RollbackStep1(NaopTest):
+    def ledger_path(self):
+        return self.box.root / RUN_DIR / "ledger.jsonl"
+
+    def test_checkpoint_detects_rollback_to_valid_prefix(self):
+        self.begin()
+        lines = self.ledger_path().read_bytes().splitlines(keepends=True)
+        self.assertGreater(len(lines), 1)
+        self.ledger_path().write_bytes(b"".join(lines[:-1]))
+        with self.assertRaises(ConfigError):
+            self.box.engine()
+
+    def test_empty_and_truncated_ledger_fail_closed(self):
+        self.begin()
+        raw = self.ledger_path().read_bytes()
+        self.ledger_path().write_bytes(b"")
+        with self.assertRaises(ConfigError):
+            self.box.engine()
+        self.ledger_path().write_bytes(raw + b"{")
+        with self.assertRaises(ConfigError):
+            self.box.engine()
+
+    def test_complete_tail_without_newline_appends_cleanly(self):
+        self.begin()
+        self.ledger_path().write_bytes(self.ledger_path().read_bytes().rstrip(b"\n"))
+        self.box.engine().stop("synthetic", T0 + 60)
+        self.assertTrue(RunLedger(self.ledger_path()).verify_chain())
+
+    def test_stale_engine_reloads_state_and_switch(self):
+        self.box.enable(["wake-gptdot"])
+        stale = self.box.engine()
+        self.box.engine().start("wake-gptdot", "synthetic", T0)
+        with self.assertRaises(ConfigError):
+            stale.start("wake-gptdot", "synthetic", T0)
+        self.box.edit(ACTIVATION / "switch.json", enabled=False)
+        self.assertFalse(stale.tick(T0 + 60)["enabled"])
+
+    def test_backward_clock_stop_fail_closed_and_close_empties_inbox(self):
+        self.begin()
+        with self.assertRaises(ConfigError):
+            self.box.engine().stop("synthetic", T0 - 1)
+        self.box.engine().close("wake-gptdot.1", "synthetic", T0 + 60)
+        inbox = (self.box.root / RUN_DIR / "inbox" / "gptdot-exp-01.md").read_text()
+        self.assertIn("Nessun compito aperto", inbox)
 
 
 class Results(unittest.TestCase):

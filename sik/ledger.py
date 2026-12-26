@@ -62,6 +62,7 @@ class Ledger:
         # Byte length of the verified prefix when loaded with a truncated tail;
         # the next append truncates the partial line before writing.
         self._valid_bytes: Optional[int] = None
+        self._needs_newline = False
         if self._path:
             self._path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -85,9 +86,18 @@ class Ledger:
                     f.truncate(self._valid_bytes)
                     self._valid_bytes = None
                 f.seek(0, os.SEEK_END)
+                if self._needs_newline:
+                    f.write("\n")
+                    self._needs_newline = False
                 f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
+            if entry["seq"] == 0:
+                fd = os.open(self._path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(fd)
+                finally:
+                    os.close(fd)
         self._entries.append(entry)
         return entry
 
@@ -145,6 +155,8 @@ class Ledger:
         ledger._entries = entries
         if truncated_tail:
             ledger._valid_bytes = valid_bytes
+        elif raw and not raw.endswith(b"\n"):
+            ledger._needs_newline = True
         report = LedgerLoadReport(
             entries_loaded=len(entries),
             head_seq=entries[-1]["seq"],

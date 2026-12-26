@@ -98,7 +98,14 @@ limiti non superati, nodo non in pausa.
 - Un risultato malformato, mergiato tardi, di un altro nodo o con segreti è rifiutato.
 - Un risultato con testo simile a istruzioni si ferma in attesa di `release`.
 - Un risultato valido è ben formato, non necessariamente vero.
-- Il ledger è una catena di hash: se non verifica, nulla parte.
+- Il ledger è una catena di hash: se non verifica, è vuoto o ha coda
+  troncata, nulla parte. Ogni append aggiorna `run/checkpoint.json`
+  (`sik-naop-checkpoint/1`, non firmato): al caricamento il checkpoint deve
+  essere un prefisso del ledger, altrimenti rollback/fork fermano tutto.
+  Comandi e tick ricaricano config, ledger e stato dentro il lock; clock
+  dietro il ledger ferma anche `stop` (fail-closed). Procedura manuale:
+  correggere il clock o ripristinare ledger+checkpoint coerenti dalla storia
+  Git, poi rieseguire `stop`; non cancellare il checkpoint per sbloccare.
 
 **Regolazione.** Può solo rallentare. Ogni ciclo `nothing_new` raddoppia
 l'intervallo, fino a 8 volte e mai sotto il dichiarato; tre compiti consecutivi
@@ -141,8 +148,9 @@ dovuto può ripartire al tick seguente. Il primo run schedulato parte solo da
 
 - L'identità del nodo non è autenticata: `node_id` nel risultato è dichiarato.
   Vale la revisione della PR. L'autenticazione appartiene a SIK-ACHAN.
-- Il troncamento della coda del ledger non è rilevabile dal solo file: serve la
-  storia Git.
+- Checkpoint locale non firmato: rileva rollback del solo ledger, non
+  rollback coerente dell'intero volume; firma e ancoraggio off-host sono
+  Step 2 separato.
 - `tick` è protetto da lock singolo operatore (`run/.lock`). Non è pianificato.
 - Il repository è pubblico: inbox e risultati lo sono.
 
