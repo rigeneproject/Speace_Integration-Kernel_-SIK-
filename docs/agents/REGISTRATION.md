@@ -35,7 +35,9 @@ Il registro è in [README.md](README.md); lo schema è in
 5. Eseguire `python3 scripts/validate_agent_registry.py --write-index` e
    committare record, scheda e indice rigenerato. Non modificare l'indice a mano.
 6. Aprire la PR da un branch `agents/<nome>/<YYYY-MM-DD>` verso `main`, con il
-   template `agent-registration`. La PR contiene solo i tre file sopra.
+   template `agent-registration`. La PR contiene solo i tre file sopra: in
+   particolare **non** contiene il profilo NAOP
+   `activation/profiles/<node_id>.json` (vedi «Profilo NAOP» sotto).
 7. Attendere revisione e merge del fondatore. Silenzio non è approvazione;
    una PR chiusa senza merge lascia lo stato a proposta non registrata.
 
@@ -51,7 +53,37 @@ Il registro è in [README.md](README.md); lo schema è in
    e rigenerare l'indice.
 
 L'eventuale operatività dopo il mandato è un atto distinto: vedere
-[ACTIVATION.md](ACTIVATION.md) (SIK-NAOP, proposta, spenta).
+[ACTIVATION.md](ACTIVATION.md) (SIK-NAOP).
+
+## Profilo NAOP: atto separato dalla registrazione
+
+Registrazione documentale/mandato e profilo di attivazione
+(`activation/profiles/<node_id>.json`) sono atti separati, in quest'ordine:
+
+1. PR di registrazione (record, scheda, indice) e suo merge;
+2. eventuali aggiornamenti post-merge del record (`pull_request`,
+   `merge_commit`, `registered_on`, stato documentale/mandato) e loro merge;
+3. solo dopo, PR separata che crea il profilo, con `record_sha256` pinnato
+   sul record finale. Il profilo nasce disabilitato (`enabled: false`,
+   `decision: null`, `expires_on: null`): abilitarlo richiede una decisione
+   del fondatore separata e registrata, come per switch e piani.
+
+La separazione è compatibile con il codice corrente e anzi evita un pin
+già stale alla nascita: se il record cambia dopo il pin (per esempio per il
+conferimento del mandato), il nodo risulta bloccato con
+`record changed since the profile was pinned` finché il profilo non viene
+ri-pinnato (`python3 scripts/naop.py pin <node_id>`, che lo disabilita).
+
+Regola vera del caricatore (`Config.load` in `sik_naop/config.py`): **non**
+è richiesto un profilo per ogni record. `Config.load` valida i profili
+presenti (nodo presente nel registro, funzioni sottoinsieme di quelle
+assegnate dal record, decisione registrata se `enabled: true`); un record
+senza profilo carica regolarmente, ma il nodo non può ricevere compiti
+NAOP (`node_blockers`: `no activation profile`) e un piano abilitato con
+trigger non manuale che lo includa viene rifiutato. Il profilo serve quindi
+prima di qualunque operatività NAOP del nodo, non per la sua registrazione
+documentale. Creare un profilo, anche disabilitato, non è ammissione
+tecnica, promozione o attivazione.
 
 ## Aggiornamenti, sospensione, revoca
 
