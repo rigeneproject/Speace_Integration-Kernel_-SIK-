@@ -106,6 +106,13 @@ limiti non superati, nodo non in pausa.
   dietro il ledger ferma anche `stop` (fail-closed). Procedura manuale:
   correggere il clock o ripristinare ledger+checkpoint coerenti dalla storia
   Git, poi rieseguire `stop`; non cancellare il checkpoint per sbloccare.
+  Checkpoint assente con ledger non vuoto è fail-closed: per un ledger
+  legacy pre-Step 1 il fondatore esegue una tantum
+  `python scripts/naop.py checkpoint-migrate --approver <nome>`, che
+  dichiara la baseline corrente. Se la scrittura checkpoint fallisce dopo
+  un append riuscito, l'errore dichiara che l'entry è registrata e il
+  checkpoint si riallinea al prossimo comando mutante: non ritentare alla
+  cieca. Anche da spenta, `tick` prende il lock e ricarica fail-closed.
 
 **Regolazione.** Può solo rallentare. Ogni ciclo `nothing_new` raddoppia
 l'intervallo, fino a 8 volte e mai sotto il dichiarato; tre compiti consecutivi
@@ -150,7 +157,8 @@ dovuto può ripartire al tick seguente. Il primo run schedulato parte solo da
   Vale la revisione della PR. L'autenticazione appartiene a SIK-ACHAN.
 - Checkpoint locale non firmato: rileva rollback del solo ledger, non
   rollback coerente dell'intero volume; firma e ancoraggio off-host sono
-  Step 2 separato.
+  Step 2 separato, che deve riusare l'envelope firmato esistente con campo
+  dominio `naop`, senza un secondo schema di firma.
 - `tick` è protetto da lock singolo operatore (`run/.lock`). Non è pianificato.
 - Il repository è pubblico: inbox e risultati lo sono.
 

@@ -36,8 +36,9 @@ _COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 class RunLedger(Ledger):
     """Kernel ledger format, verified on load; empty/truncated/rolled-back stops all."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, allow_missing_checkpoint: bool = False):
         super().__init__(path)
+        self._allow_missing_checkpoint = allow_missing_checkpoint
         if not self._path.exists():
             return
         for attempt in range(4):
@@ -78,12 +79,17 @@ class RunLedger(Ledger):
 
     def _verify_checkpoint(self) -> None:
         if not self._checkpoint_path.exists():
+            if self.entries() and not self._allow_missing_checkpoint:
+                raise ConfigError(
+                    "run ledger checkpoint missing: run checkpoint-migrate once "
+                    "for a legacy ledger, otherwise restore ledger+checkpoint")
             return
         try:
             checkpoint = json.loads(self._checkpoint_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             raise ConfigError("run ledger checkpoint does not verify") from exc
         entries = self.entries()
+        self.checkpoint_seq = checkpoint.get("seq") if isinstance(checkpoint, dict) else None
         if not isinstance(checkpoint, dict) or checkpoint.get("format") != "sik-naop-checkpoint/1" \
                 or not entries or checkpoint.get("genesis_hash") != entries[0]["entry_hash"] \
                 or not isinstance(checkpoint.get("seq"), int) or isinstance(checkpoint.get("seq"), bool) \
@@ -251,8 +257,11 @@ class Engine:
         """Reload config, ledger/checkpoint and folded state inside the lock."""
         self.config = Config.load(self.root)
         self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
-        self._fold()
         entries = self.ledger.entries()
+        if entries and getattr(self.ledger, "checkpoint_seq", None) is not None \
+                and self.ledger.checkpoint_seq < entries[-1]["seq"]:
+            self.ledger.write_checkpoint()  # realign a lagging checkpoint
+        self._fold()
         if now is not None and entries and now < entries[-1]["ts"]:
             raise ConfigError("clock is behind the run ledger")
 
@@ -261,8 +270,28 @@ class Engine:
         if entries and now < entries[-1]["ts"]:
             raise ConfigError("clock is behind the run ledger")
         entry = self.ledger.append(kind, payload, now, self.config.config_hash())
-        self.ledger.write_checkpoint()
+        try:
+            self.ledger.write_checkpoint()
+        except OSError as exc:
+            self._apply(entry)
+            raise ConfigError(
+                "entry recorded but checkpoint write failed: checkpoint will "
+                "realign on the next mutating command; do not retry blindly") from exc
         self._apply(entry)
+
+    @classmethod
+    def migrate_checkpoint(cls, root: Path, approver: str) -> dict:
+        """One-time legacy migration: founder declares current ledger baseline."""
+        root = Path(root)
+        config = Config.load(root)
+        if approver not in config.founders:
+            raise ConfigError(f"{approver!r} is not a registered founder")
+        ledger = RunLedger(root / RUN_DIR / "ledger.jsonl",
+                           allow_missing_checkpoint=True)
+        if not ledger.entries():
+            raise ConfigError("no run ledger entries to checkpoint")
+        ledger.write_checkpoint()
+        return {"checkpoint_migrated": True, "seq": ledger.entries()[-1]["seq"]}
 
     # ---------------------------------------------------------------- tick
 
