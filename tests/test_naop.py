@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import naop  # noqa: E402
 from sik_naop.config import ACTIVATION, RECORDS, Config, ConfigError  # noqa: E402
-from sik_naop.engine import DAY, MERGED_AT_SKEW_SECONDS, RUN_DIR, RunLedger  # noqa: E402
+from sik_naop.engine import DAY, MERGED_AT_SKEW_SECONDS, RUN_DIR, Engine, RunLedger  # noqa: E402
 from sik_naop.results import check, template  # noqa: E402
 from sik_naop.simulator import CHAIN, T0, Sandbox, simulate  # noqa: E402
 
@@ -742,6 +742,32 @@ class RollbackStep1(NaopTest):
         self.box.engine().close("wake-gptdot.1", "synthetic", T0 + 60)
         inbox = (self.box.root / RUN_DIR / "inbox" / "gptdot-exp-01.md").read_text()
         self.assertIn("Nessun compito aperto", inbox)
+
+    def test_missing_checkpoint_fail_closed_and_migration(self):
+        self.begin()
+        (self.box.root / RUN_DIR / "checkpoint.json").unlink()
+        with self.assertRaises(ConfigError):
+            self.box.engine()
+        with self.assertRaises(ConfigError):
+            Engine.migrate_checkpoint(self.box.root, "someone-else")
+        out = Engine.migrate_checkpoint(self.box.root, "synthetic")
+        self.assertTrue(out["checkpoint_migrated"])
+        self.box.engine()
+
+    def test_checkpoint_write_failure_distinct_and_realigns(self):
+        self.begin()
+        original = RunLedger.write_checkpoint
+        RunLedger.write_checkpoint = lambda self: (_ for _ in ()).throw(OSError("boom"))
+        try:
+            with self.assertRaisesRegex(ConfigError, "entry recorded"):
+                self.box.engine().stop("synthetic", T0 + 60)
+        finally:
+            RunLedger.write_checkpoint = original
+        checkpoint = json.loads((self.box.root / RUN_DIR / "checkpoint.json").read_text())
+        self.assertLess(checkpoint["seq"], len(self.ledger_path().read_bytes().splitlines()) - 1)
+        self.box.engine().tick(T0 + 120)
+        checkpoint = json.loads((self.box.root / RUN_DIR / "checkpoint.json").read_text())
+        self.assertEqual(checkpoint["seq"], len(self.ledger_path().read_bytes().splitlines()) - 1)
 
 
 class Results(unittest.TestCase):

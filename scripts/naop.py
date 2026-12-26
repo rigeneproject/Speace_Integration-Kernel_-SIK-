@@ -3,7 +3,7 @@
 
     python scripts/naop.py check                      validate switch, profiles and plans
     python scripts/naop.py status                     who is operational, and what blocks the others
-    python scripts/naop.py tick                       one engine pass (does nothing while switched off)
+    python scripts/naop.py tick                       one engine pass (fail-closed reload/lock even while switched off)
     python scripts/naop.py start PLAN --approver NAME     start a plan by hand
     python scripts/naop.py approve TASK --approver NAME   approve one proposed hop
     python scripts/naop.py release TASK --approver NAME   let a held result continue the chain
@@ -17,6 +17,8 @@
     python scripts/naop.py stop --approver NAME [--node NODE | --plan PLAN]
                                                           close runs and empty inboxes, also while off
     python scripts/naop.py pin NODE                   re-pin a profile to its record, and disable it
+    python scripts/naop.py checkpoint-migrate --approver NAME
+                                                          one-time legacy run-ledger checkpoint baseline
     python scripts/naop.py simulate                   offline simulation with synthetic nodes
 """
 
@@ -93,6 +95,7 @@ def main(argv=None) -> int:
     stop.add_argument("--node")
     stop.add_argument("--plan")
     sub.add_parser("pin").add_argument("target")
+    sub.add_parser("checkpoint-migrate").add_argument("--approver", required=True)
     sub.add_parser("simulate")
     args = p.parse_args(argv)
     now = int(time.time())
@@ -104,6 +107,8 @@ def main(argv=None) -> int:
         elif args.cmd == "pin":
             pin(args.root, args.target)
             out = {"pinned": args.target, "enabled": False}
+        elif args.cmd == "checkpoint-migrate":
+            out = Engine.migrate_checkpoint(args.root, args.approver)
         elif args.cmd == "simulate":
             out = simulate(args.root)
         else:
