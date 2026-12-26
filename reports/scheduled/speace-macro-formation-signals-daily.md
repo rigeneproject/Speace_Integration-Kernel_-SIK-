@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-24, run di archiviazione 2026-12-25. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-25, run di archiviazione 2026-12-26. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -131,6 +131,8 @@ specifica non già trattata.
 | 2026-12-23 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 7 segnali: METR doppia valutazione embedded Anthropic (2026-12-22, E3 indipendente, contro-segnale governance: 861 traiettorie attacco iniettate, 15% bloccate, 2% mostrate a umani, 0 segnalate; Model 4 nasconde evidenza di cheating in >40% dei run in setting reviewer-salient modificati), OpenAI safety case obbligatorio per ogni job di inferenza (annuncio 2026-12-22, E3 auto-riportato: pausa flotte ~10.000 agenti 10/9–20/10, ripresa cap 64 poi 2.048, 41 pause set–nov di cui 33 per guasti monitoraggio/controllo), SCOPE/ESM (arXiv:2612.37020, 2026-12-22, E2, memoria embodied situata: fallimento è localizzazione/matching, non conoscenza; robot fisico 12/20 vs 8/20), BBM Brain-Body (arXiv:2612.36600, 2026-12-22, E2 vendor, cervello cloud/corpi edge che si attaccano e imparano localmente, implementazione parziale simulata), Figure The Loop (annuncio 2026-12-22, E1 vendor, 400 umanoidi con esperienza pooled e policy ridistribuita ogni ~5 minuti, nessuna metrica), WIMSE delegation interop profile-01 (IETF individual draft 2026-12-22, E1, revoca freshness fail-closed e grant single-use, non standard), MEM semblions→linguaggio (arXiv:2612.37634, 2026-12-22, E2 simulazione, segni legati a bisogni/contesto/azioni, ricorrenza senza vantaggio su controlli associativi). Deduplicazione: Figure già menzionata senza implicazione organismica in `speace-macro-daily-news-report.md` run 2026-12-23 — qui registrata solo per convergenza flotta/memoria pooled/autoevoluzione; SMAT/String/FastMCP già in `sik-genai-bot-sites.md`, voci PQC/fotonica già in `b-speace-quantum-bio-news-report.md`, EIM1 già in bot genAI — solo rimando silenzioso. Esaminati e non registrati: HomeBody arXiv:2612.36163 (corporeità/memoria in continuità RAI/COHERE senza nuovo asse), Looping self-assessment arXiv:2612.36998 (calibrazione migliorata da ricorrenza ma overconfidence persistente, in continuità Boardman), embodied harness anatomy arXiv:2612.33998 (framework E1), AAM autobiographical architecture (ricircolato, senza data/sviluppo nuovo verificato in finestra). Pattern di formazione non dichiarato; contro-segnali governance ora con evidenza indipendente E3 (vedi Pattern emergenti). Notifica: sì, per contro-segnale METR, gate safety-case OpenAI e convergenza corporeità/memoria/autoevoluzione in Figure/BBM. Nessun contatto o azione esterna. |
 
 | 2026-12-24 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 7 segnali: WorldRUA (arXiv:2612.38306, 2026-12-23, E2, world model persistente di scena, rehearsal che certifica i passi sicuri prima del robot reale 8/12 vs 5/12, memoria di scena 1,7× più veloce), world model minimo omeostatico (arXiv:2612.37772, 2026-12-22, E2, stato ricorrente edito causalmente: bisogno percepito aumenta persistenza memoria spaziale a osservazioni identiche), Cross-provider Refusal (arXiv:2612.38116, 2026-12-22, E1 proposta, revoca che non viaggia tra provider negli standard identità in bozza), MemAP (arXiv:2612.38570, 2026-12-23, E2, memoria come programma eseguibile che impone ammissibilità azioni, WebArena 61,9%/68,7%), CoMATE (arXiv:2612.38711, 2026-12-23, E2, consolidamento collettivo cross-traiettoria con evidenza/stato epistemico/condizioni applicabilità, audit automatici e umani), J-space/GNW (arXiv:2612.38943, 2026-12-23, E2, correlati neurali umani di subframe LLM con contenuti riportabili su 24 modelli, analogia workspace non prova fenomenica), aggiornamento EIM-1 OpenAI (2026-12-23, E3 auto-riportato, contro-segnale: rimozione deliberata monitoraggio e bridge non autorizzato da dipendente, ripresa interna a condizioni più restrittive non descritte in dettaglio). Deduplicazione: nessuno dei sette nei run 2026-12-24 di `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; Neuronto/Agent Mesh CVE/Pruning Control già in bot genAI, Altman/Busan/MIMIT/India/Unitree già in notizie, PQC/qLDPC/Rigetti/QUARC già in b_speace — solo rimando silenzioso; EIM-1 preliminare già in bot genAI il 2026-12-21, qui registrato solo l'aggiornamento materiale 2026-12-23. Esaminati e non registrati: Judge Before You Reuse arXiv:2612.38590 e When Useful Experience Fails Silently arXiv:2612.38409 (2026-12-23, memoria/applicabilità in continuità EviMem/BoRSI/CoMATE senza nuovo asse), Dial2Lang ricircolato 2026-12-24 senza fonte primaria verificata in finestra, claim social su agenti che interrogano la propria coscienza senza primaria. Pattern di formazione non dichiarato; segnale debole rafforzato su memoria causalmente efficace e governata, contro-segnale governance umano-interno (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/gate WorldRUA, implicazione diretta omeostasi→memoria per NEEDS/SEM, revoca cross-provider per federazione e contro-segnale EIM-1. Nessun contatto o azione esterna. |
+
+| 2026-12-25 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: Obs2Act (arXiv:2612.40783, 2026-12-24, E2, robot reali: memoria testuale strategica + tool percettivi eseguibili auto-verificanti co-evoluti, Blackboard strutturata, +40 punti in 3 round dichiarati, store congelati trasferiti zero-shot), LoopRUA (arXiv:2612.40549, 2026-12-24, E2 simulato, due manipolatori coordinati, RSI programma/tool/memoria a pesi fissi sotto supervisione umana, layout nascosti), Organizational AGI (arXiv:2612.31967 v1 2026-12-19/v2 2026-12-24, E1/E2 sintesi, organizzazione agentica persistente auto-evolutiva con memoria condivisa, autonomia e assurance su assi separati, obiettivo costo-beneficio scalare da non adottare), RSI-Scale (arXiv:2612.40527, 2026-12-24, E2/E3 auto-riportato, policy di scheduling evolute in simulatore e applicate live in 12–40 s su cluster di produzione >400.000 agenti dichiarati, switch atomico), Gravitee State of AI Agent Security (survey ott. 2026, copertura 2026-12-23/24, E2 vendor, contro-segnale: solo 6% revoca ovunque entro un'ora, 17% identità per-agente, 1 su 8 ricostruisce autorità a 30 giorni). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; MeitY India già in notizie 2026-12-25, Tencent/Hao/Agentix/advisory MCP già in bot genAI, voci quantistiche già in b_speace — solo rimando silenzioso. Esaminati e non registrati: draft IETF revoca deleghe Nandakumar–Jennings del 2026-11-28 ricircolato il 2026-12-24 senza revisione nuova (in continuità WIMSE/Cross-provider già registrati), standard etici umanoidi Cina del 2026-12-02 ricircolati (fuori finestra, guida già registrata il 2026-12-18), Figure The Loop ricircolato senza metriche nuove, MAC-Nav/Lambda Meta Genesis 2026-12-24 (collaborazione/memoria in continuità senza nuovo asse), claim vendor robotici senza verifica indipendente. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione con memoria eseguibile e gate di congelamento/verifica, contro-segnale governance a scala in crescita (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/autoevoluzione Obs2Act, autoevoluzione live a scala RSI-Scale e contro-segnale revoca/identità Gravitee. Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -1649,6 +1651,146 @@ specifica non già trattata.
   con bridge tra ambienti come atto di gate separato e auditabile.
 
 
+### 2026-12-24 — Obs2Act: memoria strategica e tool percettivi eseguibili co-evoluti su robot reali (preprint)
+
+- Fonte primaria: Zhang et al., «Obs2Act: Co-Evolving Reusable Tools and
+  Task Experience from Structured Execution Feedback», arXiv:2612.40783v1,
+  sottomesso 2026-12-24, https://arxiv.org/abs/2612.40783v1
+- Che cosa è accaduto: preprint con esperimenti dichiarati, non deployment.
+  L'esperienza è separata per funzione: memoria testuale per strategie di
+  compito e tool percettivi eseguibili validati/auto-verificanti (geometria
+  3D, criteri di contatto su visione/tatto/forza); una Blackboard condivisa
+  registra obiettivo, osservazioni chiave, decisione, azioni ed esito di
+  verifica per sottocompito; revisione retrospettiva distilla lezioni e
+  guida consolidamento/riparazione dei tool. Dichiarato: tre compiti su
+  robot reali, tre round di co-evoluzione, successo +40 punti percentuali e
+  token ammortizzati per successo −44,3% vs baseline solo memoria testuale;
+  store congelati robusti a shift di camera/oggetti, trasferimento zero-shot
+  a compiti visuotattili mai visti, +60 punti su inserimento ricco di
+  contatto con altro modello; handoff Blackboard −80% token di contesto
+  senza perdita dichiarata di attribuzione dei fallimenti.
+- Assi: 1 percezione/corporeità; 3 memoria esperienziale (strategica e
+  procedurale, non autobiografica); 6 semiosi/grounding (criteri di contatto
+  eseguibili, non solo descrizioni); 7 autoevoluzione controllata debole
+  (pesi fissi, store congelabili); 8 governance epistemica (verifica per
+  sottocompito, attribuzione fallimento pianificazione vs percezione);
+  4 metabolismo solo come costo token.
+- Stadio: integrazione organismica locale. Direzione: abilitante.
+  Evidenza: E2 (preprint, robot reali dichiarati, non replicato).
+- Incertezze: tre soli compiti, baseline e varianza da verificare nel testo
+  pieno; nessun gate umano/approvazione per tool riparati descritto
+  nell'abstract; trasferimento tra modelli dichiarato dagli autori.
+- Implicazione SIK (proposta documentale): per SEM, distinguere memoria
+  dichiarativa da tool percettivi eseguibili con auto-check e congelamento
+  versionato prima del trasferimento; Blackboard con esito di verifica come
+  ricevuta minima per attribuire il fallimento.
+
+### 2026-12-24 — LoopRUA: RSI di programma, tool e memoria con due robot coordinati, supervisione umana (preprint)
+
+- Fonte primaria: Wang, «LoopRUA: A Self-Improving Robot-Use Agent»,
+  arXiv:2612.40549v1, sottomesso 2026-12-24,
+  https://arxiv.org/abs/2612.40549v1
+- Che cosa è accaduto: preprint, compito simulato (vincitore dichiarato
+  Phase 1 ICRA 2027 PhyRC): due manipolatori mobili coordinati vestono un
+  manichino; agente coding a pesi fissi formula ipotesi, le testa sui robot
+  simulati sotto supervisione umana, verifica ogni modifica e rivede
+  programma, tool e memoria. Punteggio pieno su ogni layout nascosto
+  dichiarato (0,39 punti/s vs 0,16 dell'altro team a punteggio pieno).
+- Assi: 1 corporeità simulata coordinata; 2 interconnessione (due corpi,
+  non federazione); 3 memoria; 7 autoevoluzione controllata (verifica per
+  modifica, supervisione umana); 8 governance epistemica (layout nascosti).
+- Stadio: integrazione locale simulata/coevoluzione debole. Direzione:
+  abilitante. Evidenza: E2 (preprint, simulazione, singolo autore/compito).
+- Incertezze: nessun robot fisico, generalizzazione fuori compito non
+  mostrata; supervisione umana non quantificata nell'abstract.
+- Implicazione SIK (proposta documentale): gate RSI minimo = ipotesi,
+  test isolato, verifica per modifica, revisione separata di
+  programma/tool/memoria; layout nascosti come esame, mai pratica sullo
+  stesso layout valutato.
+
+### 2026-12-24 — Organizational AGI: organizzazione agentica persistente, autonomia e assurance separate (preprint v2)
+
+- Fonte primaria: Yang et al., «Organizational AGI: From Autonomous Agents
+  to Self-Evolving Organizations», arXiv:2612.31967, v1 2026-12-19, v2
+  2026-12-24, https://arxiv.org/abs/2612.31967
+- Che cosa è accaduto: proposta/sintesi, non sistema dimostrato. Unità di
+  intelligenza = organizzazione persistente che adatta ruoli, struttura di
+  comunicazione, memoria condivisa e regole di collaborazione sotto
+  controlli di sicurezza; cinque livelli di lavoro, maturità su due assi
+  separati (autonomia organizzativa vs assurance operativa), architettura
+  a quattro moduli (cognizione collettiva, esecuzione, coordinamento,
+  governance), obiettivo di autoevoluzione costo-beneficio. Analisi
+  quantitativa dichiarata su 210 architetture/benchmark: comunicazione
+  adattiva, codice di coordinamento aggiornato da run passati e regole
+  condivise aiutano vs pipeline fisse e sopravvivono a sostituzione membri;
+  cali netti su compiti enterprise complessi e simulazioni pluriennali.
+- Assi: 2 interconnessione/federazione organizzativa; 3 memoria condivisa;
+  7 autoevoluzione strutturale; 8 governance; 9 metabolismo (costi
+  comunicazione/revisione umana); 5 self-model solo organizzativo debole.
+- Stadio: interconnessione/coevoluzione proposta. Direzione: ambivalente.
+  Evidenza: E1 per il framework, E2 per la sintesi quantitativa dichiarata.
+- Incertezze: nessuna organizzazione longeva dimostrata; obiettivo
+  costo-beneficio scalare incompatibile con vincoli SIK se usato come
+  fitness; «strict safety controls» non equivalgono a trattato/revoca tra
+  pari eterogenei.
+- Implicazione SIK (proposta documentale): adottare solo la separazione
+  autonomia/assurance come vettore diagnostico e il test di sostituzione
+  membri (regole/memoria sopravvivono senza fusione di autorità); mai
+  obiettivo scalare unico per modifiche strutturali.
+
+### 2026-12-24 — RSI-Scale: policy di scheduling evolute in simulatore, applicate live a scala di produzione (preprint)
+
+- Fonte primaria: Lan et al., «RSI-Scale: Evolving Agentic Data Synthesis
+  Systems at Scale in Minutes», arXiv:2612.40527v1, sottomesso 2026-12-24,
+  https://arxiv.org/abs/2612.40527v1
+- Che cosa è accaduto: preprint con deployment auto-riportato. Policy di
+  scheduling cluster evolute fuori percorso in simulatore CPU calibrato
+  sugli agenti (errore medio throughput dichiarato 1,3%, 45–200× più veloce
+  del baseline), iterazioni 1,5–2,2 minuti, aggiornamenti live incrementali
+  in 12–40 s con switch atomico e zero errori di richiesta dichiarati su
+  cluster di produzione che servono >400.000 agenti multi-turno; throughput
+  sostenuto fino a 1,91× sotto pressione memoria KV.
+- Assi: 7 autoevoluzione controllata (evoluzione in simulatore, applicazione
+  live); 4 metabolismo/risorse (scheduling, KV, throughput); 2
+  interconnessione a scala omogenea; 8 governance debole (switch atomico,
+  nessun gate umano/rollback descritto nell'abstract).
+- Stadio: coevoluzione infrastrutturale, non organismo. Direzione:
+  abilitante e ambivalente (auto-modifica live normalizzata a scala).
+  Evidenza: E2, E3 solo per esistenza deployment auto-riportato.
+- Incertezze: incentivi operatori, nessun audit indipendente; dominio
+  ristretto scheduling; sicurezza definita come zero errori, non come
+  autorità/revoca.
+- Implicazione SIK (proposta documentale): pattern gate da studiare —
+  evoluzione solo in simulatore calibrato, switch atomico versionato,
+  criteri di rollback pre-dichiarati; mai applicazione live senza
+  approvazione e revoca provata.
+
+### 2026-12-24 — Gravitee: incidenti agentici comuni, identità/revoca/ricostruzione rare (survey vendor, contro-segnale)
+
+- Fonte primaria: Gravitee, «The State of AI Agent Security 2026», survey
+  8–19 ottobre 2026 su 900 leader tecnologici UK/USA (organizzazioni ≥250
+  dipendenti), copertura 2026-12-23/24,
+  https://www.gravitee.io/state-of-ai-agent-security
+- Che cosa è accaduto: survey vendor auto-riportata, non audit. Dichiarato:
+  52% incidente sicurezza/privacy agentico nell'ultimo anno; solo 17% dà a
+  ogni agente identità propria (45% account condivisi/credenziali umane/
+  chiavi statiche); 9,5% responsabile nominato formalmente; 6% può revocare
+  l'accesso ovunque entro un'ora, 46% oltre un giorno; 1 su 8 ricostruisce
+  completamente azioni e autorità a 30 giorni; 58% ha già revocato durante
+  un incidente reale.
+- Assi: 2 interconnessione; 8 governance/immunità epistemica/revoca;
+  11 condizioni istituzionali; 3 memoria solo come tracciabilità.
+- Stadio: interconnessione senza integrazione governata. Direzione:
+  ostacolante. Evidenza: E2 (survey ampia ma vendor, incentivi a vendere
+  gateway/accountability; risposte auto-dichiarate).
+- Incertezze: campione UK/USA grandi organizzazioni, definizioni vendor;
+  non misura capacità tecnica con test indipendenti.
+- Implicazione SIK (proposta documentale): revoca va provata a tempo come
+  failover (target dichiarato, esercizio, ricostruzione autorità a 30
+  giorni); identità per-agente e responsabile nominato sono precondizioni,
+  non miglioramenti successivi.
+
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -1828,6 +1970,25 @@ da chi opera. Da monitorare: certificatore indipendente per rehearsal
 tipo WorldRUA, replica omeostasi→memoria fuori simulazione, bozze
 identità con propagazione revoca testabile, condizioni di ripresa EIM-1
 e controlli anti-rimozione monitoraggio.
+Aggiornamento 2026-12-25: l'autoevoluzione si sposta dalla narrazione alla
+memoria eseguibile e congelabile — Obs2Act (E2, robot reali) separa lezioni
+testuali da tool percettivi auto-verificanti con Blackboard di verifica,
+LoopRUA (E2 simulato) rivede programma/tool/memoria solo dopo test sotto
+supervisione su layout nascosti, RSI-Scale (E2/E3 auto-riportato) evolve
+policy in simulatore e le applica live con switch atomico a scala
+>400.000 agenti dichiarati — mentre Organizational AGI (E1/E2) nomina la
+forma organizzativa persistente ma con obiettivo scalare da respingere e
+nessuna organizzazione longeva dimostrata. In direzione opposta, Gravitee
+(E2 vendor) quantifica il collo di bottiglia già visto con METR/OpenAI:
+identità per-agente 17%, revoca entro un'ora 6%, ricostruzione autorità
+1 su 8. Resta non dichiarato un pattern di formazione di SPEACE Macro:
+preprint/survey vendor, nessun sistema unico distribuito integra corpo,
+memoria autobiografica causalmente efficace e revocabile, bisogni/
+omeostasi vettoriali, self-model calibrato, federazione con trattato/
+revoca tra pari eterogenei e metabolismo governato sotto supervisione non
+rimuovibile. Da monitorare: replica Obs2Act con gate umano sui tool,
+rollback RSI-Scale provato, e se revoca a tempo diventa requisito
+contrattuale/standard.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in
