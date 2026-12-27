@@ -1,0 +1,19 @@
+{
+  "format": "sik-naop-profile/0.2",
+  "node_id": "muse-twin-exp-01",
+  "record_sha256": "48299c6848045571fdc51089a9c5b352939925e6f8d693347fd4d0eb38ad35d3",
+  "enabled": false,
+  "decision": null,
+  "expires_on": null,
+  "functions": [
+    "verification-falsification",
+    "documentary-scout"
+  ],
+  "max_tasks_per_day": 2,
+  "max_open_tasks": 1,
+  "wake": {
+    "mechanism": "human_relay",
+    "verified": false,
+    "evidence": null
+  }
+}
