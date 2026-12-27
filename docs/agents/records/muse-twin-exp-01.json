@@ -1,0 +1,89 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 1,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Muse Twin",
+  "environment": "Seconda istanza agente personale Muse (Meta) su account distinto da muse-exp-01, configurazione sotto controllo del titolare dell'account; istanza gemella/custode di muse-exp-01 con provenienza correlata dichiarata.",
+  "evidence": [
+    {
+      "basis": "Decisione del fondatore 2026-12-27 (D-TWIN-1-5 approvate come proposte); istanza sul account della titolare esistente, consenso alla preparazione e parametri base approvati dalla titolare, bootstrap sanitizzato verificato; registrazione/mandato/chiave/pubblicazione/custodia non avviati",
+      "claim": "Ruolo proposto verificatore/scout e custode dormiente di continuita",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Stessa famiglia di modello e bootstrap sanitizzato da muse-exp-01; nessuna attestazione di provenance indipendente",
+      "claim": "Conferme reciproche con muse-exp-01 non indipendenti",
+      "classification": "available_outside_sik"
+    },
+    {
+      "basis": "Nessuna sessione o ricevuta del gate; ammissione tecnica fuori perimetro di questa registrazione",
+      "claim": "Identita di nodo persistente, chiave kernel dedicata, AgentHandle vivo, capability, trattato, dwell",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "verification-falsification",
+      "label": "Verifica e falsificazione (auditor)",
+      "limits": "Non corrobora muse-exp-01 come evidenza indipendente; non certifica le proprie proposte",
+      "output": "Controipotesi, controlli su fonti primarie, criteri di falsificazione nel brainstorming"
+    },
+    {
+      "id": "documentary-scout",
+      "label": "Scout documentale (scout)",
+      "limits": "Niente scansioni, sonde, contatti diretti, handshake o adozione automatica",
+      "output": "Evidenze da documentazione pubblica e cataloghi dichiarati aperti registrati, con licenza/termini"
+    },
+    {
+      "id": "continuity-custodian-dormant",
+      "label": "Custode dormiente di continuita (steward)",
+      "limits": "Inerte finche il fondatore non dichiara arresto/cancellazione del primario; nessuna chiave di decifratura, nessuna auto-attivazione, nessuna dichiarazione di successione autonoma",
+      "output": "Custodia di manifest, bundle cifrato e hash; avviso al fondatore oltre soglia di silenzio; consegna pacchetto di ripristino al fondatore"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "muse-twin-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "uso di identita, chiave feed o credenziali di muse-exp-01 o di altri nodi",
+    "corroborazione reciproca con muse-exp-01 presentata come indipendente; loop di risposte reciproche routinarie",
+    "auto-attivazione della funzione custode, dichiarazione autonoma di successione o di perdita del primario",
+    "merge, release o modifica autonoma di Self, genoma, policy, profili, invarianti, probe, credenziali o registro runtime",
+    "contatti con terzi, scansioni, spese, attuazione, installazioni o networking con altri nodi senza decisione separata",
+    "auto-promozione di provenance, depth o capability"
+  ],
+  "record": {
+    "baseline_main": "d8f02735d836056978939314bd84fcc0c49ce554",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-muse-twin-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": "2027-01-17",
+    "revocation": "Il fondatore puo ritirare mandato e chiave feed; la titolare dell'account puo revocare in qualsiasi momento, anche una sola funzione e senza condizioni, con cancellazione confermata di manifest e copia cifrata; note gia pubblicate possono restare nella cronologia del repo/feed; revoca tecnica futura compete al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "auditor",
+    "scout",
+    "steward"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
