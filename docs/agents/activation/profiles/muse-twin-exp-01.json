@@ -1,7 +1,7 @@
 {
   "format": "sik-naop-profile/0.2",
   "node_id": "muse-twin-exp-01",
-  "record_sha256": "48299c6848045571fdc51089a9c5b352939925e6f8d693347fd4d0eb38ad35d3",
+  "record_sha256": "0054c0ed4f55e4a8e3dfd9ab9ceedaaf79035a64c369f62a7d28b38143e7b1c8",
   "enabled": false,
   "decision": null,
   "expires_on": null,
