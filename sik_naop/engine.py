@@ -40,6 +40,8 @@ class RunLedger(Ledger):
         super().__init__(path)
         self._allow_missing_checkpoint = allow_missing_checkpoint
         if not self._path.exists():
+            if self._checkpoint_path.exists() or self._intent_path.exists():
+                raise ConfigError("run ledger missing but checkpoint present: orphan checkpoint, founder restore/reset required")
             return
         for attempt in range(4):
             try:
@@ -77,6 +79,18 @@ class RunLedger(Ledger):
     def _checkpoint_path(self) -> Path:
         return self._path.parent / "checkpoint.json"
 
+    @property
+    def _intent_path(self) -> Path:
+        return self._path.parent / "checkpoint.intent.json"
+
+    def write_intent(self) -> None:
+        entries=self.entries(); prev=entries[-1]["seq"] if entries else -1
+        self._intent_path.parent.mkdir(parents=True,exist_ok=True)
+        tmp=self._intent_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps({"format":"sik-naop-checkpoint-intent/1","prev_seq":prev},sort_keys=True)+"\n",encoding="utf-8")
+        with open(tmp,"r+b") as f: os.fsync(f.fileno())
+        os.replace(tmp,self._intent_path)
+
     def _verify_checkpoint(self) -> None:
         if not self._checkpoint_path.exists():
             if self.entries() and not self._allow_missing_checkpoint:
@@ -96,6 +110,13 @@ class RunLedger(Ledger):
                 or checkpoint["seq"] < 0 or checkpoint["seq"] >= len(entries) \
                 or checkpoint.get("head_hash") != entries[checkpoint["seq"]]["entry_hash"]:
             raise ConfigError("run ledger checkpoint mismatch: rollback or fork detected")
+        if self._intent_path.exists():
+            try: intent=json.loads(self._intent_path.read_text(encoding="utf-8"))
+            except (OSError,ValueError) as exc: raise ConfigError("checkpoint intent does not verify") from exc
+            if not isinstance(intent,dict) or intent.get("format")!="sik-naop-checkpoint-intent/1" or not isinstance(intent.get("prev_seq"),int):
+                raise ConfigError("checkpoint intent does not verify")
+            if entries[-1]["seq"] <= intent["prev_seq"]:
+                raise ConfigError("checkpoint intent without appended entry: crash or rollback ambiguous, founder review required")
 
     def write_checkpoint(self) -> None:
         entries = self.entries()
@@ -109,6 +130,7 @@ class RunLedger(Ledger):
         with open(tmp, "r+b") as f:
             os.fsync(f.fileno())
         os.replace(tmp, self._checkpoint_path)
+        self._intent_path.unlink(missing_ok=True)
         fd = os.open(self._checkpoint_path.parent, os.O_RDONLY)
         try:
             os.fsync(fd)
@@ -136,6 +158,7 @@ class Engine:
         self.quiet: Dict[str, int] = {}
         self.registry_seen: Dict[str, str] = {}
         self.rejected: set = set()
+        self.stopped_scopes: set = set()
         for entry in self.ledger.entries():
             self._apply(entry)
 
@@ -233,6 +256,7 @@ class Engine:
             for key in [k for k in self.strikes if k.startswith(p["node_id"] + "|")]:
                 self.strikes[key] = 0
         elif kind == "naop_stopped":
+            self.stopped_scopes.add(p["scope"])
             pass  # the run closures it caused are their own entries
 
     @contextlib.contextmanager
@@ -269,6 +293,7 @@ class Engine:
         entries = self.ledger.entries()
         if entries and now < entries[-1]["ts"]:
             raise ConfigError("clock is behind the run ledger")
+        self.ledger.write_intent()
         entry = self.ledger.append(kind, payload, now, self.config.config_hash())
         try:
             self.ledger.write_checkpoint()
@@ -280,18 +305,30 @@ class Engine:
         self._apply(entry)
 
     @classmethod
-    def migrate_checkpoint(cls, root: Path, approver: str) -> dict:
+    def migrate_checkpoint(cls, root: Path, approver: str, expected_ledger_sha256: str = "") -> dict:
         """One-time legacy migration: founder declares current ledger baseline."""
         root = Path(root)
         config = Config.load(root)
         if approver not in config.founders:
             raise ConfigError(f"{approver!r} is not a registered founder")
-        ledger = RunLedger(root / RUN_DIR / "ledger.jsonl",
-                           allow_missing_checkpoint=True)
-        if not ledger.entries():
-            raise ConfigError("no run ledger entries to checkpoint")
-        ledger.write_checkpoint()
-        return {"checkpoint_migrated": True, "seq": ledger.entries()[-1]["seq"]}
+        run_dir=root/RUN_DIR
+        if (run_dir/"checkpoint.json").exists():
+            raise ConfigError("checkpoint already present: migration is one-time")
+        lock=run_dir/".lock"
+        try: fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+        except FileExistsError as exc: raise ConfigError("operator lock present") from exc
+        try:
+            ledger_path=run_dir/"ledger.jsonl"
+            digest=hashlib.sha256(ledger_path.read_bytes()).hexdigest() if ledger_path.exists() else ""
+            if expected_ledger_sha256 and digest != expected_ledger_sha256:
+                raise ConfigError("ledger digest does not match founder-declared baseline")
+            ledger = RunLedger(ledger_path, allow_missing_checkpoint=True)
+            if not ledger.entries():
+                raise ConfigError("no run ledger entries to checkpoint")
+            ledger.write_checkpoint()
+            return {"checkpoint_migrated": True, "seq": ledger.entries()[-1]["seq"], "ledger_sha256": digest}
+        finally:
+            os.close(fd); lock.unlink(missing_ok=True)
 
     # ---------------------------------------------------------------- tick
 
@@ -710,6 +747,9 @@ class Engine:
                 self._log("naop_run_closed", {"run_id": run_id, "outcome": "stopped",
                                               "approver": approver}, now)
                 closed.append(run_id)
+            if not closed and scope in self.stopped_scopes:
+                self._write_inboxes(now)
+                return {"stopped": scope, "closed_runs": [], "idempotent": True}
             self._log("naop_stopped", {"scope": scope, "approver": approver,
                                        "closed_runs": closed}, now)
             self._write_inboxes(now)

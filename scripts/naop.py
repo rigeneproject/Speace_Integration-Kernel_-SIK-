@@ -95,7 +95,7 @@ def main(argv=None) -> int:
     stop.add_argument("--node")
     stop.add_argument("--plan")
     sub.add_parser("pin").add_argument("target")
-    sub.add_parser("checkpoint-migrate").add_argument("--approver", required=True)
+    cm=sub.add_parser("checkpoint-migrate"); cm.add_argument("--approver", required=True); cm.add_argument("--expected-ledger-sha256", default="")
     sub.add_parser("simulate")
     args = p.parse_args(argv)
     now = int(time.time())
@@ -108,7 +108,7 @@ def main(argv=None) -> int:
             pin(args.root, args.target)
             out = {"pinned": args.target, "enabled": False}
         elif args.cmd == "checkpoint-migrate":
-            out = Engine.migrate_checkpoint(args.root, args.approver)
+            out = Engine.migrate_checkpoint(args.root, args.approver, args.expected_ledger_sha256)
         elif args.cmd == "simulate":
             out = simulate(args.root)
         else:
