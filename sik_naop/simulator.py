@@ -80,6 +80,8 @@ class Sandbox:
             if confer:
                 self.confer(file.stem)
             record = json.loads(file.read_text(encoding="utf-8"))
+            if not (self.root / ACTIVATION / "profiles" / file.name).exists():
+                continue  # record without a NAOP profile (REGISTRATION.md): nothing to enable
             self.edit(ACTIVATION / "profiles" / file.name, enabled=True,
                       decision=f"synthetic-profile-{file.stem}",
                       expires_on="2099-01-31", record_sha256=sha256_canonical(record),
