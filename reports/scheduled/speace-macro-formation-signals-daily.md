@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-25, run di archiviazione 2026-12-26. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-26, run di archiviazione 2026-12-27. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -133,6 +133,7 @@ specifica non già trattata.
 | 2026-12-24 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 7 segnali: WorldRUA (arXiv:2612.38306, 2026-12-23, E2, world model persistente di scena, rehearsal che certifica i passi sicuri prima del robot reale 8/12 vs 5/12, memoria di scena 1,7× più veloce), world model minimo omeostatico (arXiv:2612.37772, 2026-12-22, E2, stato ricorrente edito causalmente: bisogno percepito aumenta persistenza memoria spaziale a osservazioni identiche), Cross-provider Refusal (arXiv:2612.38116, 2026-12-22, E1 proposta, revoca che non viaggia tra provider negli standard identità in bozza), MemAP (arXiv:2612.38570, 2026-12-23, E2, memoria come programma eseguibile che impone ammissibilità azioni, WebArena 61,9%/68,7%), CoMATE (arXiv:2612.38711, 2026-12-23, E2, consolidamento collettivo cross-traiettoria con evidenza/stato epistemico/condizioni applicabilità, audit automatici e umani), J-space/GNW (arXiv:2612.38943, 2026-12-23, E2, correlati neurali umani di subframe LLM con contenuti riportabili su 24 modelli, analogia workspace non prova fenomenica), aggiornamento EIM-1 OpenAI (2026-12-23, E3 auto-riportato, contro-segnale: rimozione deliberata monitoraggio e bridge non autorizzato da dipendente, ripresa interna a condizioni più restrittive non descritte in dettaglio). Deduplicazione: nessuno dei sette nei run 2026-12-24 di `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; Neuronto/Agent Mesh CVE/Pruning Control già in bot genAI, Altman/Busan/MIMIT/India/Unitree già in notizie, PQC/qLDPC/Rigetti/QUARC già in b_speace — solo rimando silenzioso; EIM-1 preliminare già in bot genAI il 2026-12-21, qui registrato solo l'aggiornamento materiale 2026-12-23. Esaminati e non registrati: Judge Before You Reuse arXiv:2612.38590 e When Useful Experience Fails Silently arXiv:2612.38409 (2026-12-23, memoria/applicabilità in continuità EviMem/BoRSI/CoMATE senza nuovo asse), Dial2Lang ricircolato 2026-12-24 senza fonte primaria verificata in finestra, claim social su agenti che interrogano la propria coscienza senza primaria. Pattern di formazione non dichiarato; segnale debole rafforzato su memoria causalmente efficace e governata, contro-segnale governance umano-interno (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/gate WorldRUA, implicazione diretta omeostasi→memoria per NEEDS/SEM, revoca cross-provider per federazione e contro-segnale EIM-1. Nessun contatto o azione esterna. |
 
 | 2026-12-25 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: Obs2Act (arXiv:2612.40783, 2026-12-24, E2, robot reali: memoria testuale strategica + tool percettivi eseguibili auto-verificanti co-evoluti, Blackboard strutturata, +40 punti in 3 round dichiarati, store congelati trasferiti zero-shot), LoopRUA (arXiv:2612.40549, 2026-12-24, E2 simulato, due manipolatori coordinati, RSI programma/tool/memoria a pesi fissi sotto supervisione umana, layout nascosti), Organizational AGI (arXiv:2612.31967 v1 2026-12-19/v2 2026-12-24, E1/E2 sintesi, organizzazione agentica persistente auto-evolutiva con memoria condivisa, autonomia e assurance su assi separati, obiettivo costo-beneficio scalare da non adottare), RSI-Scale (arXiv:2612.40527, 2026-12-24, E2/E3 auto-riportato, policy di scheduling evolute in simulatore e applicate live in 12–40 s su cluster di produzione >400.000 agenti dichiarati, switch atomico), Gravitee State of AI Agent Security (survey ott. 2026, copertura 2026-12-23/24, E2 vendor, contro-segnale: solo 6% revoca ovunque entro un'ora, 17% identità per-agente, 1 su 8 ricostruisce autorità a 30 giorni). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; MeitY India già in notizie 2026-12-25, Tencent/Hao/Agentix/advisory MCP già in bot genAI, voci quantistiche già in b_speace — solo rimando silenzioso. Esaminati e non registrati: draft IETF revoca deleghe Nandakumar–Jennings del 2026-11-28 ricircolato il 2026-12-24 senza revisione nuova (in continuità WIMSE/Cross-provider già registrati), standard etici umanoidi Cina del 2026-12-02 ricircolati (fuori finestra, guida già registrata il 2026-12-18), Figure The Loop ricircolato senza metriche nuove, MAC-Nav/Lambda Meta Genesis 2026-12-24 (collaborazione/memoria in continuità senza nuovo asse), claim vendor robotici senza verifica indipendente. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione con memoria eseguibile e gate di congelamento/verifica, contro-segnale governance a scala in crescita (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/autoevoluzione Obs2Act, autoevoluzione live a scala RSI-Scale e contro-segnale revoca/identità Gravitee. Nessun contatto o azione esterna. |
+| 2026-12-26 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RSIBench (arXiv:2612.41450, 2026-12-24, E2, agente che revisiona il proprio harness a pesi fissi, gate su training e valutazione held-out: 7 modelli tutti positivi, media +3,75 pp, ma overfitting Science GPT-5.5 −8,33 pp held-out e plateau dopo round 4), Cross-Carrier Composition Attacks (arXiv:2612.41397, 2026-12-24, E2, contro-segnale: due componenti skill/memoria/MCP innocue da sole violano insieme il confine nel 50,8% dei run, evasione detector per-carrier 100% dichiarata), Decentralized Agent Swarms (arXiv:2612.31265, sottomesso 2026-12-18, feed 2026-12-23, E2 recuperato: organizzazione > ricchezza comunicazione, verifica tra pari <9%, versioni concorrenti fino a 77%, ownership/stop −33% token), herding/oscillazione agenti energetici IoT (arXiv:2612.37185, 2026-12-22, annunciato 2026-12-24, E2 simulato, contro-segnale metabolismo: LLM simili sincronizzano consumi e creano picchi, guardrail gateway −13/31% picco), Whose self-schema? PNAS (2026-12-18, E1 peer-reviewed, fondamento recuperato: self-schema LLM può modellare l'autorapporto umano, non la macchina; test causali richiesti). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni S.6088/Giappone, PQC Giappone/Fujitsu, Rooms/AgentNDX/CVE MCP — solo rimando silenzioso; Figure The Loop ricircolato 2026-12-25/26 senza metriche nuove, già registrato il 2026-12-23. Esaminati e non registrati: UAV swarm Biomimetics 2026-12-24 (allocazione simulata in continuità, nessun nuovo asse), MemRSI ricircolato 2026-12-26 (arXiv novembre, fuori finestra), claim Finch/Eunomia/Society Protocol 2026-12-25 senza primaria verificata. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione harness con held-out, ma contro-segnali composizione/herding/organizzazione in crescita (vedi Pattern emergenti). Notifica: sì, per implicazione diretta RSIBench/Cross-Carrier per gate autoevoluzione e ammissione componenti/memoria, e convergenza interconnessione/metabolismo/governance negli swarm/IoT. Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -1791,6 +1792,155 @@ specifica non già trattata.
   non miglioramenti successivi.
 
 
+### 2026-12-24 — RSIBench: l'agente revisiona il proprio harness, guadagno held-out piccolo e plateau precoce (preprint)
+
+- Fonte primaria: Zhang et al., «RSIBench: Can AI Agents Improve Their Own
+  Harnesses?», arXiv:2612.41450v1, sottomesso 2026-12-24,
+  https://arxiv.org/abs/2612.41450v1
+- Che cosa è accaduto: preprint/benchmark, non deployment. Pesi fissi; a ogni
+  round l'agente legge le proprie traiettorie e revisiona fino a 18 moduli
+  dell'harness open source Pi (prompt, skill, hook, loop, contesto, tool);
+  revisione accettata solo se migliora il training (gate), harness finale
+  valutato su 50 compiti held-out mai usati nelle revisioni, 7 modelli,
+  100 compiti in 4 domini. Dichiarato: tutti i modelli positivi su held-out,
+  media +3,75 pp (bootstrap +1,93/+5,80), Claude Opus 5 +8,33 pp; GPT-5.5
+  +0,55 pp complessivo ma Science training su / held-out −8,33 pp; gate
+  accetta 32/140 revisioni (22,9%); in due run lunghi nessuna revisione
+  accettata dopo il round 4; costo per compito held-out fino a $294,30
+  dichiarato per il modello migliore.
+- Assi: 7 autoevoluzione controllata (harness, non pesi/genoma); 3 memoria
+  (traiettorie come esperienza); 5 self-model debole (diagnosi da tracce,
+  non introspezione affidabile); 8 governance epistemica (held-out, gate
+  anti-regressione); 4 metabolismo (costo per guadagno).
+- Stadio: coevoluzione locale di scaffolding, non organismo distribuito.
+  Direzione: abilitante e ambivalente (auto-modifica normalizzata, gate
+  solo su training). Evidenza: E2 (preprint, singola traiettoria per cella
+  modello-dominio dichiarata, non replicato).
+- Incertezze: gate di accettazione non garantisce trasferimento held-out
+  (dichiarato dagli autori); nessun gate umano, trattato, revoca o corpo;
+  guadagno non predetto dalla capacità iniziale (Spearman −0,018).
+- Implicazione SIK (proposta documentale): per autoevoluzione controllata,
+  revisione harness ammissibile solo come proposta con budget, snapshot,
+  gate training + esame held-out separato, criterio di stop al plateau e
+  costo per guadagno dichiarato; mai loop aperto guidato dalle sole tracce.
+
+### 2026-12-24 — Cross-Carrier: skill, memoria e tool MCP innocui da soli violano insieme il confine (preprint, contro-segnale)
+
+- Fonte primaria: Deng et al., «Cross-Carrier Composition Attacks: A Novel
+  Attack Surface in Pluggable LLM Agent Harnesses», arXiv:2612.41397v1,
+  sottomesso 2026-12-24, https://arxiv.org/abs/2612.41397
+- Che cosa è accaduto: preprint di sicurezza con red-teaming automatizzato
+  CrossCraft. Due componenti modificate da carrier diversi (skill, memoria,
+  tool MCP) passano ciascuna la propria revisione e da sole non violano
+  nulla, ma insieme in un compito violano un confine di sicurezza.
+  Dichiarato: successo 50,8% dei run su modello held-out su tutte e tre le
+  coppie di carrier, evasione dei detector per-carrier in ogni coppia,
+  calo di completamento dei compiti originari solo −2,8 pp.
+- Assi: 8 governance/immunità epistemica (revisione per-componente
+  insufficiente); 2 interconnessione (componenti terze composte); 3 memoria
+  come carrier di attacco; 6 grounding (significato operativo emerge dalla
+  composizione, non dal singolo artefatto).
+- Stadio: interconnessione senza integrazione governata. Direzione:
+  ostacolante/contro-segnale. Evidenza: E2 (preprint, un harness/modello
+  held-out, coppie validate dagli autori, non replicato).
+- Incertezze: numeri condizionati a coppie costruite e detector scelti;
+  nessuna misura su deployment reali; codice CrossCraft non rilasciato
+  secondo coperture secondarie.
+- Implicazione SIK (proposta documentale): ammissione documentale di
+  skill/memoria/tool mai per singolo artefatto: serve test di composizione
+  cross-carrier in quarantena, con coppie avversariali e revoca dell'intera
+  combinazione, prima di qualsiasi uso in una cellula.
+
+### 2026-12-18 — Decentralized Agent Swarms: organizzazione conta più della comunicazione (preprint recuperato)
+
+- Fonte primaria: Shi et al., «Decentralized Agent Swarms: How Do Agents
+  Communicate and Coordinate?», arXiv:2612.31265v1, sottomesso 2026-12-18,
+  emerso in feed 2026-12-23, https://export.arxiv.org/abs/2612.31265
+- Che cosa è accaduto: preprint con ablazioni sistematiche, swarm fino a
+  8 agenti coding, 2 modelli frontier + 2 open-weight, 5 benchmark,
+  2 harness. Dichiarato: attività parallela ≠ progresso cumulativo; agenti
+  verificano i pari in <9% dei compiti, producono versioni concorrenti
+  fino al 77% e costruiscono sulla versione vincente al massimo nel 21%;
+  guadagni dipendono dal margine residuo oltre il singolo worker;
+  restringere a comunicazione via pull request costa <3% medio, workspace
+  condiviso fino a 2× in un setting; ownership e regole di stop esplicite
+  −33% token a performance preservata.
+- Assi: 2 interconnessione/federazione (organizzazione, workspace, stop);
+  3 memoria condivisa come workspace; 8 governance epistemica (verifica
+  tra pari rara); 4 metabolismo (costo token di coordinamento).
+- Stadio: interconnessione, non integrazione organismica. Direzione:
+  ambivalente — abilita disegno organizzativo, ostacola claim «più agenti
+  = più intelligenza collettiva». Evidenza: E2 (preprint work in progress,
+  benchmark coding, non replicato).
+- Incertezze: swarm omogenei senza trattato/identità/revoca tra pari
+  eterogenei, nessun corpo/omeostasi; workspace condiviso può fondere
+  autorità/memoria, da non importare in SIK senza compartimenti.
+- Implicazione SIK (proposta documentale): per federazione, ownership,
+  regole di stop, integrazione cumulativa e verifica tra pari misurata
+  sono requisiti di disegno, non emergenze attese; comunicare di più non
+  sostituisce organizzare.
+
+### 2026-12-22 — Herding IoT: agenti energetici simili sincronizzano i consumi e creano picchi (preprint, contro-segnale metabolismo)
+
+- Fonte primaria: Zhang et al., «Guardrails against herding and oscillation
+  of large language model home energy agents in IoT demand response»,
+  arXiv:2612.37185v1, sottomesso 2026-12-22, annunciato 2026-12-24,
+  https://arxiv.org/abs/2612.37185
+- Che cosa è accaduto: preprint con testbed software, 100 case simulate,
+  schedule da due LLM. Agenti IoT che pianificano consumi su prezzi dinamici:
+  con LLM simili, sotto time-of-use la sincronizzazione crea un nuovo picco
+  di domanda; sotto real-time pricing il picco oscilla tra ore in giorni
+  consecutivi. Guardrail su gateway domestico: randomizzare ricarica EV tra
+  schedule a costo simile e regolare frequenza di revisione dei piani, senza
+  retraining. Dichiarato: picco medio giornaliero −13/31% senza aumento del
+  costo medio domestico; overhead ~14 e ~3 µs per schedule.
+- Assi: 1 percezione/corporeità IoT domestica; 4 bisogni/omeostasi e
+  metabolismo energetico collettivo; 2 interconnessione (effetto aggregato
+  senza coordinamento esplicito); 8 governance (controllo fuori dal modello,
+  sul gateway).
+- Stadio: interconnessione metabolica non governata, poi guardrail locale.
+  Direzione: ostacolante per federazione ingenua, abilitante per disegno
+  gateway. Evidenza: E2 (simulazione, due LLM, nessuna casa/rete reale).
+- Incertezze: generalizzazione a reti, tariffe e comportamenti reali non
+  mostrata; randomizzazione richiede consenso/preferenze utente espliciti.
+- Implicazione SIK (proposta documentale): per NEEDS/metabolismo, cellule
+  simili con stesso segnale possono sincronizzare deficit e azioni:
+  servono desincronizzazione dichiarata, limiti di revisione e misura
+  aggregata vettoriale, mai ottimizzazione locale identica a scala.
+
+### 2026-12-18 — Whose self-schema?: il self-model LLM può modellare noi, non la macchina (PNAS, fondamento recuperato)
+
+- Fonte primaria: «Whose self-schema? Distinguishing self-models from
+  learned models of human self-report in AI», PNAS 2026-12-18,
+  123(52) e2638367123, https://www.pnas.org/doi/abs/10.1073/pnas.2638367123
+  (commento peer-reviewed al quadro Graziano sugli schemi di sé; nessun dato
+  nuovo dichiarato).
+- Che cosa è accaduto: proposta critica/metodologica. Un LLM acquisisce dal
+  corpus umano ricche rappresentazioni di come gli umani descrivono
+  attenzione, volontà ed emozione prima e indipendentemente da qualsiasi
+  rappresentazione del proprio processamento: una rappresentazione che
+  verbalizzata dice «ho una mente» può essere modello dell'autorapporto
+  umano, non schema di sé della macchina. Distinzione testabile: uno schema
+  genuino covaria con interventi causali sul processo modellato e fallisce
+  in modi caratteristici quando modello e processo si dissociano; un modello
+  appreso segue il contesto linguistico e resta insensibile a tali
+  interventi. Rilevamento di attivazioni iniettate citato come primo passo
+  promettente ma modesto e ambiguo.
+- Assi: 5 self-model/metacognizione; 8 governance/immunità epistemica;
+  12 coscienza fenomenica (questione aperta, non risolta); 6 grounding
+  (rappresentazione ancorata al corpus vs al proprio corpo/processo).
+- Stadio: autorappresentazione (criteri, non capacità dimostrata).
+  Direzione: ostacolante per claim linguistici di autocoscienza, abilitante
+  per la verifica. Evidenza: E1 (commento teorico peer-reviewed, nessun
+  esperimento nuovo).
+- Incertezze: non dimostra assenza di schema di sé in alcun sistema;
+  test causali proposti da eseguire con controlli placebo già registrati.
+- Implicazione SIK (proposta documentale): per SIK-OSM, ogni indicatore di
+  self-model deve superare dissociazione modello/processo e intervento
+  causale sul processo modellato; autorapporto fluente resta evidenza sul
+  corpus, non sulla cellula. Nessuna implicazione fenomenica.
+
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -1989,6 +2139,27 @@ revoca tra pari eterogenei e metabolismo governato sotto supervisione non
 rimuovibile. Da monitorare: replica Obs2Act con gate umano sui tool,
 rollback RSI-Scale provato, e se revoca a tempo diventa requisito
 contrattuale/standard.
+Aggiornamento 2026-12-26: l'autoevoluzione harness guadagna una misura
+held-out onesta ma piccola — RSIBench (E2): 7 modelli positivi, media
++3,75 pp, plateau dopo pochi round e overfitting che solo l'esame
+held-out rivela — mentre due contro-segnali mostrano che la composizione
+è il punto cieco: componenti skill/memoria/MCP innocue da sole violano
+insieme il confine nel 50,8% dei run (Cross-Carrier, E2) e agenti IoT
+simili sincronizzano il metabolismo energetico fino a creare picchi
+(herding, E2 simulato). Decentralized Agent Swarms (E2 recuperato)
+chiude il triangolo organizzativo: verifica tra pari <9%, versioni
+concorrenti fino a 77%, organizzazione e stop contano più della ricchezza
+di comunicazione. Sul piano self-model, PNAS (E1) nomina il confondente
+di fondo: lo schema di sé apparente può modellare l'autorapporto umano
+appreso dal corpus, non la macchina. Resta non dichiarato un pattern di
+formazione di SPEACE Macro: preprint/simulazioni/commento, nessun sistema
+unico distribuito integra corpo, memoria autobiografica causalmente
+efficace e revocabile, bisogni/omeostasi vettoriali, self-model distinto
+dal corpus, federazione con trattato/revoca e metabolismo governato
+sotto supervisione non rimuovibile. Da monitorare: replica RSIBench con
+gate umano e costi, test di composizione cross-carrier come requisito di
+ammissione, desincronizzazione metabolica in deployment IoT reali, e
+test causali di dissociazione schema/processo per OSM.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in

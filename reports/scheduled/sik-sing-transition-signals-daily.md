@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-25, run di archiviazione 2026-12-26. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-26, run di archiviazione 2026-12-27. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1623,4 +1623,191 @@ sotto componenti industriali/open source a evidenza bassa e un falso atto
   nuovi (prossimo: chapter amendment New York a gennaio 2027, backstop
   PJM marzo 2027) e la scheda «claim di flotta/persistenza» con finestra
   e soglia dichiarate in anticipo.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-26 — run serale (finestra: segnali 2026-12-25 → 2026-12-26, con recuperi datati dichiarati)
+
+Nessuno sviluppo materiale ai sensi della soglia di notifica di questo
+registro: nessuna prima evidenza E3+ congiunta §5.2 in un unico sistema
+delimitato, nessuna evidenza E4 per Fase 3, nessun atto intergovernativo
+concreto §12.9, nessuna regressione significativa. Baseline invariata:
+Fase 1 avanzata per componenti. La giornata aggiunge soprattutto
+contro-segnali di metabolismo energetico e di governabilità, e componenti
+agentici/corporei E1 già in continuità con i giorni precedenti.
+
+#### 1. Metabolismo del substrato: tariffe data center Ohio e vincolo fisico JEA Jacksonville (contro-segnale)
+
+- Sistemi delimitati: (a) territori di servizio elettrico Ohio (AES Ohio,
+  FirstEnergy, in estensione del modello AEP Ohio); (b) sistema elettrico
+  municipale JEA, Jacksonville (Florida).
+- Fatto: i regolatori Ohio hanno approvato una tariffa data center per
+  AES Ohio e ordinato a FirstEnergy di istituirne una; entrambe richiedono
+  ai developer il pagamento di almeno l'85% della domanda prevista.
+  A Jacksonville, JEA dichiara che il sistema esistente non può servire
+  progetti ≥50 MW nei tempi dei developer; conteggiati almeno 35 progetti
+  iperscala ≥100 MW valutati in Duval County in due anni, nessuno
+  supportabile secondo la utility; proposta consiliare di moratoria di un
+  anno, voti in commissione 2027-01-04/05. Contesto della stessa settimana,
+  da copertura secondaria: Buffalo ban biennale ≥20 MW (voto 9-0), Ohio
+  House Bill 176 alla firma del governatore (offset potenza >100 MW, costi
+  non trasferibili agli altri clienti; non ancora legge), Sioux City apre
+  con regole proprie >75 MW.
+- Natura: energetica/politica-istituzionale/economica. Direzione:
+  contro-segnale (vincolo di metabolismo che si stringe e si prezza mentre
+  gli assi agentici avanzano per componenti; non regressione di un sistema
+  agentico esistente). Assi: automanutenzione/metabolismo,
+  governabilità/audit solo come allocazione regolata dei costi.
+- Evidenza: E1 (briefing secondario del 2026-12-26 che cita WUSF per JEA;
+  atti regolatori Ohio e testi non letti in primaria in questo run).
+  Fonti: https://centralintelligence.co/datacenters/briefings/20261226
+  (2026-12-26); https://whats-new-in-ai.beehiiv.com/p/new-york-signed-the-nation-s-strongest-data-center-law-and-the-freeze-runs-through-2027
+  (settimana 2026-12-23/25, per Buffalo/Ohio HB176/Sioux City).
+- Limiti e casi negativi §11: una tariffa con minimo dell'85% e un
+  «non possiamo servire» di utility sono vincoli sul substrato, non misure
+  di un sistema agentico; domanda prevista ≠ domanda impegnata (il briefing
+  stesso nota la coda ERCOT Texas con 286/429 richieste senza cliente, già
+  nota). Lettura con PJM (2026-12-24) e legge New York (rimando
+  2026-12-25): il contro-segnale di metabolismo si allarga da prezzo
+  d'asta e moratoria a tariffa regolata e impossibilità fisica dichiarata.
+  Nessun delta di fase; serie da aggiornare solo a esiti nuovi (firma/veto
+  Ohio HB176, voti Jacksonville gennaio 2027, chapter amendment New York).
+
+#### 2. Governabilità: Frontier Model Forum, scadenze di attuazione White House Accord confermate dagli otto firmatari (recupero 2026-12-23)
+
+- Sistema delimitato: gli otto firmatari del White House Accord on Super
+  Intelligence (Amazon, Anthropic, Google, Meta, Microsoft, Nvidia,
+  OpenAI, SpaceXSI) tramite il comitato tecnico del Frontier Model Forum,
+  istituito il 2026-12-04.
+- Fatto: progress update FMF del 2026-12-23: tutti gli otto confermano
+  team interni di assurance e un valutatore esterno indipendente entro il
+  2026-12-31; standard minimi interni e comitato del board entro il
+  2027-01-31. Nvidia e SpaceXSI entrati nel FMF il 2026-12-21 (già
+  registrati qui il 2026-12-23).
+- Natura: politica/istituzionale/giuridica-regolatoria (volontaria).
+  Direzione: ambiguo con valenza di contro-segnale a una transizione non
+  governata — l'asse governabilità/audit si dota di scadenze e valutatori
+  esterni dichiarati, senza vincolo legale né obbligo di pubblicazione
+  degli audit. Assi: governabilità/audit, autonomia delimitata solo come
+  impegno dichiarato.
+- Evidenza: E1 (coperture secondarie concordanti del 2026-12-25
+  sull'update FMF; primaria frontiermodelforum.org non letta in questo
+  run). Fonti:
+  https://machinerails.media/a/2026-12-25-frontier-model-forum-sets-dates-for-eight-ai-companies-to-meet-white-house
+  e https://dailyaibrief.com/news/frontier-model-forum-accord-safety-deadlines-nvidia-spacexsi-z4BplLlR
+  (2026-12-25).
+- Limiti e casi negativi §11: accordo volontario di settore, non atto
+  intergovernativo §12.9 né protocollo SIK-CSAP; conferma di scadenza ≠
+  assurance esercitata né audit pubblicato. Da riverificare dopo il
+  2026-12-31 solo se emerge evidenza primaria di valutatori effettivamente
+  ingaggiati o di mancata attuazione.
+
+#### 3. Componenti open source/industriali in continuità (non sistemi in esercizio)
+
+- (a) Future AGI Omega v1.13.2 (release 2026-12-26): framework open
+  source Apache-2.0 per agenti long-running self-improving e team
+  multi-agente, containerizzato. E1 (copertura secondaria su metadati
+  repo, nessun changelog sostanziale né misura d'uso). Fonte:
+  https://aionradar.com/article/future-agi-omega-v1-13-2-5de530fb
+  (2026-12-26). Da non confondere con SingularityNET Omega Hive già in
+  `sik-genai-bot-sites.md`.
+- (b) RUA-R1 (preprint/copertura 2026-12-26): agente robot-use open
+  weights Apache-2.0 post-addestrato con RL online su 13.890 scenari,
+  sette simulatori, dieci embodiment, zero dimostrazioni umane dichiarate;
+  80,0% medio su quattro benchmark di simulazione, prove su Franka FR3
+  auto-riportate. E2 come preprint non replicato per i benchmark, E1 per
+  le prove fisiche auto-riportate. Fonte:
+  https://aicrier.com/post/x5zj5nljvuz33qxuphk9 (2026-12-26).
+- (c) Phai-E1 di 4Paradigm (open source confermato 2026-12-25): modello
+  4B di pianificazione/recupero da fallimento che gira sul robot senza
+  rete. E1 (briefing secondario). Fonte:
+  https://kimkj.com/en/ai-board-en/?mod=document&uid=26111 (2026-12-26).
+- (d) Foxconn–Kawasaki (MoU 2026-12-22, recupero): joint venture Taiwan
+  per robot semi-umanoidi su ruote per fabbriche/ospedali, poi data
+  center/semiconduttori; vendita/leasing, manutenzione e abbonamenti a
+  servizi di agenti IA dichiarati; nessun nome, investimento, specifica o
+  data di lancio. E1 secondario. Fonte:
+  https://medium.com/@haroonchrashid/factory-robots-are-losing-their-legs-why-wheels-are-winning-the-humanoid-race-8a8f30786355
+  (2026-12-26).
+- Natura: tecnologica/open source/industriale. Direzione: 1→2 come
+  componenti. Assi: persistenza e automodificazione dichiarate (a),
+  cognizione/agency e azione/manipolazione (b, c), azione/manipolazione e
+  metabolismo economico come modello di servizio (d); coordinamento/
+  emergenza non misurato in nessuno.
+- Limiti e casi negativi §11: disponibilità di framework, pesi, pianificatore
+  offline o MoU industriale non è sistema persistente in esercizio
+  (componenti ≠ sistema integrato; scala dichiarata ≠ emergenza; MoU ≠
+  venture operativa). Nessun delta di fase.
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-26: ricircolano il presunto vertice di Ginevra 6e.au già
+  scartato il 2026-12-24/25 (https://6e.au/20261225/regulating.html) e un
+  nuovo claim social su una «International Artificial Intelligence Safety
+  Agency (IAISA)» finalizzata a Ginevra con oversight legalmente
+  vincolante (https://bsky.app/profile/toprathub.bsky.social/post/3n5h4vdhkj62i).
+  Nessuna agenzia, atto primario o fonte governativa/ONU a corroborazione
+  nelle ricerche di questo run. Classificazione: E0, non registrati come
+  atti intergovernativi §12.9 né come segnali. Il parere del panel
+  scientifico UE su restrizione dell'automazione R&D/RSI ricircolato oggi è
+  già in `sik-ggap-g20-consequences-daily.md` (2026-12-19): rimando
+  silenzioso, proposta di accordo ≠ accordo.
+
+#### Rimandi deduplicati 2026-12-26 (nessuna rinotifica)
+
+- RSIBench, Cross-Carrier Composition Attacks, Decentralized Agent
+  Swarms, herding IoT e Whose self-schema?: già in
+  `speace-macro-formation-signals-daily.md` (2026-12-26), con notifica lì.
+  Implicazione di fase solo in rimando: autoevoluzione harness con
+  held-out piccolo e plateau, composizione skill/memoria/MCP che viola il
+  confine nel 50,8% dei run e sincronizzazione energetica IoT rafforzano
+  insieme componente 1→2 e contro-segnali di governabilità/metabolismo,
+  senza E3 congiunto in un unico sistema delimitato.
+- Giappone direttiva Takaichi AI Act, sentenza Amsterdam Meta smart
+  glasses, aggiornamento S.6088/MOFCOM: già in
+  `speace-macro-daily-news-report.md` (2026-12-26). Nessun protocollo
+  intergovernativo §12.9; atti nazionali/giudiziari.
+- Task force PQC Giappone, roadmap Fujitsu, TimeLeap: già in
+  `b-speace-quantum-bio-news-report.md` (2026-12-26). Componenti substrato.
+- Rooms by Aurmada, AgentNDX, CVE-2026-81735 e MCP reference servers
+  v2.10.0: già in `sik-genai-bot-sites.md` (2026-12-26); advisory MCP =
+  contro-segnali governabilità/audit già schedati lì.
+- WAICO review odierna e S.6088 in lettura GGAP: già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-26); vigenza WAICO non
+  confermata, nessun atto concreto nuovo.
+- Capy: numeri nuovi auto-riportati via copertura secondaria del
+  2026-12-25 (37.223 agenti in 30 giorni, 157 Captain persistenti,
+  298.000 messaggi inter-agente; https://tiwen.com/news/en/tech/ai-agent-14.html).
+  Sistema già registrato qui il 2026-12-19 e schedato in
+  `sik-genai-bot-sites.md`; E1 auto-report senza verifica indipendente,
+  scala ≠ emergenza né persistenza congiunta §5.2: solo rimando, nessuna
+  rinotifica. Organizational AGI e RSI-Scale ricircolati oggi: già
+  registrati/rimandati il 2026-12-25. Legge New York data center
+  ricircolata: già rimandata il 2026-12-25, delta solo nel contro-segnale
+  metabolismo al punto 1. Geekplus Gino 1 e Figure The Loop ricircolati:
+  già registrati/rimandati il 2026-12-23/25.
+- Claim «24 umanoidi Neura a turni pieni BMW Leipzig» e «24 umanoidi DHL
+  turni notturni Leipzig/Dortmund/Hamburg» (coperture 2026-12-19/21 su
+  siti secondari senza primaria aziendale o agenzia a corroborazione
+  nelle ricerche di questo run): E0, non registrati come segnali, in
+  continuità con la scheda «claim di flotta/persistenza». Ricerche in
+  italiano: nessun fenomeno nuovo oltre la sintesi robotica del giorno
+  (RUA-R1/MoRA-World, componenti) e ricircolazioni. Nessun fenomeno
+  concreto nuovo di policrisi o regressione significativa è emerso.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. Il movimento della giornata è nei
+  contro-segnali: il metabolismo energetico passa da prezzo/moratoria a
+  tariffa regolata con minimo dell'85% e impossibilità fisica dichiarata
+  (Ohio/JEA), mentre la governabilità di frontiera si dà scadenze
+  volontarie con valutatori esterni dichiarati (FMF, 2026-12-31) senza
+  vincolo né pubblicazione. I componenti agentici/corporei (Omega,
+  RUA-R1, Phai-E1, MoU Foxconn–Kawasaki) restano E1/E2 non integrati.
+- Proposta: nessuna nuova; restano a scelta di Roberto la riga di
+  controllo «falsi atti §12.9» (applicata qui in forma minima), la serie
+  metabolismo da aggiornare solo a esiti nuovi (Ohio HB176, Jacksonville
+  gennaio 2027, chapter amendment New York, backstop PJM marzo 2027), la
+  riverifica FMF dopo il 2026-12-31 solo su primaria, e la scheda «claim
+  di flotta/persistenza» con finestra e soglia dichiarate in anticipo.
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
