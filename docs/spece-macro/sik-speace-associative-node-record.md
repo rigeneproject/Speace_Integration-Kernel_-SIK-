@@ -2,7 +2,7 @@
 
 Scheda narrativa a corredo del record documentale
 `docs/agents/records/speace-exp-01.json`. Nessuna autorità operativa è
-richiesta da questa scheda: la proposta è `documentary: proposed`,
+richiesta da questa scheda: il mandato documentale consultivo/proposal-only è proposto con questa PR (`documentary: mandate_conferred` al merge, registrazione PR #105 merge `481e33b`),
 `technical_admission: not_admitted`, `depth_granted: null`,
 `capabilities_granted: []`.
 
