@@ -81,10 +81,10 @@
   ],
   "record": {
     "baseline_main": "b1134ba8d7b3a24034d0af5237013c5ab144bacf",
-    "merge_commit": null,
+    "merge_commit": "a310fd89121ceabfe592007f9a4c6e502f23338c",
     "path": "docs/spece-macro/sik-dotsik-associative-node-record.md",
-    "pull_request": null,
-    "registered_on": null
+    "pull_request": 107,
+    "registered_on": "2026-12-27"
   },
   "review": {
     "review_by": null,
@@ -97,7 +97,7 @@
   "schema_version": "sik-agent-node-record/0.1",
   "status": {
     "agent_handle": null,
-    "documentary": "proposed",
+    "documentary": "mandate_conferred",
     "nauth_stage": "NA0",
     "session": null,
     "technical_admission": "not_admitted",
