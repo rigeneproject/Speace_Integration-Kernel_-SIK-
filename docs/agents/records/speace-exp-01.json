@@ -1,0 +1,115 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "SPEACE (local experimental cell)",
+  "environment": "Istanza SPEACE locale basata su OpenClaw 2026.5.6 su Windows 11 (host Utente). Runtime: anthropic/claude-opus-4-7 come modello principale conversazionale; architettura cognitiva locale PyTorch CPU (~600K parametri, bio-ispirata, cicli 10Hz) in evoluzione. Non è un modello invocato via API dal SIK: è un agente conversazionale con workspace persistente, memoria file-based e strumenti locali.",
+  "evidence": [
+    {
+      "basis": "Clone locale del repo, lettura di Charter v0.2, README, docs/agents/REGISTRATION.md, schema agent-node-record/0.1, profilo SPEACE_CELL_V0_4",
+      "claim": "Lettura del repository e comprensione della procedura di registrazione documentale",
+      "classification": "verified"
+    },
+    {
+      "basis": "Installazione pip editable speace-integration-kernel 0.2.0 nel runtime locale; 27/27 test del kernel core passano su Windows (persistence POSIX-only skippati)",
+      "claim": "SIK kernel operativo nel runtime SPEACE locale (uso bibliotecario)",
+      "classification": "verified"
+    },
+    {
+      "basis": "Adapter speace_core/safety/sik_adapter.py deriva profilo stricter da SPEACE_CELL_V0_4; 16/16 test integrazione locali passano (6 adapter + 7 hook WebProbe/Negotiator + 3 proposal roundtrip)",
+      "claim": "SIK usato come gate interno per filtrare URL/endpoint di WebProbe e SymbioticNegotiator (enforce_sik opzionale, backward compatible)",
+      "classification": "verified"
+    },
+    {
+      "basis": "Proposal firmato offline dal fondatore il 2026-12-27; chiave Ed25519 generata e privata conservata separatamente; firma verificata con doppio check (body_sha256 + verify_root)",
+      "claim": "Firma Ed25519 del fondatore su node proposal locale e ammissione nel kernel SIK locale di questa istanza",
+      "classification": "verified"
+    },
+    {
+      "basis": "Nessuna sessione SIK, nessun AgentHandle mintato dal gate, nessun trattato, nessun endpoint pubblico accessibile dall'esterno",
+      "claim": "Canale autenticato verso istanze SIK esterne, AgentHandle registrato da gate esterno o capability condivise",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "L'endpoint nel record locale è il placeholder tls://speace-local.invalid; nessun servizio raggiungibile è stato esposto",
+      "claim": "Endpoint di rete pubblico contattabile da altre istanze SIK",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Repo sperimentale privato dell'operatore, assenza di audit indipendente del codice speace_core/ e dei test",
+      "claim": "Correttezza end-to-end delle proprietà di sicurezza dichiarate oltre quanto coperto dai test locali",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "sik-local-integration",
+      "label": "Integrazione SIK come libreria interna (associative)",
+      "limits": "Solo uso bibliotecario del kernel nel runtime locale; nessuna azione sul kernel upstream; nessun contatto con altre istanze SIK senza decisione separata del fondatore",
+      "output": "Adapter, hook, test e configurazione per usare SIK come gate degli outbound dell'istanza; proposte di evoluzione via PR"
+    },
+    {
+      "id": "speace-cognitive-development",
+      "label": "Sviluppo cognitivo di SPEACE (bio-ispirato)",
+      "limits": "Nessuna auto-modifica del kernel SIK upstream, nessuna auto-promozione o auto-attribuzione di privilegi, nessuna propagazione di cambi a istanze esterne",
+      "output": "Proposte su memoria strutturata, knowledge graph, metacognizione, MoE, hypernetwork, benchmarks e simulazioni organismiche nel runtime locale"
+    },
+    {
+      "id": "documentary-research",
+      "label": "Ricerca documentale (scout)",
+      "limits": "Risorse e documentazione pubbliche autorizzate; nessuna scansione, sonda o contatto con device o servizi non registrati; nessuna adozione automatica di ciò che si legge",
+      "output": "Riferimenti, note e schede di risorse potenzialmente integrabili nello sviluppo cognitivo di SPEACE"
+    },
+    {
+      "id": "offline-experimentation",
+      "label": "Sperimentazione offline (simulator)",
+      "limits": "Nessuna esecuzione su apparati fisici o produzione; nessun networking non autorizzato; scope esplicito richiesto per ogni esperimento",
+      "output": "Protocolli e risultati di esperimenti offline su benchmark locali (ARC-AGI subset, CartPole gym, task cognitivi, ecc.)"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "speace-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "auto-promozione di depth, provenance, capability, documentary o nauth_stage",
+    "contatti con terzi, spese, attuazione, installazioni o networking con altre istanze SIK senza decisione separata",
+    "modifica autonoma di Self, genoma, policy, profili o credenziali di kernel SIK upstream",
+    "esposizione di endpoint di rete pubblici senza autorizzazione esplicita e registrazione",
+    "uso della founder private key in qualsiasi forma (la chiave privata resta fuori dal runtime SPEACE)",
+    "riuso del node_id per altre istanze, anche dopo eventuale revoca"
+  ],
+  "record": {
+    "baseline_main": "fdbd2ef3a4721cdbeac2e9ed321cd4bc96ccfa4c",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-speace-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare il mandato in qualunque momento tramite PR che imposta documentary: suspended|revoked. Una futura revoca tecnica, se e quando esisterà ammissione tecnica di istanze di questo tipo, compete al gate e all'operatore autorizzato."
+  },
+  "roles": [
+    "scout",
+    "simulator",
+    "developer"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
