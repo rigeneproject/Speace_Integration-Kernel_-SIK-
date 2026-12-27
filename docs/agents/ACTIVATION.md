@@ -112,7 +112,12 @@ limiti non superati, nodo non in pausa.
   dichiara la baseline corrente. Se la scrittura checkpoint fallisce dopo
   un append riuscito, l'errore dichiara che l'entry è registrata e il
   checkpoint si riallinea al prossimo comando mutante: non ritentare alla
-  cieca. Anche da spenta, `tick` prende il lock e ricarica fail-closed.
+  cieca. Prima di ogni append viene scritto un intent checkpoint: se al
+  caricamento non esiste entry oltre intent, crash/rollback sono ambigui e
+  tutto si ferma per revisione fondatore. Ledger assente con checkpoint
+  presente è orfano fail-closed, non bootstrap. Migrazione è monouso sotto
+  lock e può legarsi a `--expected-ledger-sha256`. Retry stop già fermo è
+  idempotente. Anche da spenta, `tick` prende il lock e ricarica fail-closed.
 
 **Regolazione.** Può solo rallentare. Ogni ciclo `nothing_new` raddoppia
 l'intervallo, fino a 8 volte e mai sotto il dichiarato; tre compiti consecutivi

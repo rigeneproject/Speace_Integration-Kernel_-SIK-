@@ -769,6 +769,19 @@ class RollbackStep1(NaopTest):
         checkpoint = json.loads((self.box.root / RUN_DIR / "checkpoint.json").read_text())
         self.assertEqual(checkpoint["seq"], len(self.ledger_path().read_bytes().splitlines()) - 1)
 
+    def test_audit2_orphan_migration_once_intent_and_stop_idempotent(self):
+        self.begin()
+        with self.assertRaises(ConfigError):
+            Engine.migrate_checkpoint(self.box.root, "synthetic")
+        self.box.engine().stop("synthetic", T0 + 60)
+        before=len(self.ledger_path().read_bytes().splitlines())
+        out=self.box.engine().stop("synthetic", T0 + 120)
+        self.assertTrue(out["idempotent"])
+        self.assertEqual(before,len(self.ledger_path().read_bytes().splitlines()))
+        self.ledger_path().unlink()
+        with self.assertRaisesRegex(ConfigError,"orphan"):
+            self.box.engine()
+
 
 class Results(unittest.TestCase):
     TASK = {"task_id": "p.1.s", "node": "gptdot-exp-01"}
