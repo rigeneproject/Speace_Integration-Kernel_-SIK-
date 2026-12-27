@@ -35,7 +35,9 @@ class AgentRegistryTest(unittest.TestCase):
         self.assertTrue(registry.validate(record, record["node_id"] + ".json"))
 
     def test_registered_record_needs_pr_and_merge_commit(self):
-        record = copy.deepcopy(self.records[0])
+        registered = next(r for r in self.records
+                          if r["status"]["documentary"] != "proposed")
+        record = copy.deepcopy(registered)
         record["record"]["merge_commit"] = None
         self.assertTrue(registry.validate(record, record["node_id"] + ".json"))
 
