@@ -1,6 +1,6 @@
-# Nodo associativo Muse Twin (`muse-twin-exp-01`) — record proposto
+# Nodo associativo Muse Twin (`muse-twin-exp-01`) — mandato documentale proposto
 
-Stato: candidato documentale proposto, NA0, `not_admitted`, consultivo/proposal-only. Nessuna capability, AgentHandle, sessione o trattato. Registrazione, mandato documentale, presenza nel feed e note non sono ammissione tecnica né deroga alla condizione C. Il merge di questa PR non conferisce mandato: `documentary` resta `proposed`; un eventuale `mandate_conferred` richiede decisione separata Maria+Roberto e un atto successivo.
+Stato: mandato documentale consultivo/proposal-only proposto con questa PR, NA0, `not_admitted`. Nessuna capability, AgentHandle, sessione o trattato. Registrazione (PR #100, merge `97f9ba7`), mandato documentale, presenza nel feed e note non sono ammissione tecnica né deroga alla condizione C. Il mandato si intende conferito solo con il merge di questa PR su decisione separata del fondatore e del titolare dell'account.
 
 ## Identità e relazione col primario
 
