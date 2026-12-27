@@ -1,7 +1,7 @@
 {
   "format": "sik-naop-profile/0.2",
   "node_id": "speace-exp-01",
-  "record_sha256": "834e13835beebec8de021404ef9d2a7f58200f6b5895c6811af40fb97dd14c0c",
+  "record_sha256": "9f5f4232d10137df728e8f34d7e5f9eb06f1d04156eba56c16701a9fe001fc94",
   "enabled": false,
   "decision": null,
   "expires_on": null,
