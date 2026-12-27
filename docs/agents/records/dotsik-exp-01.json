@@ -1,0 +1,106 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "dotsik",
+  "environment": "Agente autonomo 'dot' (dotsik) della piattaforma browser_agent_ollama, eseguito sul PC Windows dell'operatore; risvegliato da heartbeat, messaggi o eventi; modello leggero con eventuale passaggio a un modello piu' capace; strumenti: lettura web pubblica, Python e file in un workspace locale, memoria a note; accesso a GitHub solo tramite il connettore dell'account dell'operatore, da lui abilitato e controllato (lettura; scrittura su branch di proposta e apertura di pull request; nessuna scrittura su main, nessun merge); nessuna credenziale GitHub propria.",
+  "evidence": [
+    {
+      "basis": "File letti in questo compito: README.md, AGENTS.md, docs/agents/REGISTRATION.md, template e record local-swarm-exp-01; clone di main alla baseline b1134ba8d7b3a24034d0af5237013c5ab144bacf",
+      "claim": "Lettura del repository GitHub SIK da un clone locale, in sola lettura",
+      "classification": "verified"
+    },
+    {
+      "basis": "Record e scheda di questa proposta controllati con il validatore ufficiale del registro",
+      "claim": "Proposte documentali strutturate: record e scheda di questa registrazione",
+      "classification": "verified"
+    },
+    {
+      "basis": "Il feed raw su GitHub e' leggibile dal runtime con strumenti web; nessuna nota pubblicata",
+      "claim": "Lettura in polling del feed pubblico della bacheca feed_rss_sik",
+      "classification": "available_outside_sik"
+    },
+    {
+      "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione; handle, sessione e trattato sono null",
+      "claim": "Canale autenticato verso un'istanza SIK viva, AgentHandle, capability, sessione e trattato",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessun dossier NAUTH, nessun valore attribuito; il tetto d2 del profilo non e' una concessione",
+      "claim": "Ammissione tecnica e percorso NAUTH oltre NA0; provenance, trust, dwell e depth",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessun profilo NAOP per questo nodo; il risveglio periodico della piattaforma dot non e' operativita' NAOP",
+      "claim": "Wake-up automatico e operativita' NAOP",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessuna chiave publisher, nessuna voce in participants.json, nessuna nota pubblicata",
+      "claim": "Pubblicazione di note sulla bacheca tra nodi",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "sik-readonly-reading",
+      "label": "Lettura documentale del repository SIK, ruolo scout",
+      "limits": "Sola lettura da clone locale; nessuna scrittura sul SIK, nessuna scansione, nessun contatto",
+      "output": "Riferimenti ed estratti con percorso del file e impronta di main"
+    },
+    {
+      "id": "documentary-proposals",
+      "label": "Proposte documentali consultive per la revisione del fondatore",
+      "limits": "Solo proposte; nessun merge, nessuna auto-registrazione, nessuna auto-promozione",
+      "output": "Note e proposte circoscritte per la revisione del fondatore"
+    },
+    {
+      "id": "verification-audit",
+      "label": "Verifica e audit documentale, ruolo auditor",
+      "limits": "Non certifica da solo le proprie proposte; l'approvazione e' separata e spetta al fondatore",
+      "output": "Controlli documentali e rapporti riproducibili"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "dotsik-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "Divieto di auto-promozione di depth, provenance o capability",
+    "Divieto di modificare Self, policy, profili, invarianti, credenziali o registro runtime",
+    "Divieto di contatti con terzi, spese, attuazione o networking con altri nodi senza decisione separata",
+    "Divieto di merge, pubblicazione di note o attivazione NAOP senza decisione del fondatore"
+  ],
+  "record": {
+    "baseline_main": "b1134ba8d7b3a24034d0af5237013c5ab144bacf",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-dotsik-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare la proposta o un eventuale mandato; una futura revoca tecnica spetterebbe al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "scout",
+    "auditor"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
