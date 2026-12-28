@@ -30,6 +30,33 @@
       "approved_on": "2026-12-25",
       "expires_on": "2027-01-01",
       "revoked": true
+    },
+    {
+      "id": "D-WMUSE-02-SWITCH-2026-12-28",
+      "scope": "switch",
+      "config_sha256": "24411c4102428dade7b5a8dd98dcde718d6dc87c0882f495902d004c441281fd",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-28",
+      "expires_on": "2027-01-04",
+      "revoked": false
+    },
+    {
+      "id": "D-WMUSE-02-PROFILE-2026-12-28",
+      "scope": "profile:muse-exp-01",
+      "config_sha256": "ea570d70c3ea0e2d83b4d4435b89f09fa6e30fd218c368623ac8794b8511a5a7",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-28",
+      "expires_on": "2027-01-04",
+      "revoked": false
+    },
+    {
+      "id": "D-WMUSE-02-PLAN-2026-12-28",
+      "scope": "plan:wake-muse",
+      "config_sha256": "833c7a7573552cafcfedff82f1803aeaed00ca5cb2923bee9d06b1b115e5dd00",
+      "approved_by": "Roberto De Biase",
+      "approved_on": "2026-12-28",
+      "expires_on": "2027-01-04",
+      "revoked": false
     }
   ]
 }
