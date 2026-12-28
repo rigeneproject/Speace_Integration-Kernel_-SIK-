@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from sik.ledger import Ledger, LedgerEmptyError, LedgerError
+from sik.ledger import Ledger, LedgerEmptyError, LedgerError, windows_publish
 
 from . import results
 from .config import ACTIVATION, Config, ConfigError
@@ -89,7 +89,10 @@ class RunLedger(Ledger):
         tmp=self._intent_path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps({"format":"sik-naop-checkpoint-intent/1","prev_seq":prev},sort_keys=True)+"\n",encoding="utf-8")
         with open(tmp,"r+b") as f: os.fsync(f.fileno())
-        os.replace(tmp,self._intent_path)
+        if os.name == "nt":
+            windows_publish(tmp, self._intent_path, replace=True)
+        else:
+            os.replace(tmp, self._intent_path)
 
     def _verify_checkpoint(self) -> None:
         if not self._checkpoint_path.exists():
@@ -129,6 +132,10 @@ class RunLedger(Ledger):
         tmp.write_text(json.dumps(checkpoint, sort_keys=True) + "\n", encoding="utf-8")
         with open(tmp, "r+b") as f:
             os.fsync(f.fileno())
+        if os.name == "nt":
+            windows_publish(tmp, self._checkpoint_path, replace=True)
+            self._intent_path.unlink(missing_ok=True)
+            return
         os.replace(tmp, self._checkpoint_path)
         self._intent_path.unlink(missing_ok=True)
         fd = os.open(self._checkpoint_path.parent, os.O_RDONLY)

@@ -10,6 +10,7 @@ inconsistency raises ``LedgerCorruptError`` and no ledger is returned.
 from __future__ import annotations
 
 import copy
+import tempfile
 import json
 import os
 from dataclasses import dataclass
@@ -21,6 +22,21 @@ from .canonical import sha256_canonical
 GENESIS = "0" * 64
 
 _ENTRY_FIELDS = {"seq", "ts", "prev_hash", "kind", "policy_hash", "payload", "entry_hash"}
+
+
+def windows_publish(source: Path, target: Path, *, replace: bool) -> None:
+    """Same-directory write-through move after file fsync. No POSIX directory fd on Windows."""
+    import ctypes
+    from ctypes import wintypes
+
+    move = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
+    move.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD]
+    move.restype = wintypes.BOOL
+    flags = 0x8  # MOVEFILE_WRITE_THROUGH
+    if replace:
+        flags |= 0x1  # MOVEFILE_REPLACE_EXISTING
+    if not move(str(source), str(target), flags):
+        raise ctypes.WinError(ctypes.get_last_error())
 
 
 class LedgerError(Exception):
@@ -80,7 +96,24 @@ class Ledger:
         # Durable copy first: an entry exists in memory only if it reached the
         # mirror and was fsynced (fail-closed, SIK-I7). On any write/fsync
         # error the exception propagates and seq is not consumed.
-        if self._path:
+        if self._path and os.name == "nt" and entry["seq"] == 0 and not self._path.exists():
+            # Publish the first complete, flushed file without replacing a concurrent writer.
+            with tempfile.NamedTemporaryFile(dir=self._path.parent, delete=False,
+                                             mode="w", encoding="utf-8") as f:
+                tmp = Path(f.name)
+                try:
+                    f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+                    f.flush()
+                    os.fsync(f.fileno())
+                except BaseException:
+                    f.close()
+                    tmp.unlink(missing_ok=True)
+                    raise
+            try:
+                windows_publish(tmp, self._path, replace=False)
+            finally:
+                tmp.unlink(missing_ok=True)
+        elif self._path:
             with open(self._path, "a+", encoding="utf-8") as f:
                 if self._valid_bytes is not None:
                     f.truncate(self._valid_bytes)
@@ -92,7 +125,7 @@ class Ledger:
                 f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
-            if entry["seq"] == 0:
+            if entry["seq"] == 0 and os.name != "nt":
                 fd = os.open(self._path.parent, os.O_RDONLY)
                 try:
                     os.fsync(fd)
