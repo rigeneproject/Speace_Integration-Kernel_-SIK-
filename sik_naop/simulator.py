@@ -33,7 +33,8 @@ class Sandbox:
         # Start from everything off, whatever the founder has enabled in the real files.
         self.edit(ACTIVATION / "switch.json", enabled=False, decision=None)
         for file in (self.root / ACTIVATION / "plans").glob("*.json"):
-            self.edit(ACTIVATION / "plans" / file.name, enabled=False, decision=None)
+            # T0 is synthetic. Tests needing an expiry set it explicitly on their copy.
+            self.edit(ACTIVATION / "plans" / file.name, enabled=False, decision=None, expires_on=None)
 
     def edit(self, path: Path, **changes: Any) -> None:
         file = self.root / path
