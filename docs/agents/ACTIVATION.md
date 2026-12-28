@@ -80,6 +80,14 @@ altro nodo. Può scrivere `proposed_tasks`, che `status` mostra al fondatore.
 
 ## 4. Controlli
 
+Il limite `max_runs` vale per gli avvii manuali e automatici dello stesso
+`plan_id`. Il motore conta ogni avvio registrato nel ledger, anche se il
+run viene fermato prima di emettere un compito. Con `null` non esiste un
+limite numerico. La data `expires_on` include l'intera giornata UTC.
+Per autorizzare un altro tentativo dopo aver raggiunto il limite, il fondatore
+deve approvare il nuovo limite cumulativo con una decisione legata alla
+configurazione aggiornata. Lo storico resta intatto.
+
 Un compito parte solo se tutto è vero: interruttore acceso, mandato conferito,
 profilo attivo, non scaduto e legato al record corrente, funzione attivata,
 limiti non superati, nodo non in pausa.

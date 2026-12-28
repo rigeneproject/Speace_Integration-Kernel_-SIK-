@@ -535,15 +535,22 @@ class Engine:
                                       "result": result, "provenance": provenance}, now)
             report["held" if holding else "accepted"].append(task_id)
 
+    @staticmethod
+    def _start_limit(plan: dict, count: int, now: int) -> Optional[str]:
+        """Every start counts for the plan, even if stopped before issue."""
+        if plan["expires_on"] and _date(now) > datetime.date.fromisoformat(plan["expires_on"]):
+            return "expired"
+        if plan["max_runs"] is not None and count >= plan["max_runs"]:
+            return "max_runs reached"
+        return None
+
     def _due(self, now: int) -> List[str]:
         due = []
         for plan_id, plan in sorted(self.config.plans.items()):
             if not plan["enabled"] or self._open_run(plan_id):
                 continue
-            if plan["expires_on"] and _date(now) > datetime.date.fromisoformat(plan["expires_on"]):
-                continue
             runs = [r for r in self.runs.values() if r["plan_id"] == plan_id]
-            if plan["max_runs"] is not None and len(runs) >= plan["max_runs"]:
+            if self._start_limit(plan, len(runs), now):
                 continue
             trigger = plan["trigger"]
             if trigger["type"] == "registry_change":
@@ -583,7 +590,11 @@ class Engine:
         return next((i for i, r in self.runs.items() if r["plan_id"] == plan_id and r["open"]), None)
 
     def _start(self, plan_id: str, trigger: str, now: int, approver: Optional[str] = None) -> str:
-        number = 1 + sum(1 for r in self.runs.values() if r["plan_id"] == plan_id)
+        count = sum(1 for r in self.runs.values() if r["plan_id"] == plan_id)
+        reason = self._start_limit(self.config.plans[plan_id], count, now)
+        if reason:
+            raise ConfigError(f"plan {plan_id}: {reason}")
+        number = count + 1
         run_id = f"{plan_id}.{number}"
         self._log("naop_run_started", {"run_id": run_id, "plan_id": plan_id, "trigger": trigger,
                                        "approver": approver,

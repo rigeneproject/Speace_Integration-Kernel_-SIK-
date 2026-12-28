@@ -417,6 +417,49 @@ class Stopping(NaopTest):
         report = self.box.engine().tick(T0 + 60)
         self.assertIn("registry-integrity.1", self.box.engine().runs)
 
+    def test_manual_limit_counts_stopped_run_and_reloads_under_lock(self):
+        plan = "wake-muse"
+        self.box.enable([plan])
+        path = PLANS / "wake-muse.json"
+        self.box.edit(path, max_runs=1)
+        self.box.refresh_decisions()
+        stale = self.box.engine()
+        self.assertEqual(self.box.engine().start(plan, "synthetic", T0), "wake-muse.1")
+        self.box.engine().stop("synthetic", T0 + 1, plan=plan)
+        folder = self.box.root / RUN_DIR
+        before = {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+        with self.assertRaisesRegex(ConfigError, "max_runs"):
+            stale.start(plan, "synthetic", T0 + 2)
+        self.assertEqual(before, {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()})
+        self.box.edit(path, max_runs=2)
+        self.box.refresh_decisions()
+        self.assertEqual(stale.start(plan, "synthetic", T0 + 3), "wake-muse.2")
+        task = "wake-muse.2.probe"
+        self.assertEqual(stale.tick(T0 + 3)["issued"], [task])
+        self.box.answer(task)
+        self.assertEqual(self.box.engine().tick(T0 + 90)["accepted"], [task])
+        self.assertFalse(self.box.engine().runs["wake-muse.2"]["open"])
+        with self.assertRaisesRegex(ConfigError, "max_runs"):
+            self.box.engine().start(plan, "synthetic", T0 + 100)
+
+    def test_manual_expiry_inclusive_and_unlimited_per_plan(self):
+        self.box.enable(["wake-muse", "wake-gptdot"])
+        self.box.edit(PLANS / "wake-muse.json", expires_on="2000-01-01")
+        self.box.edit(PLANS / "wake-gptdot.json", max_runs=None)
+        self.box.refresh_decisions()
+        with self.assertRaisesRegex(ConfigError, "expired"):
+            self.box.engine().start("wake-muse", "synthetic", T0)
+        self.assertFalse(self.box.engine().runs)
+        for i in range(2):
+            engine = self.box.engine()
+            engine.start("wake-gptdot", "synthetic", T0 + i)
+            engine.stop("synthetic", T0 + i, plan="wake-gptdot")
+        import datetime
+        today = datetime.datetime.fromtimestamp(T0, datetime.timezone.utc).date().isoformat()
+        self.box.edit(PLANS / "wake-muse.json", expires_on=today, max_runs=1)
+        self.box.refresh_decisions()
+        self.assertEqual(self.box.engine().start("wake-muse", "synthetic", T0 + 2), "wake-muse.1")
+
     def test_max_runs_and_plan_expiry(self):
         self.box.enable(["weekly-monitoring"])
         plan = json.loads((self.box.root / PLANS / "weekly-monitoring.json").read_text())
