@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-26, run di archiviazione 2026-12-27. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-27, run di archiviazione 2026-12-28. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -134,6 +134,8 @@ specifica non già trattata.
 
 | 2026-12-25 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: Obs2Act (arXiv:2612.40783, 2026-12-24, E2, robot reali: memoria testuale strategica + tool percettivi eseguibili auto-verificanti co-evoluti, Blackboard strutturata, +40 punti in 3 round dichiarati, store congelati trasferiti zero-shot), LoopRUA (arXiv:2612.40549, 2026-12-24, E2 simulato, due manipolatori coordinati, RSI programma/tool/memoria a pesi fissi sotto supervisione umana, layout nascosti), Organizational AGI (arXiv:2612.31967 v1 2026-12-19/v2 2026-12-24, E1/E2 sintesi, organizzazione agentica persistente auto-evolutiva con memoria condivisa, autonomia e assurance su assi separati, obiettivo costo-beneficio scalare da non adottare), RSI-Scale (arXiv:2612.40527, 2026-12-24, E2/E3 auto-riportato, policy di scheduling evolute in simulatore e applicate live in 12–40 s su cluster di produzione >400.000 agenti dichiarati, switch atomico), Gravitee State of AI Agent Security (survey ott. 2026, copertura 2026-12-23/24, E2 vendor, contro-segnale: solo 6% revoca ovunque entro un'ora, 17% identità per-agente, 1 su 8 ricostruisce autorità a 30 giorni). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; MeitY India già in notizie 2026-12-25, Tencent/Hao/Agentix/advisory MCP già in bot genAI, voci quantistiche già in b_speace — solo rimando silenzioso. Esaminati e non registrati: draft IETF revoca deleghe Nandakumar–Jennings del 2026-11-28 ricircolato il 2026-12-24 senza revisione nuova (in continuità WIMSE/Cross-provider già registrati), standard etici umanoidi Cina del 2026-12-02 ricircolati (fuori finestra, guida già registrata il 2026-12-18), Figure The Loop ricircolato senza metriche nuove, MAC-Nav/Lambda Meta Genesis 2026-12-24 (collaborazione/memoria in continuità senza nuovo asse), claim vendor robotici senza verifica indipendente. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione con memoria eseguibile e gate di congelamento/verifica, contro-segnale governance a scala in crescita (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria/autoevoluzione Obs2Act, autoevoluzione live a scala RSI-Scale e contro-segnale revoca/identità Gravitee. Nessun contatto o azione esterna. |
 | 2026-12-26 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RSIBench (arXiv:2612.41450, 2026-12-24, E2, agente che revisiona il proprio harness a pesi fissi, gate su training e valutazione held-out: 7 modelli tutti positivi, media +3,75 pp, ma overfitting Science GPT-5.5 −8,33 pp held-out e plateau dopo round 4), Cross-Carrier Composition Attacks (arXiv:2612.41397, 2026-12-24, E2, contro-segnale: due componenti skill/memoria/MCP innocue da sole violano insieme il confine nel 50,8% dei run, evasione detector per-carrier 100% dichiarata), Decentralized Agent Swarms (arXiv:2612.31265, sottomesso 2026-12-18, feed 2026-12-23, E2 recuperato: organizzazione > ricchezza comunicazione, verifica tra pari <9%, versioni concorrenti fino a 77%, ownership/stop −33% token), herding/oscillazione agenti energetici IoT (arXiv:2612.37185, 2026-12-22, annunciato 2026-12-24, E2 simulato, contro-segnale metabolismo: LLM simili sincronizzano consumi e creano picchi, guardrail gateway −13/31% picco), Whose self-schema? PNAS (2026-12-18, E1 peer-reviewed, fondamento recuperato: self-schema LLM può modellare l'autorapporto umano, non la macchina; test causali richiesti). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni S.6088/Giappone, PQC Giappone/Fujitsu, Rooms/AgentNDX/CVE MCP — solo rimando silenzioso; Figure The Loop ricircolato 2026-12-25/26 senza metriche nuove, già registrato il 2026-12-23. Esaminati e non registrati: UAV swarm Biomimetics 2026-12-24 (allocazione simulata in continuità, nessun nuovo asse), MemRSI ricircolato 2026-12-26 (arXiv novembre, fuori finestra), claim Finch/Eunomia/Society Protocol 2026-12-25 senza primaria verificata. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione harness con held-out, ma contro-segnali composizione/herding/organizzazione in crescita (vedi Pattern emergenti). Notifica: sì, per implicazione diretta RSIBench/Cross-Carrier per gate autoevoluzione e ammissione componenti/memoria, e convergenza interconnessione/metabolismo/governance negli swarm/IoT. Nessun contatto o azione esterna. |
+
+| 2026-12-27 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RUA-R1 (arXiv:2612.41437, 2026-12-24, E2, RL online senza dimostrazioni su 13.890 scenari/7 simulatori/10 embodiment, 80,0% medio simulato dichiarato, trasferimento zero-shot a 4 piattaforme fisiche dichiarato senza quantificazione indipendente), ETA-RL-27B OpenMOSS (rilascio pesi 2026-12-26, E1/E2 auto-riportato, RL in simulazione con reward verificabili, 79,27% Full-Bench simulato, prova reale piccola 10 trial/compito secondo coperture), RIO Huawei Cloud (arXiv:2612.39831, annunciato 2026-12-25, E2/E3 auto-riportato, ontologia eseguibile auto-evolutiva in produzione: ammissione solo dopo probe falsificabile su fonti vive, held-out 58,1%→83,9% in 6 round dichiarati), Authorization-Preserving Context (arXiv:2612.40743, 2026-12-24, E2, autorità/scope/revoca epoch fuori dal testo lossy, non-amplificazione formale sotto complete mediation, 963 trasformazioni audit dichiarate), Policy Leases (arXiv:2612.41317, 2026-12-24, E2 simulato, impegni predicativi a scadenza invece di verdict in cache: 0 false autorizzazioni vs 136 della cache stale in simulazione scriptata, nessun LLM/tool reale). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Ebola/Giappone/MIIT/UBTech, Reed/PQC, Nagent/OpenAgentRank/Omnigent/Araptus — solo rimando silenzioso; EIM-1 ricircolato 2026-12-26/27 senza sviluppo primario nuovo oltre l'aggiornamento 2026-12-23 già registrato (claim secondari non verificati su nuovo bypass non registrati). Esaminati e non registrati: Auth2State/Remnant 2026-12-24 (memoria/revoca in continuità Losing Track/Cross-provider senza nuovo asse, da recuperare se replicati), standard umanoidi ISO in bozza ricircolati senza emanazione nuova, claim GPT-Ada/MimicNow senza primaria verificata in finestra. Pattern di formazione non dichiarato; segnale debole rafforzato su corpo appreso in simulazione eterogenea e autorità che sopravvive a compattazione/disconnessione (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/grounding/autoevoluzione RUA-R1+ETA-RL e implicazione diretta RIO/autorità-preservata/policy-lease per memoria, federazione e revoca SIK. Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -1941,6 +1943,169 @@ specifica non già trattata.
   corpus, non sulla cellula. Nessuna implicazione fenomenica.
 
 
+### 2026-12-24 — RUA-R1: RL online senza dimostrazioni su simulatori eterogenei, trasferimento fisico dichiarato (preprint)
+
+- Fonte primaria: Xu et al., «RUA-R1: Scaling Reinforcement Learning across
+  Heterogeneous Simulators for Robot-Use Agents», arXiv:2612.41437v1,
+  sottomesso 2026-12-24, https://arxiv.org/abs/2612.41437v1
+- Che cosa è accaduto: preprint con esperimenti dichiarati, non deployment.
+  Agente robot-use da Qwen3.8-27B addestrato con RL online senza
+  dimostrazioni insegnante su 13.890 scenari, 7 simulatori, 5 motori fisici
+  e 10 embodiment; harness con percezione geometrica 3D, action chunking e
+  frame condiviso. Dichiarato: 80,0% successo medio su quattro benchmark
+  simulati (+60,1 pp sul base), 88,3% zero-shot LIBERO-PRO, trasferimento
+  zero-shot a quattro piattaforme fisiche a uno/due bracci con parità
+  dichiarata con GPT-6 Astra in trial appaiati.
+- Assi: 1 percezione/corporeità; 6 semiosi/grounding (diversità fisica dei
+  simulatori come ancoraggio, non singolo modello del mondo); 7
+  autoevoluzione in senso debole (apprendimento pre-deployment, nessun
+  auto-miglioramento in campo né gate descritto); 3 memoria solo come
+  contesto/harness, non autobiografica.
+- Stadio: integrazione organismica locale multi-embodiment. Direzione:
+  abilitante, ambivalente (pesi/harness trasferibili senza trattato).
+  Evidenza: E2 (preprint; media headline include simulatori di training
+  secondo review secondaria, confronto fisico non quantificato
+  nell'abstract).
+- Incertezze: nessuna replica indipendente, baseline compute-matched e
+  varianza da verificare nel testo pieno; interfaccia bracci con gripper,
+  niente mani destre/tatto/forza dichiarati in sintesi secondaria; nessuna
+  omeostasi, self-model o coscienza implicata.
+- Implicazione SIK (proposta documentale): per SEM, generalizzazione
+  corporea da rivendicare solo con diversità di substrato fisico dichiarata
+  e test su embodiment/simulatori esclusi dal training, distinti dai
+  benchmark in-domain; trasferimento di policy ≠ ammissione del corpo.
+
+### 2026-12-26 — ETA-RL-27B OpenMOSS: pesi aperti di agente robotico appreso solo in simulazione (rilascio)
+
+- Fonte: model card OpenMOSS-Team/ETA-RL-27B su Hugging Face, creata
+  2026-12-26, Apache 2.0 dichiarato per i pesi; framework OpenETA-RL
+  rilasciato 2026-12-25 (licenza repo non riconosciuta da GitHub secondo
+  copertura secondaria — da riverificare prima di qualsiasi uso).
+  Coperture concordanti sulla card: https://gpujournal.ai/story/openmoss-eta-rl-27b-open-weights-dec-26
+- Che cosa è accaduto: rilascio verificabile di checkpoint BF16 completo
+  (step RL 436, ~54,7 GB) di modello 27B da Qwen3.8-27B, addestrato con RL
+  da reward verificabili solo in simulazione, zero dimostrazioni umane
+  dichiarate; percezione RGB/RGB-D multi-vista + propriocezione, controllo
+  via interfaccia «Clean MCP» in cinque harness coding open source.
+  Risultati auto-riportati: 79,27% su Full-Bench simulato (438 compiti,
+  2.190 episodi), 76,00% VLABench dichiarato fuori distribuzione contro
+  23,89% del base; prova reale piccola (86,7% su tre compiti Franka, 10
+  trial/compito secondo copertura) e avvertenza esplicita in card:
+  simulazione prima, limiti hardware indipendenti, supervisione umana.
+- Assi: 1 percezione/corporeità; 6 grounding (reward verificabili e
+  propriocezione, ma conseguenze simulate); 2 interconnessione solo come
+  interfaccia MCP verso harness, senza identità/trattato/revoca; 7
+  autoevoluzione debole pre-rilascio.
+- Stadio: componente corporeo scaricabile, non organismo distribuito.
+  Direzione: abilitante per riproducibilità, ambivalente per diffusione
+  senza gate. Evidenza: E1 per esistenza/licenza pesi, E2 auto-riportato
+  per prestazioni.
+- Incertezze: incentivi del team, nessuna valutazione indipendente;
+  numeri simulati non garantiscono robot fisico né export quantizzati
+  (dichiarato); discrepanza licenza pesi/codice da risolvere documentalmente.
+- Implicazione SIK (proposta documentale): convergenza con RUA-R1 su una
+  via corporea senza dimostrazioni umane; per SIK resta candidato
+  documentale finché licenza codice, provenienza dati simulati, limiti
+  hardware e supervisione non sono registrati — pesi aperti ≠ consenso,
+  sicurezza o ammissione.
+
+### 2026-12-25 — RIO: ontologia eseguibile auto-evolutiva in produzione, ammissione solo dopo probe falsificabile (preprint/deployment auto-riportato)
+
+- Fonte primaria: Wu et al., «RIO: Recursively Self-Improving Cloud
+  Operations Agent via Evolving Its Ontology», arXiv:2612.39831, annunciato
+  2026-12-25 (cross-list), codice/benchmark dichiarati pubblici.
+- Che cosa è accaduto: preprint su agente dichiarato in uso nel piano di
+  gestione Huawei Cloud. Ontologia eseguibile cross-sorgente (CMDB, allarmi,
+  metriche): un item entra solo se un probe falsificabile contro fonti vive
+  non lo confuta, validità ristretta alla popolazione verificata, revisione
+  di un item ri-valida selettivamente i dipendenti, risposta per esecuzione
+  deterministica o astensione nominando l'item mancante. Dichiarato: sei
+  round di produzione, accuratezza held-out 58,1%→83,9% (baseline
+  self-learning più forte 69,8%), risposte sbagliate 24,5%→5,4%.
+- Assi: 3 memoria esperienziale (semantica eseguibile, non autobiografica);
+  6 semiosi/grounding (significato = probe su fonti vive e ambito di
+  validità); 7 autoevoluzione controllata (gate di ammissione/ri-validazione,
+  pesi non dichiarati modificati); 8 governance/immunità epistemica
+  (astensione nominata, lineage di giustificazione); 5 self-model parziale
+  (conosce cosa gli manca, non calibrazione di sé).
+- Stadio: interconnessione governata locale a infrastruttura, non
+  federazione tra pari. Direzione: abilitante. Evidenza: E2, E3 solo
+  auto-riportato per il deployment (operatore co-autore, nessuna verifica
+  indipendente).
+- Incertezze: incentivi Huawei Cloud, dati di produzione non ispezionabili
+  qui, benchmark da snapshot reale ma rilasciato dagli autori; nessun corpo,
+  bisogno/omeostasi o coscienza implicata; gate umano di approvazione non
+  descritto nell'abstract.
+- Implicazione SIK (proposta documentale): modello diretto per SEM/ECR e
+  SYNC-MEMORY: lezione/ancora ammessa al riuso solo dopo probe falsificabile
+  su fonte viva, ambito di validità esplicito, ri-validazione dei dipendenti
+  alla revisione e astensione che nomina il mancante — in continuità con
+  EviMem/CoMATE, qui con pretesa di produzione.
+
+### 2026-12-24 — Authorization-Preserving Context: autorità fuori dal testo, non-amplificazione attraverso compattazione e handoff (preprint)
+
+- Fonte primaria: Zhu & Wang, «Authorization-Preserving Context for AI
+  Agents», arXiv:2612.40743, sottomesso 2026-12-24,
+  https://arxiv.org/abs/2612.40743
+- Che cosa è accaduto: preprint/protocollo con implementazione di
+  valutazione dichiarata. Frammenti tipizzati di contesto conservano fuori
+  dal testo lossy autorità sorgente, tetto di ruolo, scope, scopo, validità,
+  obblighi, lineage ed epoch di revoca; trasformazioni proof-carrying ne
+  preservano il meet, gate sullo stato corrente sigilla richiesta coperta
+  esaustivamente ed entry outbox reclamabile una sola volta, certificati
+  legano risposta ed effetto locale alla richiesta. Semantica formale:
+  non-amplificazione, preservazione obblighi, mobilità scope-safe,
+  freschezza e confinamento effetti sotto complete mediation. Dichiarato:
+  checker indipendente accetta trace valide e rifiuta 78 trace da 39
+  mutanti; audit su 50 Skills pubbliche, 963 trasformazioni preservano le
+  relazioni auditate, 4.815 controlli di rimozione campo rifiutati.
+- Assi: 2 interconnessione/federazione (handoff senza allargamento); 8
+  governance/immunità epistemica (revoca epoch, fail-closed); 3 memoria
+  (checkpoint/sommari non riscrivono autorità); 6 grounding debole
+  (significato operativo legato a provenienza tipizzata).
+- Stadio: componente di interconnessione governata. Direzione: abilitante.
+  Evidenza: E2 (preprint, risultati provider-free dichiarati dagli autori;
+  il claim unico non è osservazione di invio rete, il marker non è effetto
+  esterno — dichiarato).
+- Incertezze: complete mediation è assunzione forte; adapter chiusi su
+  versioni congelate Codex/Gemini CLI; nessuna adozione/standard, nessun
+  corpo o metabolismo.
+- Implicazione SIK (proposta documentale): per envelope/mailbox/feed,
+  autorità, scope, scadenza ed epoch di revoca devono vivere fuori dal testo
+  che il modello può riassumere o riscrivere, con meet non-amplificante a
+  ogni compattazione/handoff e outbox reclamabile una sola volta; sintesi
+  mai fonte di autorizzazione.
+
+### 2026-12-24 — Policy Leases: agire disconnessi con impegni predicativi a scadenza, non verdict in cache (preprint)
+
+- Fonte primaria: Kurni & Krishnamaneni, «When Can a Disconnected Agent
+  Act? Budgeted Policy Leases and Safe Abstention Under Stale State»,
+  arXiv:2612.41317, sottomesso 2026-12-24, https://arxiv.org/abs/2612.41317
+- Che cosa è accaduto: preprint teorico/simulato. Invece di verdict
+  ALLOW/DENY in cache, l'autorità rilascia impegni predicativi a tempo
+  limitato e enforced (policy lease): offline un gate indipendente certifica
+  allow, deny o astensione rispetto agli stati compatibili con gli impegni.
+  Simulazione scriptata dichiarata (720 proposte, tre episodi): lease
+  certificano 92 allow e 183 deny con zero false autorizzazioni; cache stale
+  produce 136 false allow sotto aggiornamenti appaiati; fail-closed totale
+  non ammette nulla; i lease bloccano 13/78 aggiornamenti di policy tentati.
+- Assi: 2 interconnessione/federazione (autorità sotto disconnessione); 8
+  governance/revoca (scadenza e astensione sicura); 4 metabolismo debole
+  (budget di decisioni certificabili, non risorse fisiche); 5 self-model
+  parziale (astensione quando non può certificare).
+- Stadio: componente di governance federata. Direzione: abilitante,
+  ambivalente (lease troppo ampi/lunghi ricreano autorità stale).
+  Evidenza: E2 simulato; dichiarato dagli autori: nessun LLM, agente di
+  produzione, tool reale o dispositivo fisico valutato.
+- Incertezze: enforcement degli impegni presupposto, non dimostrato in
+  deployment; obiettivo di selezione lease distinto dalla continuazione
+  d'azione; episodio deny-weighted senza allow certificati mostra il costo.
+- Implicazione SIK (proposta documentale): per trattati/gateway/mailbox in
+  lapse o disconnessione, alternative esplicite da specificare prima
+  dell'uso: fail-closed totale oppure lease predicativi brevi con scadenza,
+  scope e astensione — mai verdict/approvazioni in cache riusati oltre la
+  loro validità; rinnovo speculare resta atto separato.
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -2160,6 +2325,26 @@ sotto supervisione non rimuovibile. Da monitorare: replica RSIBench con
 gate umano e costi, test di composizione cross-carrier come requisito di
 ammissione, desincronizzazione metabolica in deployment IoT reali, e
 test causali di dissociazione schema/processo per OSM.
+Aggiornamento 2026-12-27: due rilasci indipendenti in 48 ore convergono
+sulla stessa via corporea — RUA-R1 (E2) ed ETA-RL-27B (E1/E2) apprendono
+manipolazione da RL in simulazione senza dimostrazioni umane, il primo con
+diversità di simulatori/embodiment e trasferimento fisico dichiarato, il
+secondo con pesi aperti scaricabili e limiti dichiarati in card: il corpo
+diventa riproducibile prima di essere governato. Sul piano opposto, RIO
+(E2/E3 auto-riportato) mostra in produzione pretesa la forma matura della
+memoria governata — ammissione dopo probe falsificabile, validità
+ristretta, ri-validazione dei dipendenti, astensione nominata — mentre
+Authorization-Preserving Context e Policy Leases (E2) specificano come
+autorità e revoca sopravvivono a compattazione, handoff e disconnessione
+senza allargarsi né restare in cache. Resta non dichiarato un pattern di
+formazione di SPEACE Macro: preprint/rilascio vendor, nessun sistema unico
+distribuito integra corpo, memoria autobiografica causalmente efficace e
+revocabile, bisogni/omeostasi vettoriali, self-model calibrato, federazione
+con trattato/revoca tra pari eterogenei e metabolismo governato sotto
+supervisione non rimuovibile; anzi, pesi corporei aperti diffondono capacità
+più in fretta dei gate. Da monitorare: replica indipendente RUA-R1/ETA-RL
+su robot fisici con limiti hardware, licenza codice OpenETA-RL, audit RIO
+fuori Huawei, e adozione di epoch di revoca/lease in standard identità.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in
