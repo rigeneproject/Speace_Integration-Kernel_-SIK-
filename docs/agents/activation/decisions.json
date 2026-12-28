@@ -11,7 +11,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-25",
       "expires_on": "2027-01-01",
-      "revoked": false
+      "revoked": true
     },
     {
       "id": "D-NAOP-WAKE-MUSE-PROFILE-2026-12-25",
@@ -20,7 +20,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-25",
       "expires_on": "2027-01-01",
-      "revoked": false
+      "revoked": true
     },
     {
       "id": "D-NAOP-WAKE-MUSE-PLAN-2026-12-25",
@@ -29,7 +29,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-25",
       "expires_on": "2027-01-01",
-      "revoked": false
+      "revoked": true
     }
   ]
 }
