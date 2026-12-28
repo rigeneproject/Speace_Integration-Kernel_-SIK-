@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-26, run di archiviazione 2026-12-27. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-27, run di archiviazione 2026-12-28. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1810,4 +1810,158 @@ agentici/corporei E1 già in continuità con i giorni precedenti.
   gennaio 2027, chapter amendment New York, backstop PJM marzo 2027), la
   riverifica FMF dopo il 2026-12-31 solo su primaria, e la scheda «claim
   di flotta/persistenza» con finestra e soglia dichiarate in anticipo.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-27 — run serale (finestra: segnali 2026-12-26 → 2026-12-27, con recuperi datati dichiarati)
+
+Nessuno sviluppo materiale ai sensi della soglia di notifica di questo
+registro: nessuna prima evidenza E3+ congiunta §5.2 in un unico sistema
+delimitato, nessuna evidenza E4 per Fase 3, nessun atto intergovernativo
+concreto §12.9, nessuna regressione significativa di un sistema agentico
+esistente. Baseline invariata: Fase 1 avanzata per componenti. La giornata
+aggiunge un contro-segnale sanitario/di governabilità concreto (attacco
+agentico a un sistema ospedaliero, contenuto ma non ripristinato) e un
+recupero di metabolismo energetico (Texas) che allarga la serie Ohio/New
+York/JEA; il resto è rimando deduplicato.
+
+#### 1. Governabilità/sanità: Orlando Health, attacco con framework agentico ARTEX dichiarato contenuto, ripristino non iniziato (contro-segnale)
+
+- Sistema delimitato: Orlando Health (Florida; 28 ospedali e 15 pronto
+  soccorso autonomi in Florida/Alabama/Puerto Rico secondo copertura
+  secondaria), sistemi IT selezionati spenti volontariamente la sera del
+  2026-12-20, operazioni su carta; pronto soccorso Florida aperti.
+- Fatto: aggiornamento operatore del 2026-12-26: incidente ritenuto
+  contenuto «based on our investigation to date»; in attesa di attestazione
+  esterna di ambiente pulito prima di pianificare il ripristino con i
+  fornitori, incluso Epic (cartella clinica elettronica). Il 2026-12-24
+  l'operatore ha nominato ARTEX, descritto come strumento di attacco
+  AI-enabled; coperture concordanti riportano un FBI FLASH del 2026-11-13
+  che descrive ARTEX come piattaforma agentica open source guidata da LLM,
+  rilasciata a luglio 2026 e usata da attori malevoli da almeno agosto 2026
+  contro più settori, inclusa la sanità. Non divulgati: vettore d'ingresso,
+  autore, eventuale accesso/furto di dati paziente/dipendente; nessuna
+  evidenza tecnica pubblica dell'attribuzione.
+- Natura: sanitaria/tecnologica/open source/giuridica (class action
+  proposte riportate). Direzione: contro-segnale (agency offensiva
+  automatizzata a basso controllo umano dichiarato raggiunge
+  infrastruttura critica e forza regressione operativa a carta; non è
+  transizione di un sistema delimitato verso Fase 2, né regressione di un
+  sistema agentico governato). Assi: cognizione/agency e
+  azione/manipolazione (lato offensivo), governabilità/audit e autonomia
+  delimitata (lato difensivo: contenimento dichiarato senza attestazione
+  ancora ottenuta).
+- Evidenza: E1/E2 (aggiornamenti primari operatore citati da coperture
+  secondarie concordanti del 2026-12-27; primaria orlandohealth.com/updates
+  citata ma non letta direttamente in questo run; FLASH FBI riportato, non
+  letto in primaria). Fonti:
+  https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html
+  (2026-12-27); https://shiftdelete.net/en/orlando-health-artex-ai-cyberattack-contained
+  (2026-12-27); https://secnews.co.uk/2026/12/orlando-health-artex-ai-cyber-attack-contained/
+  (2026-12-27).
+- Limiti e casi negativi §11: nominare lo strumento ≠ identificare
+  l'attore né misurare autonomia effettiva dell'attacco (steering umano
+  ignoto); «contenuto» qualificato dall'operatore ≠ ripristino né assenza
+  di esfiltrazione; framework open source di pentest ≠ sistema persistente
+  auto-mantenuto. Nessun delta di fase; da riverificare solo a
+  attestazione/ripristino o a evidenza primaria FBI/operatore su dati e
+  vettore.
+
+#### 2. Metabolismo del substrato: Texas PUCT Project 58000, minimo 85% per 15 anni sui grandi carichi (recupero 2026-12-17, contro-segnale)
+
+- Sistema delimitato: grandi carichi ≥75 MW (definizione via §25.194
+  secondo coperture) nel territorio ERCOT/Texas, inclusi data center.
+- Fatto: PUCT ha adottato il 2026-12-17 Project No. 58000 (attuazione
+  SB 6 §6): domanda minima di fatturazione pari al maggiore tra 85% del
+  picco contrattato, picco non coincidente massimo nei 12 mesi di
+  riferimento e domanda ai 12 picchi coincidenti (12CP, sostituisce 4CP);
+  180 pagamenti mensili consecutivi (15 anni), accordo di interconnessione
+  ≥20 anni, garanzia finanziaria riportata pari a 60 mesi di oneri di
+  trasmissione; efficacia 2027-01-06 secondo Texas Register riportato.
+  Contesto ERCOT riportato: 429 strutture, 177,4 GW richiesti, picco
+  storico 91,1 GW (luglio 2026), dati non verificati indipendentemente da
+  ERCOT e non previsione di carico. La pretesa ERCOT BSCL/66 GW circolata
+  in un briefing secondario del 2026-12-27 non è stata corroborata in
+  questo run e non è registrata.
+- Natura: energetica/politica-istituzionale/economica/giuridica-regolatoria.
+  Direzione: contro-segnale (il metabolismo del substrato viene prezzato e
+  vincolato a lungo termine mentre gli assi agentici avanzano per
+  componenti; coerente con Ohio 85%, legge New York e vincolo JEA già
+  registrati/rimandati il 2026-12-25/26, qui a scala ERCOT). Assi:
+  automanutenzione/metabolismo, governabilità/audit solo come allocazione
+  regolata dei costi.
+- Evidenza: E1 (coperture secondarie concordanti e dettagliate; ordine
+  PUCT/Texas Register non letti in primaria in questo run). Fonti:
+  https://www.techtarget.com/news/texas-saddles-data-centers-with-15-years-of-grid-charges/886720/
+  (dicembre 2026); https://build.inc/insights/texas-puct-58000-large-load-grid-rules
+  (dicembre 2026); briefing che ha portato il recupero:
+  https://machineeconomy.co.uk/briefings/texas-15-year-tariff (2026-12-27).
+- Limiti e casi negativi §11: tariffa su capacità riservata ≠ domanda
+  reale né sistema agentico misurato; coda di interconnessione ≠ impegno
+  (177,4 GW non verificati). Nessun delta di fase; serie metabolismo da
+  aggiornare solo a esiti nuovi (efficacia 2027-01-06, tariffe di
+  conformità, Ohio HB176, Jacksonville gennaio 2027, chapter amendment
+  New York, backstop PJM marzo 2027).
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-27: nuovo claim «Geneva Accord: 42 nations ratify Geneva AI
+  Compute Protocol, telemetria obbligatoria sopra 10^27 FLOP, efficacia
+  2027-01-01» (https://news.trainwithsky.com/article/geneva-ai-safety-council-unifies-frontier-model-standards)
+  e variante «US–China ban armi letali autonome, UN Resolution 2884,
+  IAIAEA» (https://global-brief.vercel.app/article/geneva-ai-treaty-lethal-weapons-ban-2026).
+  Nessun atto primario, agenzia, governo o ONU a corroborazione nelle
+  ricerche di questo run; in continuità con i falsi atti di Ginevra già
+  scartati il 2026-12-24/25/26. Classificazione: E0, non registrati come
+  atti intergovernativi §12.9 né come segnali.
+
+#### Rimandi deduplicati 2026-12-27 (nessuna rinotifica)
+
+- RUA-R1, ETA-RL-27B, RIO Huawei Cloud, Authorization-Preserving Context
+  e Policy Leases: già in `speace-macro-formation-signals-daily.md`
+  (2026-12-27), con notifica lì. Implicazione di fase solo in rimando:
+  corpo appreso in simulazione eterogenea, ontologia auto-evolutiva in
+  produzione dichiarata e autorità che sopravvive a compattazione/
+  disconnessione sono componenti 1→2 e di governabilità, senza E3
+  congiunto §5.2 in un unico sistema delimitato. Decentralized Agent
+  Swarms e SMAT ricircolati oggi: già registrati/rimandati (formazione
+  2026-12-26; SMAT in `sik-genai-bot-sites.md` 2026-12-23).
+- RDC Ebola Bundibugyo >7.000 morti, Giappone veicoli automatizzati senza
+  posto di guida, priorità MIIT 2027/agent internet e UBTech 5.000ª unità
+  industriale cumulativa: già in `speace-macro-daily-news-report.md`
+  (2026-12-27). Policrisi sanitaria concreta (Ebola) senza strumentazione
+  agentica dimostrata; produzione umanoide dichiarata ≠ consegne/uptime.
+- Preprint USTC tweezer Yb, TRAQ decoder FPGA e Reed consenso bizantino
+  post-quantum: già in `b-speace-quantum-bio-news-report.md` (2026-12-27).
+  Componenti substrato, nessuna wetware operativa.
+- Nagent AgentReady/Index, OpenAgentRank, Databricks Omnigent e Araptus
+  Agent Hive/Board: già in `sik-genai-bot-sites.md` (2026-12-27); pattern
+  di governabilità (policy esternalizzata, done=claim) schedati lì.
+- Standard sanzionatori MIIT terre rare, S.6088 ancora non firmata e
+  sessione NPC 2026-12-28/31: già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-27). Nessun atto
+  intergovernativo §12.9 nuovo.
+- Figure The Loop (400 umanoidi, ciclo dati 5 minuti) ricircolato in
+  italiano e inglese il 2026-12-27: già registrato/rimandato il
+  2026-12-23/25/26, nessun dato di successo nuovo pubblicato. Claim
+  OpenAI «prova completa Birch–Swinnerton-Dyer» e sintesi secondaria del
+  report interno «Research acceleration» (swarm fino a 16 agenti per
+  ricercatore) circolati il 2026-12-27 via briefing/blog secondari senza
+  primaria letta in questo run: E0/E1, non registrati come segnali;
+  eventuale verifica solo su primaria OpenAI/repository.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. Il movimento della giornata è nei
+  contro-segnali: agency offensiva agentica con effetto sanitario reale
+  ma attribuzione/autonomia non misurate (Orlando/ARTEX) e metabolismo
+  energetico prezzato a lungo termine a scala ERCOT (Texas 85%/15 anni),
+  mentre i componenti 1→2 del giorno sono già notificati dal monitoraggio
+  formazione.
+- Proposta: nessuna nuova; restano a scelta di Roberto la riga di
+  controllo «falsi atti §12.9» (applicata qui in forma minima), la serie
+  metabolismo aggiornata solo a esiti nuovi, la riverifica Orlando solo a
+  attestazione/ripristino o primaria FBI, e la scheda «claim di
+  flotta/persistenza». Sintesi settimanale prevista lunedì 2026-12-28 in
+  questo registro.
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
