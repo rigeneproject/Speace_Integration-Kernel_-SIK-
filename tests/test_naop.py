@@ -41,6 +41,17 @@ class NaopTest(unittest.TestCase):
 
 
 class Configuration(NaopTest):
+    def test_sandbox_does_not_inherit_the_live_plan_deadline(self):
+        path = PLANS / "wake-muse.json"
+        self.box.edit(path, expires_on="2000-01-01")
+        original = (self.box.root / path).read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Sandbox(self.box.root, Path(folder))
+            copy.enable(["wake-muse"])
+            self.assertIsNone(copy.engine().config.plans["wake-muse"]["expires_on"])
+            copy.engine().start("wake-muse", "synthetic", T0)
+        self.assertEqual((self.box.root / path).read_bytes(), original)
+
     def test_repository_configuration_is_valid(self):
         Config.load(ROOT)
 
