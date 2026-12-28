@@ -823,6 +823,17 @@ class RollbackStep1(NaopTest):
         checkpoint = json.loads((self.box.root / RUN_DIR / "checkpoint.json").read_text())
         self.assertEqual(checkpoint["seq"], len(self.ledger_path().read_bytes().splitlines()) - 1)
 
+    def test_expired_decisions_degraded_status_stop_only(self):
+        self.begin()
+        path=self.box.root/ACTIVATION/"decisions.json"; data=json.loads(path.read_text())
+        for e in data["decisions"]: e["approved_on"]="2020-01-01"; e["expires_on"]="2020-01-31"
+        path.write_text(json.dumps(data))
+        engine=Engine(self.box.root,allow_expired=True)
+        self.assertTrue(engine.status(T0)["expired"])
+        self.assertEqual(engine.stop("synthetic",T0+60)["closed_runs"],["wake-gptdot.1"])
+        with self.assertRaises(ConfigError): engine.tick(T0+120)
+        with self.assertRaises(ConfigError): engine.start("wake-gptdot","synthetic",T0+120)
+
     def test_audit2_orphan_migration_once_intent_and_stop_idempotent(self):
         self.begin()
         with self.assertRaises(ConfigError):

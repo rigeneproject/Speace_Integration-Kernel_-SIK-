@@ -112,7 +112,7 @@ def main(argv=None) -> int:
         elif args.cmd == "simulate":
             out = simulate(args.root)
         else:
-            engine = Engine(args.root)
+            engine = Engine(args.root, allow_expired=args.cmd in {"status", "stop"})
             if args.cmd == "provenance":
                 merged = parse_merged_at(args.merged_at)
                 engine.record_provenance(args.target, args.pr, args.commit, merged,

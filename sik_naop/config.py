@@ -124,9 +124,11 @@ class Config:
     founders: List[str] = field(default_factory=list)
     decisions: Dict[str, dict] = field(default_factory=dict)
     switch: dict = field(default_factory=dict)
+    expired: List[str] = field(default_factory=list)
+    allow_expired: bool = False
 
     @classmethod
-    def load(cls, root: Path, today: Optional[datetime.date] = None) -> "Config":
+    def load(cls, root: Path, today: Optional[datetime.date] = None, allow_expired: bool = False) -> "Config":
         today = today or datetime.date.today()
         base = Path(root) / ACTIVATION
         switch = _load(base / "switch.json")
@@ -137,7 +139,7 @@ class Config:
         founders, decisions = cls._load_decisions(base / "decisions.json")
         config = cls(switch["enabled"], _load_dir(Path(root) / RECORDS, "node_id"),
                      _load_dir(base / "profiles", "node_id"), _load_dir(base / "plans", "plan_id"),
-                     founders, decisions, switch)
+                     founders, decisions, switch, [], allow_expired)
         for node_id, record in config.records.items():
             config._check_record(node_id, record)
         config._check_decision(switch, "switch", "switch.json", today)
@@ -191,8 +193,10 @@ class Config:
         _need(decision["scope"] == scope,
               f"{where}: decision {ref} covers {decision['scope']}, not {scope}")
         _need(not decision["revoked"], f"{where}: decision {ref} is revoked")
-        _need(today <= _date(decision["expires_on"], f"decision {ref}: expires_on"),
-              f"{where}: decision {ref} expired on {decision['expires_on']}")
+        if today > _date(decision["expires_on"], f"decision {ref}: expires_on"):
+            if not self.allow_expired:
+                raise ConfigError(f"{where}: decision {ref} expired on {decision['expires_on']}")
+            self.expired.append(f"{where}: decision {ref} expired on {decision['expires_on']}")
         _need(decision["config_sha256"] == target_hash(obj),
               f"{where}: configuration differs from the one decision {ref} approved")
         return decision
@@ -280,7 +284,7 @@ class Config:
             _need(p["expires_on"] is not None, f"{where}: enabling needs an expiry date")
         if p["expires_on"] is not None:
             expires = _date(p["expires_on"], f"{where}: expires_on")
-            if decision is not None:
+            if decision is not None and not (self.allow_expired and today > _date(decision["expires_on"], "decision expires_on")):
                 _need(expires <= _date(decision["expires_on"], f"decision {decision['id']}: expires_on"),
                       f"{where}: expires_on is beyond decision {decision['id']}")
 
@@ -347,8 +351,10 @@ class Config:
                 _need(wake["mechanism"] == "platform_schedule" and wake["verified"],
                       f"{where}/{sid}: automatic plans need a verified platform_schedule wake")
                 evidence = wake["evidence"]
-                _need(today <= _date(evidence["expires_on"], f"{where}/{sid}: wake evidence"),
-                      f"{where}/{sid}: wake evidence expired on {evidence['expires_on']}")
+                if today > _date(evidence["expires_on"], f"{where}/{sid}: wake evidence"):
+                    if not self.allow_expired:
+                        raise ConfigError(f"{where}/{sid}: wake evidence expired on {evidence['expires_on']}")
+                    self.expired.append(f"{where}/{sid}: wake evidence expired on {evidence['expires_on']}")
                 _need(evidence["cadence_hours"] <= step["ttl_days"] * 24,
                       f"{where}/{sid}: wake cadence exceeds the step TTL")
         if plan["enabled"] and len(plan["steps"]) > MAX_STEPS_PRE_ADMISSION:

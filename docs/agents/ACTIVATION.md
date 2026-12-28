@@ -184,3 +184,5 @@ dovuto può ripartire al tick seguente. Il primo run schedulato parte solo da
 3. Muse ha tetto d1, mentre il Charter §16 associa l'apertura di una PR a d2.
    Chiarire se Muse può consegnare con PR propria o tramite il fondatore.
 4. Chi esegue `tick`: il fondatore a mano o un processo pianificato.
+
+Post-scadenza decisioni: `status`/`stop` caricano in modo degradato con campo `expired`; `tick`/`start`/`approve` restano fail-closed.

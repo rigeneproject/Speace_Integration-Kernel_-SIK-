@@ -150,9 +150,10 @@ def _date(now: int) -> datetime.date:
 
 
 class Engine:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, allow_expired: bool = False):
         self.root = Path(root)
-        self.config = Config.load(self.root)
+        self._allow_expired = allow_expired
+        self.config = Config.load(self.root, allow_expired=allow_expired)
         self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
         self._fold()
 
@@ -286,7 +287,7 @@ class Engine:
 
     def _reload_locked(self, now: Optional[int] = None) -> None:
         """Reload config, ledger/checkpoint and folded state inside the lock."""
-        self.config = Config.load(self.root)
+        self.config = Config.load(self.root, allow_expired=self._allow_expired)
         self.ledger = RunLedger(self.root / RUN_DIR / "ledger.jsonl")
         entries = self.ledger.entries()
         if entries and getattr(self.ledger, "checkpoint_seq", None) is not None \
@@ -339,6 +340,10 @@ class Engine:
 
     # ---------------------------------------------------------------- tick
 
+    def _require_not_expired(self) -> None:
+        if self.config.expired:
+            raise ConfigError("expired configuration: " + "; ".join(self.config.expired))
+
     def tick(self, now: int) -> dict:
         """One pass: collect results, expire, start due plans, issue next steps, write inboxes."""
         report: Dict[str, Any] = {"enabled": self.config.enabled, "issued": [], "proposed": [],
@@ -346,6 +351,7 @@ class Engine:
                                   "unprovenanced": [], "notices": [], "blocked": {}}
         with self._locked():
             self._reload_locked(now)
+            self._require_not_expired()
             report["enabled"] = self.config.enabled
             if not self.config.enabled:
                 return report
@@ -408,6 +414,7 @@ class Engine:
         """
         with self._locked():
             self._reload_locked(now)
+            self._require_not_expired()
             self._founder(approver)
             task = self.tasks.get(task_id)
             if task is None:
@@ -692,6 +699,7 @@ class Engine:
         """Approve one proposed hop. The next tick issues it if unblocked."""
         with self._locked():
             self._reload_locked(now)
+            self._require_not_expired()
             self._founder(approver)
             task = self.tasks.get(task_id)
             if task is None or task["state"] != "proposed":
@@ -703,6 +711,7 @@ class Engine:
     def start(self, plan_id: str, approver: str, now: int) -> str:
         with self._locked():
             self._reload_locked(now)
+            self._require_not_expired()
             self._founder(approver)
             plan = self.config.plans.get(plan_id)
             if plan is None or not plan["enabled"]:
@@ -799,7 +808,7 @@ class Engine:
         unprovenanced = [t for t in self.tasks.values() if t["state"] == "open"
                          and (results_dir / f"{t['task_id']}.json").exists()
                          and self._provenance(t["task_id"]) is None]
-        return {"enabled": self.config.enabled, "nodes": nodes,
+        return {"enabled": self.config.enabled, "expired": list(self.config.expired), "nodes": nodes,
                 "unprovenanced": [t["task_id"] for t in unprovenanced],
                 "provenance_overdue": [t["task_id"] for t in unprovenanced
                                        if now >= t["expires"]],
