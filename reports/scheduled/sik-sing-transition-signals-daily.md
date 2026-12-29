@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-27, run di archiviazione 2026-12-28. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-28, run di archiviazione 2026-12-29. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -1964,4 +1964,253 @@ York/JEA; il resto è rimando deduplicato.
   attestazione/ripristino o primaria FBI, e la scheda «claim di
   flotta/persistenza». Sintesi settimanale prevista lunedì 2026-12-28 in
   questo registro.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-28 — run serale (finestra: segnali 2026-12-27 → 2026-12-28, con recuperi datati dichiarati)
+
+Nessuno sviluppo materiale ai sensi della soglia di notifica di questo
+registro: nessuna prima evidenza E3+ congiunta §5.2 in un unico sistema
+delimitato, nessuna evidenza E4 per Fase 3, nessun atto intergovernativo
+concreto §12.9, nessuna regressione significativa di un sistema agentico
+esistente. Baseline invariata: Fase 1 avanzata per componenti. La giornata
+aggiunge una calibrazione negativa sulla persistenza umanoide in fabbrica,
+un componente di coordinamento swarm con costo dichiarato, una validazione
+corporea breve in Europa e un recupero federale USA sul metabolismo del
+substrato; il resto è rimando deduplicato. Include la sintesi settimanale
+del lunedì (finestra 2026-12-22 → 2026-12-28).
+
+#### 1. Contro-segnale persistenza corporea: Kawasaki/FT e denominatori di spedizione; GXO/Digit come eccezione logistica delimitata
+
+- Sistema delimitato: non un sistema, ma la popolazione dichiarata degli
+  umanoidi spediti nel primo semestre 2026 e, separatamente, la flotta
+  Agility Digit presso GXO Georgia (logistica).
+- Fatto: Yasuhiko Hashimoto (Kawasaki Heavy Industries) ha dichiarato al
+  Financial Times il 2026-12-27 che la corsa USA–Cina agli umanoidi sulle
+  linee di produzione di massa è quasi priva di senso e che nessun umanoide
+  ha ancora svolto lavoro effettivo in un contesto di produzione di massa,
+  secondo sintesi secondaria dettagliata; la stessa sintesi riporta
+  Counterpoint Research (tracker agosto 2026): oltre 22.000 umanoidi
+  spediti nel primo semestre 2026, solo il 13% verso il manifatturiero.
+  Separatamente, Agility Robotics ha dichiarato il 2026-12-16 oltre
+  100.000 tote spostati da Digit presso GXO Georgia sotto accordo commerciale
+  2024 (recupero, auto-report aziendale riportato).
+- Natura: industriale/tecnologica/economica. Direzione: contro-segnale
+  (spedizioni e produzione crescono più in fretta del lavoro produttivo
+  verificato in stazione; l'eccezione logistica è delimitata e non
+  generalizzabile alla produzione di massa). Assi: azione/manipolazione,
+  persistenza, automanutenzione/metabolismo solo come costo/uptime non
+  pubblicati.
+- Evidenza: E1 (FT e Counterpoint non letti in primaria in questo run;
+  sintesi secondaria con tabella claim/evidenza; GXO auto-report riportato,
+  senza uptime, interventi umani o costo per tote). Fonte:
+  https://0xzx.com/en/post/pst_07b518cbdabc0995 (2026-12-28).
+- Limiti e casi negativi §11: dichiarazione di un incumbente con interessi
+  propri ≠ misura; spedizioni ≠ installazioni ≠ uptime (stessa distinzione
+  già applicata a UBTech 5.000ª unità e Figure The Loop); cumulato tote
+  senza finestra/interventi non è persistenza §5.2. Il falsificatore resta
+  quello già schedato: fabbrica nominata che pubblichi uptime, tempo ciclo
+  e interventi per turno su un trimestre (trial Humanoid–Schaeffler da
+  gennaio 2027, già registrato il 2026-12-23, nessun risultato nuovo).
+
+#### 2. Coordinamento swarm: SpecLM, lavoro su bozze non finite con speedup e costo dichiarati (componente)
+
+- Sistema delimitato: team sperimentali di 4 (fino a 8) agenti di codice su
+  benchmark piccoli (11 compiti scientifici, 10 di codice, 6 di prova Lean),
+  preprint non sottoposto a peer review, letto tramite sintesi secondaria
+  del 2026-12-28; identificativo arXiv non riportato nella sintesi letta.
+- Fatto dichiarato: un produttore pubblica bozze utilizzabili, un consumatore
+  inattivo decide se costruirvi sopra, le versioni successive arrivano come
+  diff da fondere; speedup rispetto a un agente singolo 2,34×/1,75×/2,50×
+  sui tre benchmark e 2,86× a otto agenti sui compiti scientifici; costo per
+  compito circa 1,5–1,7× quello di un agente singolo; sostituire la fusione
+  con rollback rende la speculazione peggiore della non-speculazione
+  (121 contro 92 minuti). Latenza riportata come media sui worker, non come
+  tempo di completamento dell'intero team.
+- Natura: tecnologica/scientifica/open source (forma da verificare).
+  Direzione: 1→2 come componente di coordinamento, con contro-segnale
+  incorporato sul metabolismo economico del coordinamento. Assi:
+  coordinamento/emergenza (misurata contro baseline singolo agente, non
+  emergenza collettiva), interconnessione/federazione in forma debole
+  (store versionato condiviso), automanutenzione/metabolismo come costo.
+- Evidenza: E1 (sintesi di lettura secondaria di preprint; primaria non
+  letta in questo run, benchmark piccoli, nessuna replica indipendente).
+  Fonte:
+  https://halleywiki.com/blog/paper-reading/ai-agent/speclm-speculative-execution-agent-swarms/
+  (2026-12-28).
+- Limiti e casi negativi §11: speedup su compiti brevi ≠ persistenza,
+  proattività o ciclo fisico; costo crescente per compito contraddice una
+  lettura di scala gratuita; nessun sistema delimitato in esercizio, nessuna
+  governabilità/revoca provata. Deduplicazione: assente dai cinque
+  monitoraggi controllati e da questo registro.
+
+#### 3. Validazione corporea breve in Europa e claim robot-che-assemblano-robot (componenti deboli, non persistenza)
+
+- Sistemi delimitati: (a) due robot wheeled dual-arm di produzione cinese
+  presso un fornitore francese di componenti auto a Sesena, Spagna, secondo
+  People's Daily 2026-12-28 riportato da compilazione secondaria; (b) test
+  X-Humanoid a Pechino di robot Tianyi che assistono l'assemblaggio del
+  bipede Tiangong 3.0, da video aziendale riportato il 2026-12-28.
+- Fatto dichiarato: (a) 60 minuti di lavoro autonomo continuo (riconoscimento
+  pezzi stampati, aggiustamento presa, inscatolamento; trasporto casse),
+  percezione/inferenza locale senza rete, apprendimento della prima presa
+  con 11 minuti cumulativi di dimostrazione dopo quattro mesi di preparazione
+  ingegneristica; (b) video di robot su ruote che manipolano utensili e
+  collegano componenti, senza metriche di successo, tempo ciclo, interventi
+  o quota di assemblaggio effettivamente svolta dai robot.
+- Natura: industriale/tecnologica. Direzione: (a) 1→2 come componente
+  percezione/azione in ambiente reale ma su finestra di un'ora; (b) ambiguo,
+  tocca in forma dichiarata l'asse automanutenzione/coevoluzione
+  (robot che costruiscono robot) senza evidenza che lo sostenga. Assi:
+  percezione, azione/manipolazione; per (b) anche
+  automanutenzione/metabolismo e automodificazione/coevoluzione solo come
+  claim.
+- Evidenza: E1 per (a) (fonte statale cinese riportata da secondaria di
+  settore, primaria non letta, integratore e cliente non nominati nelle
+  fonti lette); E0/E1 per (b) (video aziendale via secondaria). Fonti:
+  https://shanghaizhuohantech.com/en/news/tech174 (2026-12-28);
+  https://aivor.ai/article/517-humanoide-roboter-neue-chips-ki-agenten-und-modellpl%C3%A4ne/
+  (2026-12-28).
+- Limiti e casi negativi §11: 60 minuti ≠ persistenza §5.2 né turno;
+  quattro mesi di preparazione sono parte del sistema reale e vanno contati;
+  video di assemblaggio ≠ automanifattura né chiusura del ciclo produttivo.
+  X-Humanoid/TianYi già registrato qui il 2026-12-19 per claim di
+  autoevoluzione senza denominatori: questo è un claim nuovo sullo stesso
+  sistema, registrato solo per l'asse toccato, senza rinotifica.
+
+#### 4. Metabolismo del substrato, recupero federale USA: costo pieno di rete a carico dei data center dal 2026-12-03 (contro-segnale)
+
+- Sistema delimitato: data center nuovi connessi dal 2026-12-03 negli USA
+  (nessuna soglia minima di dimensione secondo la sintesi letta), utility e
+  regolatori statali; FERC per la tariffa di trasmissione a lunga distanza.
+- Fatto riportato: la Bipartisan American Affordability and Jobs Act
+  (H.R. 2347), firmata il 2026-12-03, aggiunge la §229 al Federal Power Act:
+  tariffe e accordi devono recuperare il costo pieno di impianti e linee
+  costruiti per servire il data center, con recupero che continua anche
+  dopo la terminazione del contratto; i regolatori statali possono addebitare
+  più del costo pieno e usare il surplus per ridurre le bollette altrui;
+  nessuna scadenza statale di riscrittura tariffaria né sanzione propria
+  nella norma secondo la sintesi. FERC deve entro il 2027-03-03 rivedere la
+  policy di pricing del 1994 e proporre una regola che addebiti costo medio
+  di rete più costo incrementale, regola finale entro un anno dalla proposta.
+  Un follow-up S. 5848 esenterebbe le facilities prevalentemente di accesso
+  internet/cavo/telefonia: al Presidente dal 2026-12-18, dieci giorni
+  costituzionali in scadenza il 2026-12-30 secondo la sintesi.
+- Natura: energetica/giuridica-regolatoria/economica/politica-istituzionale.
+  Direzione: contro-segnale (il metabolismo del substrato viene vincolato a
+  livello federale prima degli stati, in continuità con tariffe Ohio/Texas
+  85%, legge New York e vincolo fisico JEA già registrati/rimandati il
+  2026-12-25/26/27; qui il vincolo è sopravvivenza dell'obbligo oltre il
+  contratto, non minimo percentuale). Assi: automanutenzione/metabolismo,
+  governabilità/audit solo come allocazione regolata dei costi.
+- Evidenza: E1 (sintesi secondaria dettagliata con riferimenti normativi;
+  testo primario H.R. 2347/govinfo non letto in questo run, esito S. 5848 da
+  riverificare dopo il 2026-12-30). Fonte:
+  https://www.getpolidata.com/blog/us-data-centre-grid-costs-2026-12-03
+  (dicembre 2026, letta 2026-12-28).
+- Limiti e casi negativi §11: obbligo di recupero costi ≠ energia
+  effettivamente disponibile né sistema agentico misurato; assenza di soglia
+  minima e di sanzione propria lascia l'attuazione agli stati. Deduplicazione:
+  assente dai cinque monitoraggi controllati e da questo registro. Serie
+  metabolismo da aggiornare solo a esiti nuovi (S. 5848 dopo il 2026-12-30,
+  proposta FERC 2027-03-03, efficacia Texas 2027-01-06, Ohio HB176,
+  Jacksonville gennaio 2027, chapter amendment New York, backstop PJM marzo
+  2027).
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-28: ricircolazione del claim «Geneva AI Accord: USA–Cina bandiscono
+  armi letali autonome, UN Resolution 2884, IAIAEA»
+  (https://global-brief.vercel.app/article/geneva-ai-treaty-lethal-weapons-ban-2026,
+  pubblicato 2026-12-28), già scartato il 2026-12-24/25/26/27 nelle sue
+  varianti. Nessun atto primario, agenzia, governo o ONU a corroborazione
+  nelle ricerche di questo run. Classificazione: E0, non registrato come
+  atto intergovernativo §12.9 né come segnale. Ricerche in italiano: oltre
+  alla bozza di legge IA cinese già deduplicata sotto, nessun fenomeno nuovo
+  di transizione; nessun fenomeno concreto nuovo di policrisi o regressione
+  significativa è emerso.
+
+#### Rimandi deduplicati 2026-12-28 (nessuna rinotifica)
+
+- Cina bozza di legge nazionale IA in prima deliberazione NPC (6 capitoli,
+  81 articoli, testo non pubblicato) e S.6088 (Trump non firma né pone veto,
+  legge senza firma il 2027-01-01 salvo veto prima): già in
+  `speace-macro-daily-news-report.md` e `sik-ggap-g20-consequences-daily.md`
+  (2026-12-28). Implicazione di fase solo in rimando: governance statale per
+  livelli e controlli export statutari sono contro-segnali di frammentazione
+  e governabilità imposta dall'esterno, non un protocollo intergovernativo
+  §12.9 né accelerazione governata congiunta; PSD3/PSR UE ed ETA-RL-27B
+  restano lì.
+- Percy et al. indicatori non-computazionali, Dehaene–Naccache J-space/GNW,
+  Cina Announcement No. 63 (licenze export robot con gambe, in vigore
+  2026-12-29) e LG UL 3115 (certificazione software VLA): già in
+  `speace-macro-formation-signals-daily.md` (2026-12-28), con notifica lì.
+  Implicazione di fase solo in rimando: certificazione terza parte del corpo
+  e licenza export su corpo/software robot rafforzano insieme governabilità
+  certificata e frammentazione regolatoria, senza E3 congiunto §5.2.
+- Piano FSC Corea del Sud transizione PQC finanziaria e preprint IQM/Mainz,
+  LKS Next: già in `b-speace-quantum-bio-news-report.md` (2026-12-28).
+  Componenti substrato crittografico.
+- Force Equals, Agent Client Protocol Registry, AutoGPT v0.12.27, AI Nav,
+  advisory MCP 2026-12-27/28 e rivalutazione Smithery (proxy/account/API
+  spenti il 2026-10-31, resta directory): già in `sik-genai-bot-sites.md`
+  (2026-12-28). Implicazione di fase solo in rimando: governance di flotta
+  venduta per agente e ritiro silenzioso di una superficie di connessione
+  sono contro-segnali di persistenza/federazione dipendenti da vendor.
+- Figure The Loop ricircolato il 2026-12-28 e UBTech 5.000ª unità: già
+  registrati/rimandati il 2026-12-22/23/25/26/27 e in notizie 2026-12-27,
+  nessun dato di uptime/successo nuovo pubblicato.
+
+#### Sintesi settimanale — lunedì 2026-12-28 (finestra 2026-12-22 → 2026-12-28)
+
+- Direzione: nessun sistema delimitato ha raggiunto E3 congiunto §5.2 nella
+  settimana; nessuna evidenza E4 per Fase 3; nessun atto intergovernativo
+  concreto §12.9 (solo falsi atti di Ginevra scartati in serie e atti
+  nazionali/blocco: bozza legge IA Cina, S.6088 in arrivo il 2027-01-01,
+  licenze export robot Cina dal 2026-12-29). Baseline invariata: Fase 1
+  avanzata per componenti, con soglie §13 ancora aperte.
+- Segnali 1→2 per natura: tecnologica/scientifica (RIPPLE, RHE, SIMON,
+  SpecLM, componenti open source di persistenza/automodificazione);
+  industriale/corporea (Figure The Loop, JD Logistics, Hangcha, Geekplus,
+  Sesena, disegno di trial Humanoid–Schaeffler); clinica delimitata (IS-MAN,
+  unico E3 di settimana su singolo organo/singolo asse); substrato
+  (Amazon–Vistra nucleare contrattualizzato, CoPack-Agents). Tutti componenti
+  in sistemi diversi: la convergenza è tra assi separati, non dentro un
+  sistema.
+- Contro-segnali, asse più mosso della settimana: metabolismo del substrato
+  (PJM asta sotto requisito, Ohio/JEA, Texas 85%/15 anni, recupero federale
+  USA costo pieno) e governabilità/audit (Orlando Health/ARTEX contenuto ma
+  non ripristinato, advisory MCP e ritiro Smithery nei rimandi, certificazione
+  UL 3115 e licenze export nei rimandi formazione). Persistenza corporea
+  calibrata al ribasso (Kawasaki/Counterpoint 13% manifatturiero; eccezione
+  logistica GXO senza denominatori di uptime).
+- Assi più mossi: automodificazione/coevoluzione e coordinamento in forma di
+  componente misurata contro baseline piccole; percezione/azione corporea in
+  stazioni reali senza uptime trimestrale; automanutenzione/metabolismo
+  soprattutto dal lato dei vincoli esterni, non dell'autonomia del sistema.
+  Assi fermi o solo dichiarati: emergenza collettiva misurata contro baseline
+  in sistema persistente, proattività delimitata con revoca provata,
+  automanutenzione materiale (robot-che-assemblano-robot resta video senza
+  metriche), federazione tra sistemi autonomi con trattato e audit.
+- Cosa manca per una transizione dimostrata: un unico sistema delimitato,
+  in una finestra dichiarata in anticipo, con swarm reale, persistenza,
+  percezione e azione reali a ciclo chiuso, emergenza misurata contro
+  baseline, automanutenzione minima, governabilità con revoca provata e
+  replicabilità — con soglie preregistrate. Finché uptime/interventi/costo
+  per compito restano non pubblicati e i componenti vivono in sistemi
+  diversi, la lettura corretta resta Fase 1 avanzata. Nessuna previsione di
+  date.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata. Il movimento della giornata è di calibrazione: la
+  persistenza umanoide in produzione di massa resta non dimostrata ai
+  denominatori disponibili, il coordinamento swarm guadagna latenza pagando
+  costo, e il metabolismo del substrato accumula vincoli federali e statali
+  mentre gli assi agentici avanzano per componenti.
+- Proposta: nessuna nuova; restano a scelta di Roberto la riga di controllo
+  «falsi atti §12.9» (applicata qui in forma minima), la serie metabolismo
+  aggiornata solo a esiti nuovi (S. 5848 dopo il 2026-12-30, Texas
+  2027-01-06, FERC 2027-03-03), la scheda «claim di flotta/persistenza» con
+  finestra/soglia dichiarate in anticipo, e la riverifica Orlando solo a
+  attestazione/ripristino o primaria FBI.
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
