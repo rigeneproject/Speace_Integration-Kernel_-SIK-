@@ -7,6 +7,7 @@ The kernel holds no trust policy of its own: it reads this module and pins its h
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Dict, Optional, Tuple
 
@@ -17,11 +18,46 @@ from .types import Function, Node, Provenance
 DAY = 86_400
 
 
+def _check_finite(name: str, value: object) -> None:
+    """PROFILE-NONFINITE-01: a policy number must be a real, finite number.
+
+    Booleans are not numbers here (`bool` subclasses `int`), and NaN/Infinity are
+    rejected outright: every comparison with NaN is False, so a non-finite value
+    would pass `<`-style gate checks silently (fail-open).
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"policy field {name} must be a finite number, got {value!r}")
+
+
+def _check_int(name: str, value: object) -> None:
+    """PROFILE-NONFINITE-01: a duration/count field must stay an integer."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"policy field {name} must be an integer, got {value!r}")
+
+
+def validate_policy_numbers(p: "TrustPolicy") -> None:
+    """Single construction-point validation of every numeric policy field."""
+    for prov, v in p.base_trust.items():
+        _check_finite(f"base_trust[{prov.name}]", v)
+    for key, c in p.matrix.items():
+        _check_finite(f"matrix[{key[0].value}:{key[1]}].theta", c.theta)
+    for depth, v in p.dwell.items():
+        _check_int(f"dwell[{depth}]", v)
+    _check_finite("unattested_factor", p.unattested_factor)
+    _check_finite("anomaly_decay", p.anomaly_decay)
+    _check_int("capability_ttl", p.capability_ttl)
+    if p.anomaly_window is not None:
+        _check_int("anomaly_window", p.anomaly_window)
+
+
 @dataclass(frozen=True)
 class Cell:
     theta: float
     min_provenance: Provenance
     actions: Tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        _check_finite("theta", self.theta)
 
 
 DEFAULT_MATRIX: Dict[Tuple[Function, int], Cell] = {
@@ -78,6 +114,9 @@ class TrustPolicy:
     # Seconds an anomaly keeps counting against trust. None = forever (v0.1 behaviour, kept as the
     # default so the policy hash preregistered for EXP-N1 does not change). Profiles from v0.2 set it.
     anomaly_window: Optional[int] = None
+
+    def __post_init__(self) -> None:
+        validate_policy_numbers(self)
 
     def trust(self, node: Node, now: Optional[int] = None) -> float:
         """tau(n) = base(provenance) x attestation factor x penalty^(anomalies in window) (decision D5).

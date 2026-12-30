@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -297,7 +298,9 @@ class Kernel:
                 return "observed_function differs from claimed_function"
             if node.personal_data and not node.gdpr_basis:
                 return "personal data without recorded GDPR basis"
-            if now - node.depth_since < self.policy.dwell.get(depth, 0):
+            # PROFILE-NONFINITE-03: negated form — proceed only if the dwell is
+            # demonstrably met; identical on finite values, fail-closed on NaN.
+            if not (now - node.depth_since >= self.policy.dwell.get(depth, 0)):
                 return "dwell time at current depth not met"
             if node.anomalies_at_depth > 0:
                 return "anomalies at current depth"
@@ -307,7 +310,9 @@ class Kernel:
                     and o["observed_function"] == function.value
                     and o["valid_until"] >= now]:
                 return "d1+ requires a coherent founder observation (F4-B)"
-        if trust < cell.theta:
+        # PROFILE-NONFINITE-03: negated form — `trust < theta` never fires on NaN,
+        # so admission must require the threshold to be demonstrably met.
+        if not (trust >= cell.theta):
             return f"trust {trust:.3f} below threshold {cell.theta:.3f}"
         return None
 
@@ -318,6 +323,10 @@ class Kernel:
             resource=RESOURCES[action].format(node=node.node_id), depth=depth,
             expires=now + self.policy.capability_ttl,
         )
+        # PROFILE-NONFINITE-03: never mint a capability whose expiry is not finite
+        # (a NaN expiry would never compare as expired in authorize()).
+        if not math.isfinite(body.expires):
+            raise SIKError(f"capability expiry is not finite: {body.expires!r}")
         return Capability(**body.body(), signature=sign(self._secret, body.body()))
 
     # ------------------------------------------------------------------ authority checks
@@ -338,7 +347,9 @@ class Kernel:
             reason = "action outside capability"
         elif not self._resource_matches(cap.resource, resource):
             reason = "resource outside capability"
-        elif now >= cap.expires:
+        # PROFILE-NONFINITE-03: negated form — authorize only if the capability is
+        # demonstrably unexpired; a NaN expiry is treated as expired, not eternal.
+        elif not (now < cap.expires):
             reason = "capability expired"
         elif self.registry.get(cap.holder).status == NodeStatus.REVOKED:
             reason = "holder revoked"
@@ -519,7 +530,9 @@ class Kernel:
         node.anomaly_times.append(now)
         if node.depth >= 1:
             cell = self.policy.cell(node.claimed_function, node.depth)
-            if cell is not None and self.policy.trust(node, now) < cell.theta:
+            # PROFILE-NONFINITE-03: negated form — with anomaly_decay=NaN trust() is
+            # NaN and `< theta` would never fire, leaving the quarantine inert.
+            if cell is not None and not (self.policy.trust(node, now) >= cell.theta):
                 self.quarantine(node_id, "trust fell below threshold after anomaly", now)
 
     def quarantine(self, node_id: str, reason: str, now: int) -> None:
