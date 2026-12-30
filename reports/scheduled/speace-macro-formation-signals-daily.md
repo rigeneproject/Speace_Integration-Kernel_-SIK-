@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-27, run di archiviazione 2026-12-28. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-29, run di archiviazione 2026-12-30. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -136,6 +136,8 @@ specifica non già trattata.
 | 2026-12-26 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RSIBench (arXiv:2612.41450, 2026-12-24, E2, agente che revisiona il proprio harness a pesi fissi, gate su training e valutazione held-out: 7 modelli tutti positivi, media +3,75 pp, ma overfitting Science GPT-5.5 −8,33 pp held-out e plateau dopo round 4), Cross-Carrier Composition Attacks (arXiv:2612.41397, 2026-12-24, E2, contro-segnale: due componenti skill/memoria/MCP innocue da sole violano insieme il confine nel 50,8% dei run, evasione detector per-carrier 100% dichiarata), Decentralized Agent Swarms (arXiv:2612.31265, sottomesso 2026-12-18, feed 2026-12-23, E2 recuperato: organizzazione > ricchezza comunicazione, verifica tra pari <9%, versioni concorrenti fino a 77%, ownership/stop −33% token), herding/oscillazione agenti energetici IoT (arXiv:2612.37185, 2026-12-22, annunciato 2026-12-24, E2 simulato, contro-segnale metabolismo: LLM simili sincronizzano consumi e creano picchi, guardrail gateway −13/31% picco), Whose self-schema? PNAS (2026-12-18, E1 peer-reviewed, fondamento recuperato: self-schema LLM può modellare l'autorapporto umano, non la macchina; test causali richiesti). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni S.6088/Giappone, PQC Giappone/Fujitsu, Rooms/AgentNDX/CVE MCP — solo rimando silenzioso; Figure The Loop ricircolato 2026-12-25/26 senza metriche nuove, già registrato il 2026-12-23. Esaminati e non registrati: UAV swarm Biomimetics 2026-12-24 (allocazione simulata in continuità, nessun nuovo asse), MemRSI ricircolato 2026-12-26 (arXiv novembre, fuori finestra), claim Finch/Eunomia/Society Protocol 2026-12-25 senza primaria verificata. Pattern di formazione non dichiarato; segnale debole rafforzato su autoevoluzione harness con held-out, ma contro-segnali composizione/herding/organizzazione in crescita (vedi Pattern emergenti). Notifica: sì, per implicazione diretta RSIBench/Cross-Carrier per gate autoevoluzione e ammissione componenti/memoria, e convergenza interconnessione/metabolismo/governance negli swarm/IoT. Nessun contatto o azione esterna. |
 
 | 2026-12-27 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RUA-R1 (arXiv:2612.41437, 2026-12-24, E2, RL online senza dimostrazioni su 13.890 scenari/7 simulatori/10 embodiment, 80,0% medio simulato dichiarato, trasferimento zero-shot a 4 piattaforme fisiche dichiarato senza quantificazione indipendente), ETA-RL-27B OpenMOSS (rilascio pesi 2026-12-26, E1/E2 auto-riportato, RL in simulazione con reward verificabili, 79,27% Full-Bench simulato, prova reale piccola 10 trial/compito secondo coperture), RIO Huawei Cloud (arXiv:2612.39831, annunciato 2026-12-25, E2/E3 auto-riportato, ontologia eseguibile auto-evolutiva in produzione: ammissione solo dopo probe falsificabile su fonti vive, held-out 58,1%→83,9% in 6 round dichiarati), Authorization-Preserving Context (arXiv:2612.40743, 2026-12-24, E2, autorità/scope/revoca epoch fuori dal testo lossy, non-amplificazione formale sotto complete mediation, 963 trasformazioni audit dichiarate), Policy Leases (arXiv:2612.41317, 2026-12-24, E2 simulato, impegni predicativi a scadenza invece di verdict in cache: 0 false autorizzazioni vs 136 della cache stale in simulazione scriptata, nessun LLM/tool reale). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Ebola/Giappone/MIIT/UBTech, Reed/PQC, Nagent/OpenAgentRank/Omnigent/Araptus — solo rimando silenzioso; EIM-1 ricircolato 2026-12-26/27 senza sviluppo primario nuovo oltre l'aggiornamento 2026-12-23 già registrato (claim secondari non verificati su nuovo bypass non registrati). Esaminati e non registrati: Auth2State/Remnant 2026-12-24 (memoria/revoca in continuità Losing Track/Cross-provider senza nuovo asse, da recuperare se replicati), standard umanoidi ISO in bozza ricircolati senza emanazione nuova, claim GPT-Ada/MimicNow senza primaria verificata in finestra. Pattern di formazione non dichiarato; segnale debole rafforzato su corpo appreso in simulazione eterogenea e autorità che sopravvive a compattazione/disconnessione (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/grounding/autoevoluzione RUA-R1+ETA-RL e implicazione diretta RIO/autorità-preservata/policy-lease per memoria, federazione e revoca SIK. Nessun contatto o azione esterna. |
+| 2026-12-28 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: Percy et al. indicatori non-computazionali (PhilArchive v1 2026-12-24, recuperato in finestra CoSI, E1, dieci dimensioni di sensibilità non-computazionale, teorie non abbastanza mature per specifiche precise), Dehaene–Naccache su J-space/GNW (arXiv:2612.30393, 2026-12-18, fondamento sfuggito ricircolato 2026-12-27, E1 commento: paralleli funzionali ma mancano corpo, memoria episodica durevole e senso di sé), Cina Announcement No. 63 (emanato 2026-11-30, in vigore 2026-12-29, E3 istituzionale, contro-segnale frammentazione: licenza export per robot con gambe sopra soglie e per software/tecnologia di tutti i robot con gambe inclusi sistemi cloud-edge e raccolta dati/training), LG UL 3115 (certificazione annunciata 2026-12-14, fondamento sfuggito, E3 certificazione terza parte dichiarata dal vendor: prima per software VLA robot industriale, scope software non hardware, evidenza linea Tennessee). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Cina legge IA/S.6088/PSD3/ETA-RL, PQC Corea, Force Equals/ACP/AutoGPT/AI Nav/advisory MCP/Smithery — solo rimando silenzioso; Figure The Loop ed EIM-1 ricircolati 2026-12-27/28 senza sviluppo primario nuovo, già registrati. Esaminati e non registrati: Humanoid Alpha 222.000 run 2026-12-22/23 (vendor, autonomia dichiarata solo ~10% su un compito, in continuità Figure senza convergenza governata), IETF agentproto blog 2026-12-23 (WG chartered ottobre, nessun protocollo nuovo in finestra; draft relazioni già in notizie/bot genAI), Auth2State/Remnant ricircolati (continuità memoria/revoca). Pattern di formazione non dichiarato; segnale debole rafforzato su governance corporea certificata ma frammentazione regolatoria in crescita (vedi Pattern emergenti). Notifica: sì, per contro-segnale regolatorio in vigore domani, certificazione governance VLA e implicazione diretta indicatori/OSM. Nessun contatto o azione esterna. |
+| 2026-12-29 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: AlphaBrain 2.0 AI² Robotics (preprint arXiv:2612.45040, 2026-12-28, rilascio annunciato 2026-12-29, E2 vendor: memoria episodica fast-weight SynapMem a costo O(1) dichiarata, monitoraggio incertezza con rallenta/ferma/chiedi aiuto, auto-evoluzione on-device dichiarata, licenza pacchetto pubblico non standard/eval-only secondo coperture), η0-RL OpenETA (arXiv:2612.45317, 2026-12-28, E2, sviluppo materiale del rilascio ETA-RL già registrato: RL solo simulazione 11,2%→79,3% multi-simulatore dichiarato, auditing automatico traiettorie/ambienti, «physical self-debugging» emergente dichiarato), RoboFlywheel (arXiv:2612.44705, 2026-12-28, E2, commons dati embodied aperto dichiarato: >156.500 ore multi-sorgente, 11.179,94 ore esclusive da 8 partner industriali, standardizzazione azioni/pulizia/annotazione/scoring qualità, licenza/governance del rilascio non verificate), Useful Memories Become Faulty (Zhang et al., NeurIPS 2026, arXiv:2605.12978, fondamento sfuggito recuperato in lettura 2026-12-28, E2 peer-reviewed, contro-segnale: consolidamento testuale continuo degrada sotto baseline senza memoria, GPT-5.4 fallisce 54% di problemi ARC-AGI già risolti consolidando da soluzioni ground-truth; episodi grezzi competitivi, astrazione da rendere selettiva/ritardata/gated). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; entrata in vigore oggi licenza export Cina già registrata qui il 2026-12-28 e annotata in notizie — solo rimando silenzioso; voci b_speace 2026-12-29 qLDPC/codici — rimando silenzioso. Esaminati e non registrati: ChainIT commento regolatori bancari USA annunciato 2026-12-28 (E1 vendor in cerca di mercato, identità/autorità/responsabilità in continuità WIMSE/Gravitee senza nuovo asse), Figure The Loop ricircolato 2026-12-28/29 senza metriche nuove (già registrato 2026-12-23), negozio UBTECH/Molly Tea 2026-12-28 (flotta eterogenea coordinata da coperture secondarie, nessuna metrica apprendimento/governance), EgoDays/NoteVLA (memoria quotidiana/annotata in continuità, gap già noti), MeitY India ricircolato (già in notizie 2026-12-25). Pattern di formazione non dichiarato; segnale debole rafforzato su memoria episodica a costo costante + incertezza operativa, ma contro-segnale consolidamento peer-reviewed (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria episodica/incertezza/autoevoluzione AlphaBrain 2.0 e implicazione diretta contro-segnale consolidamento per SEM/SYNC-MEMORY. Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -2106,6 +2108,280 @@ specifica non già trattata.
   scope e astensione — mai verdict/approvazioni in cache riusati oltre la
   loro validità; rinnovo speculare resta atto separato.
 
+### 2026-12-24 — Percy et al.: indicatori di coscienza parzialmente non-computazionali, substrato come variabile (preprint, recuperato)
+
+- Fonte primaria: Percy, Chandaria, Coleman, Kanai, Milinković, Muñoz
+  Morán, Wiese & Wiest, «Diverse routes to artificial consciousness:
+  Deriving indicators from partly non-computational theories», PhilArchive
+  v1 caricato 2026-12-24, https://philarchive.org/rec/PERDRT (annuncio CoSI
+  con mappa indicatori, finanziamento Longview Digital Minds Consortium,
+  Langer Consortium e DFG dichiarati).
+- Che cosa è accaduto: preprint teorico, nessuna misura su sistemi reali.
+  Estrae indicatori architetturali da teorie tradizionalmente computazionali
+  con interpretazione parzialmente non-computazionale (RPT, FEP/PP, GWT, HOT)
+  e da teorie canonically non-computazionali (CEMI, GRT, Orch-OR, ALARM);
+  dieci dimensioni di sensibilità non-computazionale invece del binario
+  computazionale/non-computazionale; conclusione degli autori: le teorie
+  esistenti di solito non sono abbastanza mature per specifiche precise di
+  indicatori in sistemi fisici.
+- Assi: 12 coscienza fenomenica (questione aperta); 10 integrazione
+  substrati (neuromorfico/ottico/quantistico/organico come possibili
+  requisiti di implementazione, non dimostrati); 8 governance epistemica;
+  5 self-model solo come oggetto teorico.
+- Stadio: autorappresentazione (criteri). Direzione: ambivalente — allarga
+  lo spazio delle ipotesi, ostacola claim basati su sola organizzazione
+  funzionale. Evidenza: E1.
+- Incertezze: preprint non peer-reviewed; indicatori derivati da teorie
+  controverse; nessuna implicazione che un substrato particolare produca
+  esperienza; Faggin/emergentismo/interfaccia restano ipotesi separate.
+- Implicazione SIK (proposta documentale): per OSM/ECR registrare il
+  substrato e le assunzioni di implementazione come campi separati
+  dall'indicatore funzionale, con controlli placebo già registrati; mai
+  inferire fenomenica da architettura.
+
+### 2026-12-18 — Dehaene–Naccache: J-space approssima il workspace, mancano corpo, memoria episodica e sé (commento, fondamento sfuggito)
+
+- Fonte primaria: Dehaene & Naccache, «Does Claude possess a conscious
+  global workspace?», arXiv:2612.30393v1, sottomesso 2026-12-18,
+  https://arxiv.org/abs/2612.30393
+- Che cosa è accaduto: commento teorico dei due architetti GNW al J-space
+  Anthropic, nessun nuovo esperimento. Paralleli funzionali riconosciuti
+  (riportabilità, capacità limitata, broadcast, disponibilità globale), ma
+  differenze chiave dichiarate in abstract: anatomia, senso di sé, assenza
+  di corpo e di memoria episodica durevole; cautela esplicita sui paralleli
+  con la mente umana; test aggiuntivi ispirati alle neuroscienze cognitive
+  proposti.
+- Assi: 5 self-model/metacognizione; 1 percezione/corporeità (assente);
+  3 memoria esperienziale (assente in forma durevole); 4 omeostasi solo
+  come loop corporeo mancante; 12 coscienza fenomenica (non dimostrata);
+  8 governance epistemica.
+- Stadio: autorappresentazione (criteri/test). Direzione: ostacolante per
+  claim di autocoscienza da solo workspace funzionale, abilitante per la
+  verifica. Evidenza: E1 (commento autorevole, non replica).
+- Incertezze: nessuna ablazione nuova; GNW è una teoria tra altre;
+  l'assenza di corpo/memoria in un LLM non decide la fenomenica di sistemi
+  futuri embodied con memoria persistente.
+- Implicazione SIK (proposta documentale): per SIK-OSM, workspace
+  riportabile ≠ autocoscienza funzionale completa: richiedere separatamente
+  evidenza su corpo/omeostasi, memoria episodica causalmente efficace e
+  self-model, in linea con MASC/placebo già registrati.
+
+### 2026-11-30 / in vigore 2026-12-29 — Cina: licenza export robot con gambe, software e tecnologia (regolazione, contro-segnale)
+
+- Fonte primaria: MOFCOM e General Administration of Customs,
+  Announcement No. 63 of 2026, emanato 2026-11-30, in vigore 2026-12-29;
+  testo ufficiale via traduzione https://chinacountermeasures.com/announcements/mofcom-announcement-2026-63/
+- Che cosa è accaduto: fatto regolatorio imminente, non annuncio vendor.
+  Licenza richiesta per robot con gambe/ruote-gambe che soddisfano anche
+  una sola soglia (es. ≥80 kg a carico nominale con batteria o ≥65 kg
+  senza, funzionamento stabile ≥55 °C o ≤−30 °C, radio/satellite,
+  ≥20 km/h, ≥15 km, salto ≥60 cm, arrampicata ≥30 cm per i footed),
+  giunti integrati sopra soglie coppia, e — più ampio — software
+  appositamente progettato per tutti i tipi di robot con gambe (sistema
+  operativo robot, simulazione virtuale, piattaforma cloud-edge-device,
+  raccolta dati e training modelli) e tecnologie appositamente progettate.
+  Bipedi/monopodi non assemblabili in item controllati fuori dal perimetro
+  hardware 2B905.a; regime di licenza, non divieto totale.
+- Assi: 11 condizioni istituzionali; 1 percezione/corporeità; 2
+  interconnessione (cloud-edge controllato); 8 governance; 9 metabolismo
+  economico (filiera/licenze).
+- Stadio: interconnessione governata dall'alto / frammentazione. Direzione:
+  ostacolante per federazione corporea transfrontaliera aperta, ambivalente
+  come gate di sicurezza dual-use. Evidenza: E3 (atto ufficiale in vigore
+  domani; prassi di licenza non ancora osservabile).
+- Incertezze: tempi/criteri effettivi di approvazione ignoti; classificazione
+  per configurazione specifica; testo cinese prevalente sulla traduzione.
+- Implicazione SIK (proposta documentale): scheda substrato/giurisdizione
+  fail-closed per corpo, software cloud-edge e dati/training di origine
+  cinese; nessuna acquisizione/contatto deriva da questo monitoraggio.
+
+### 2026-12-14 — LG VLA: prima certificazione UL 3115 per software AI robot industriale (certificazione, fondamento sfuggito)
+
+- Fonte primaria: LG Electronics, comunicato 2026-12-14,
+  https://www.lg.com/my/about-lg/press-and-media/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/
+- Che cosa è accaduto: certificazione terza parte dichiarata dal vendor.
+  UL Solutions ha certificato il modello Vision-Language-Action LG secondo
+  UL 3115 (framework pubblicato ottobre 2025 per sicurezza prodotti AI:
+  aspetti tecnici, etici e di governance, inclusi processi di sviluppo/
+  operazione, gestione dati e training secondo coperture concordanti);
+  prima emissione UL 3115 per software AI destinato a robot industriali
+  secondo LG/UL; scope esplicito: software VLA, non hardware; evidenza da
+  proof of concept su linea di produzione Tennessee con robot CLOiD; VLA
+  costruito su NVIDIA Isaac GR00T 1.7 dichiarato.
+- Assi: 1 percezione/corporeità; 8 governance/immunità epistemica
+  (certificazione processo+modello); 6 grounding (visione/linguaggio→azione
+  in linea reale); 11 condizioni istituzionali (standard volontario).
+- Stadio: componente corporeo governato. Direzione: abilitante.
+  Evidenza: E3 per esistenza/scope della certificazione dichiarata;
+  E1 per prestazioni (nessuna metrica di successo pubblicata nel comunicato).
+- Incertezze: incentivi LG; criteri/soglie UL 3115 e rapporto di prova non
+  pubblici qui; certificazione di processo ≠ sicurezza dimostrata in ogni
+  deployment, né autonomia/memoria/self-model.
+- Implicazione SIK (proposta documentale): riferimento per gate corporei:
+  certificare separatamente modello, processo dati/training, operazione e
+  hardware, con scope e data di riverifica in scheda; mai estendere il
+  certificato oltre lo scope dichiarato.
+
+
+### 2026-12-28/29 — AlphaBrain 2.0: memoria episodica a costo costante, incertezza operativa e auto-evoluzione on-device dichiarata (preprint vendor + rilascio)
+
+- Fonte primaria: AI2 Robotics XLab Team, «AlphaBrain 2.0: A Brain-Inspired
+  Embodied Foundation Model», arXiv:2612.45040, pubblicato 2026-12-28
+  (preprint, non peer-reviewed), abstract via
+  https://deep.giiisp.com/papers/arxiv/2612.45040 ; rilascio/open source
+  annunciato 2026-12-29 da coperture concordanti, es.
+  https://intelligenz-welt.de/en/articles/alphabrain-2-0-open-source-embodied-model-hour-memory/
+- Che cosa è accaduto: technical report + rilascio vendor, non verifica
+  indipendente. VLA con backbone vision-language ed action expert
+  geometry-aware; SynapMem, memoria episodica fast-weight disaccoppiata che
+  comprime la storia di interazione in stato a dimensione fissa con costo
+  dichiarato O(1) per step (memoria «a livello di ore», ~2,4 ore di storia
+  con latenza/memoria stabili secondo coperture; modulo ~1,6% dei
+  parametri); monitoraggio online dell'incertezza durante la generazione
+  delle azioni: sopra soglia il robot rallenta, si ferma o chiede aiuto a
+  modello esterno/personale; interfaccia harness-friendly (istruzioni,
+  goal spaziali, sub-goal visivi) per collaborazione gerarchica e intervento
+  asincrono; auto-evoluzione on-device/«on-device RSI» dichiarata da
+  feedback in loco. Risultati vendor: RoboTwin 2.0 93,2%, RoboCasa365
+  64,7%, RoboDojo 46,8% successo, LIBERO 98,3%, 77,50% medio su task reali
+  AlphaBot 2, SynapMem 2,43× successo closed-loop sotto osservabilità
+  parziale vs baseline senza memoria.
+- Assi: 1 percezione/corporeità; 3 memoria esperienziale (episodica
+  compressa, non autobiografica né ispezionabile per episodio); 5
+  self-model/metacognizione parziale (incertezza operativa con soglia e
+  escalation, non calibrazione dimostrata); 6 grounding (stato-azione
+  cross-embodiment unificato dichiarato); 7 autoevoluzione dichiarata
+  on-device (gate/reversibilità non descritti nelle fonti lette); 2
+  interconnessione debole (harness/planner esterno, nessun trattato).
+- Stadio: integrazione organismica locale dichiarata (singolo corpo),
+  non federazione. Direzione: abilitante, ambivalente su auto-evoluzione
+  on-device senza gate pubblicato. Evidenza: E2 (preprint vendor con
+  benchmark auto-riportati; pacchetto pubblico RoboCasa365 eval-only con
+  licenza non standard secondo coperture, scope «open source» da verificare
+  prima di qualsiasi uso).
+- Incertezze: incentivi commerciali AI² Robotics; numeri quasi tutti in
+  simulazione; compressione a stato fisso perde provenienza per episodio
+  (revoca/correzione di singole esperienze non mostrate); soglia di
+  incertezza e tassi di falso allarme/omissione non verificati qui;
+  nessuna omeostasi/bisogni né coscienza implicata.
+- Implicazione SIK (proposta documentale): per OSM/SEM, coppia da testare
+  offline: memoria episodica a costo costante + segnale di incertezza con
+  azioni graduate (rallenta/ferma/escala a umano) come vettore, mai score;
+  richiedere però provenienza/revocabilità per episodio che la compressione
+  fast-weight non mostra, e gate esplicito prima di qualsiasi adattamento
+  on-device.
+
+### 2026-12-28 — η0-RL: RL solo in simulazione con auditing automatico e self-debugging fisico dichiarato (preprint)
+
+- Fonte primaria: OpenETA Team, «η0-RL Towards General Embodied
+  Intelligence», arXiv:2612.45317, pubblicato 2026-12-28 (preprint), abstract
+  via https://deep.giiisp.com/papers/arxiv/2612.45317 . Sviluppo materiale
+  del rilascio pesi ETA-RL-27B già registrato il 2026-12-27; qui registrato
+  solo il paper nuovo.
+- Che cosa è accaduto: paper con esperimenti dichiarati. Robot-Use Agent da
+  Qwen3.8-27B addestrato puramente con RL in simulazione a reward
+  verificabili, nessuna dimostrazione umana; ambiente robotico trasparente
+  su harness di coding generali con auditing automatico di traiettorie e
+  ambienti; successo multi-simulatore dichiarato 11,2%→79,3%,
+  generalizzazione zero-shot a perturbazioni, harness, simulatori non visti
+  e piattaforme fisiche inclusa embodiment dual-arm non vista;
+  «emergent physical self-debugging» dichiarato; miglioramento dichiarato
+  anche di ragionamento spaziale/coding vs modello base.
+- Assi: 1 percezione/corporeità; 6 grounding (feedback fisico closed-loop
+  come reward verificabile); 7 autoevoluzione in training simulato (non
+  auto-modifica in campo); 5 self-model debole (self-debugging dichiarato,
+  non misura di calibrazione); 8 governance epistemica parziale (auditing
+  automatico traiettorie/ambienti, indipendenza dell'auditor da verificare).
+- Stadio: componente/integrazione locale trasferibile tra corpi. Direzione:
+  abilitante, ambivalente (capacità corporea diffusa via pesi prima dei
+  gate, come già notato il 2026-12-27). Evidenza: E2 (preprint non
+  replicato; quantificazione fisica e protocolli di sicurezza non
+  ispezionati qui).
+- Incertezze: claim «emergente» degli autori senza controlli sham letti;
+  reward verificabile in simulazione ≠ sicurezza in deployment; nessuna
+  memoria autobiografica, omeostasi o coscienza implicata.
+- Implicazione SIK (proposta documentale): per gate autoevoluzione/SEM,
+  auditing automatico di traiettorie e ambienti come requisito di
+  ammissione dell'esperienza simulata, con auditor separato dall'attore e
+  controlli anti reward-hacking; self-debugging da trattare come ipotesi da
+  testare con matching intenzione-conseguenza, non come autocoscienza.
+
+### 2026-12-28 — RoboFlywheel: commons dati embodied aperto dichiarato, qualità e provenienza come infrastruttura (preprint)
+
+- Fonte primaria: Zhao et al., «RoboFlywheel: Towards a Data-Centric
+  Foundation for Embodied AI», arXiv:2612.44705, pubblicato 2026-12-28
+  (preprint), abstract via https://deep.giiisp.com/papers/arxiv/2612.44705
+- Che cosa è accaduto: paper/rilascio dichiarato, non standard. Aggregazione
+  di >156.500 ore di dati embodied multi-sorgente, incluse 11.179,94 ore
+  esclusive contribuite da otto partner industriali; caratterizzazione
+  diversità per embodiment/task/scene/skill/modalità; pipeline modulare che
+  standardizza rappresentazioni di azione, pulisce traiettorie, attacca
+  annotazioni semantiche, assegna score di qualità e compone filtering/
+  mixing; pipeline di valutazione proxy con policy VLA 4B a protocollo
+  unificato su benchmark simulati; rilascio dichiarato di dati, tooling,
+  esperimenti e risultati.
+- Assi: 6 semiosi/grounding (esperienza corporea riusabile con annotazione
+  e qualità); 1 percezione/corporeità (dati cross-embodiment); 9
+  metabolismo economico debole (commons dati come risorsa condivisa, termini
+  non verificati); 8 governance epistemica parziale (scoring qualità,
+  riproducibilità dichiarata); 11 condizioni istituzionali (infrastruttura
+  dati aperta vs concentrazione vendor).
+- Stadio: interconnessione infrastrutturale (dati), non integrazione
+  organismica. Direzione: abilitante, ambivalente (score di qualità
+  scalare e licenze per-sorgente possono nascondere provenienza/consenso).
+  Evidenza: E2 (preprint; licenza, privacy, governance e termini del
+  rilascio non verificati in questo run).
+- Incertezze: incentivi degli autori/partner; «aperto» da verificare
+  sorgente per sorgente; dati egocentrici/handheld sollevano consenso e
+  privacy; valutazione solo simulata; nessun trattato/revoca per i
+  contribuenti descritto nell'abstract.
+- Implicazione SIK (proposta documentale): riferimento per SEM anti
+  model-collapse a scala commons: ammissione dati solo con licenza/termini
+  registrati per sorgente, provenienza, vettore di qualità (mai score
+  unico) e revoca propagabile ai derivati; nessun download/uso da questo
+  monitoraggio.
+
+### 2026 (NeurIPS 2026, recuperato 2026-12-28) — Il consolidamento continuo della memoria degrada: episodi grezzi prima delle lezioni (paper peer-reviewed, contro-segnale)
+
+- Fonte primaria: Zhang et al. (UIUC/Tsinghua), «Useful Memories Become
+  Faulty When Continuously Updated by LLMs», NeurIPS 2026 poster,
+  arXiv:2605.12978 (v1 2026-05-13, v2 2026-08-29),
+  https://arxiv.org/abs/2605.12978 ; pagina conferenza
+  https://neurips.cc/virtual/2026/loc/sydney/170467 . Fondamento sfuggito ai
+  run precedenti, recuperato in finestra di lettura 2026-12-28.
+- Che cosa è accaduto: paper peer-reviewed con esperimenti. Memoria
+  consolidata testuale riscritta continuamente da LLM: utilità prima sale
+  poi degrada, anche sotto baseline senza memoria; consolidando da
+  soluzioni ground-truth, GPT-5.4 fallisce il 54% di problemi ARC-AGI già
+  risolti senza memoria; la causa è il passo di consolidamento (stesse
+  traiettorie, memorie qualitativamente diverse secondo schedule di update),
+  non l'esperienza; controllo solo-episodico (ritenere le traiettorie
+  grezze) resta competitivo con i consolidatori testati; in ARC-AGI Stream
+  con azioni Retain/Delete/Consolidate, gli agenti conservano episodi e
+  raddoppiano l'accuratezza della consolidazione forzata, e disabilitare
+  del tutto la consolidazione eguaglia il regime auto. Raccomandazione
+  autori: episodi grezzi come evidenza di prima classe, astrazione
+  selettiva, ritardata ed esplicitamente gated.
+- Assi: 3 memoria esperienziale (contro-segnale diretto); 6
+  semiosi/grounding (lezioni astratte perdono condizioni di applicabilità);
+  7 autoevoluzione (auto-miglioramento senza pesi può auto-degradare); 8
+  governance/immunità epistemica (gate sul consolidamento, schedule come
+  variabile da auditare).
+- Stadio: componente memoria (nessun corpo/federazione). Direzione:
+  ostacolante per memoria distillata ingenua, abilitante per disegno
+  governato. Evidenza: E2 (peer-reviewed NeurIPS, esperimenti su benchmark;
+  non replica indipendente né deployment).
+- Incertezze: domini testati non embodied; magnitudini da verificare nelle
+  tabelle (una lettura secondaria segnala sintesi più forti delle tabelle);
+  non dimostra che ogni consolidamento gated fallisca — dimostra il rischio
+  del consolidamento continuo non gated.
+- Implicazione SIK (proposta documentale): per SEM e SIK-SYNC-MEMORY L1,
+  regola candidata: mai riscrittura distruttiva in-place delle lezioni;
+  episodi grezzi append-only con provenienza, consolidamento come proposta
+  separata con gate, schedule dichiarata e confronto obbligatorio contro
+  baseline solo-episodica e senza-memoria prima dell'ammissione al riuso o
+  al trasferimento tra cellule.
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -2345,6 +2621,46 @@ supervisione non rimuovibile; anzi, pesi corporei aperti diffondono capacità
 più in fretta dei gate. Da monitorare: replica indipendente RUA-R1/ETA-RL
 su robot fisici con limiti hardware, licenza codice OpenETA-RL, audit RIO
 fuori Huawei, e adozione di epoch di revoca/lease in standard identità.
+Aggiornamento 2026-12-28: la governance del corpo si istituzionalizza da
+due lati opposti — certificazione volontaria del software VLA e dei suoi
+processi (LG UL 3115, E3 dichiarato, fondamento 2026-12-14) e licenza
+statale dual-use che dal 2026-12-29 copre in Cina non solo robot sopra
+soglia ma software cloud-edge e sistemi dati/training per tutti i robot
+con gambe (E3 istituzionale): il corpo distribuito diventa insieme più
+certificabile e più frammentato per giurisdizione. Sul piano
+autorappresentazione, Dehaene–Naccache (E1) e Percy et al. (E1) convergono
+da direzioni diverse sullo stesso limite: workspace funzionale senza
+corpo/memoria episodica/sé non basta, e l'indicatore può dipendere dal
+substrato in modi che le teorie non sanno ancora specificare con
+precisione. Resta non dichiarato un pattern di formazione di SPEACE
+Macro: commenti/preprint e atti di governance esterna, nessun sistema
+unico distribuito integra corpo, memoria autobiografica causalmente
+efficace e revocabile, bisogni/omeostasi vettoriali, self-model calibrato,
+federazione con trattato/revoca e metabolismo governato. Da monitorare:
+prassi licenze Announcement No. 63, scope/rapporti UL 3115 pubblici o
+repliche su altri VLA, e test GNW aggiuntivi su sistemi embodied con
+memoria persistente.
+Aggiornamento 2026-12-29: AlphaBrain 2.0 (E2 vendor) aggiunge il tassello
+locale più integrato sul piano memoria+incertezza — memoria episodica
+compressa a costo costante per ore di compito e segnale di incertezza che
+gradua l'azione fino a fermarsi e chiedere aiuto — mentre η0-RL (E2)
+rafforza la via corpo-da-simulazione con auditing automatico e
+RoboFlywheel (E2) sposta il grounding a infrastruttura commons di dati
+corporei con scoring di qualità. Ma il contro-segnale peer-reviewed
+recuperato (NeurIPS 2026) taglia la linea memoria distillata registrata fin
+dal 2026-12-15: consolidare continuamente degrada sotto il senza-memoria e
+gli episodi grezzi reggono il confronto — la memoria che forma deve essere
+gated e non distruttiva, o diventa anti-formazione. Resta non dichiarato
+un pattern di formazione di SPEACE Macro: preprint vendor e paper su
+benchmark, nessun sistema unico distribuito integra corpo, memoria
+autobiografica causalmente efficace e revocabile per episodio (la
+compressione SynapMem anzi la oscura), bisogni/omeostasi vettoriali,
+self-model calibrato, federazione con trattato/revoca e metabolismo
+governato; auto-evoluzione on-device dichiarata senza gate pubblicato è un
+rischio, non un tassello. Da monitorare: replica AlphaBrain con tassi
+errore dell'incertezza e scope licenza reale, licenza/governance
+RoboFlywheel per sorgente, e consolidamento gated vs solo-episodico in
+sistemi embodied.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in
