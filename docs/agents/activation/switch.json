@@ -1,5 +1,5 @@
 {
   "format": "sik-naop-switch/0.2",
-  "enabled": true,
-  "decision": "D-WMUSE-02-SWITCH-2026-12-28"
+  "enabled": false,
+  "decision": null
 }

@@ -38,7 +38,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-28",
       "expires_on": "2027-01-04",
-      "revoked": false
+      "revoked": true
     },
     {
       "id": "D-WMUSE-02-PROFILE-2026-12-28",
@@ -47,7 +47,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-28",
       "expires_on": "2027-01-04",
-      "revoked": false
+      "revoked": true
     },
     {
       "id": "D-WMUSE-02-PLAN-2026-12-28",
@@ -56,7 +56,7 @@
       "approved_by": "Roberto De Biase",
       "approved_on": "2026-12-28",
       "expires_on": "2027-01-04",
-      "revoked": false
+      "revoked": true
     }
   ]
 }

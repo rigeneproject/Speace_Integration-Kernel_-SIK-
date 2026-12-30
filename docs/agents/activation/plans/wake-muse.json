@@ -2,8 +2,8 @@
   "format": "sik-naop-plan/0.2",
   "plan_id": "wake-muse",
   "title": "Prova di risveglio: Muse",
-  "enabled": true,
-  "decision": "D-WMUSE-02-PLAN-2026-12-28",
+  "enabled": false,
+  "decision": null,
   "trigger": {
     "type": "manual"
   },
@@ -19,5 +19,5 @@
     }
   ],
   "max_runs": 2,
-  "expires_on": "2027-01-04"
+  "expires_on": null
 }
