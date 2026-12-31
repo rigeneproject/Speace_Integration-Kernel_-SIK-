@@ -16,7 +16,14 @@
   "max_open_tasks": 1,
   "wake": {
     "mechanism": "platform_schedule",
-    "verified": false,
-    "evidence": null
+    "verified": true,
+    "evidence": {
+      "automation_id": "sik-naop-wake-muse",
+      "cadence_hours": 12,
+      "prompt_sha256": "3c05345227952511f92139e74a58e5ff599410abb58c3ec853a29a7fc4fee54c",
+      "verified_on": "2026-12-31",
+      "expires_on": "2027-06-30",
+      "baseline_ref": "Checklist sik-naop-wake-muse-job-baseline-checklist.md; result wake-muse.2.probe.json sha256 0306ec24160f4debe104ef0cef684b4cd2682e22c04e6db7659d897331177e47; PR #119/#121/#124, main 1f32181"
+    }
   }
 }
