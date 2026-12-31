@@ -19,7 +19,7 @@ from .canonical import sha256_canonical
 
 from .crypto import envelope, verify_root
 from .kernel import Kernel
-from .policy import Cell, TrustPolicy
+from .policy import Cell, TrustPolicy, validate_policy_numbers
 from .types import Function, Provenance, SelfRecord
 
 
@@ -70,12 +70,16 @@ def policy_from_dict(d: Dict[str, Any]) -> TrustPolicy:
     for key, c in d["matrix"].items():
         f, depth = key.rsplit(":", 1)
         matrix[(Function(f), int(depth))] = Cell(c["theta"], Provenance[c["min_provenance"]], tuple(c["actions"]))
-    return TrustPolicy(
-        base_trust={Provenance[k]: v for k, v in d["base_trust"].items()}, matrix=matrix,
-        dwell={int(k): v for k, v in d["dwell"].items()}, unattested_factor=d["unattested_factor"],
-        anomaly_decay=d["anomaly_decay"], capability_ttl=d["capability_ttl"],
-        anomaly_window=d.get("anomaly_window"),
-    )
+    try:
+        return TrustPolicy(
+            base_trust={Provenance[k]: v for k, v in d["base_trust"].items()}, matrix=matrix,
+            dwell={int(k): v for k, v in d["dwell"].items()}, unattested_factor=d["unattested_factor"],
+            anomaly_decay=d["anomaly_decay"], capability_ttl=d["capability_ttl"],
+            anomaly_window=d.get("anomaly_window"),
+        )
+    except ValueError as e:
+        # PROFILE-NONFINITE-01 (D-NF-2): profile loads refuse with ProfileError.
+        raise ProfileError(str(e)) from e
 
 
 @dataclass(frozen=True)
@@ -88,6 +92,21 @@ class KernelProfile:
     max_proposals: int = 10
     parent_sha256: Optional[str] = None
     project_rules: Tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        # PROFILE-NONFINITE-01 (D-NF-1: single construction point, D-NF-2: the
+        # existing ProfileError). Policy numbers are validated again here so a
+        # policy mutated after its own construction cannot enter a profile.
+        try:
+            validate_policy_numbers(self.policy)
+        except ValueError as e:
+            raise ProfileError(str(e)) from e
+        if isinstance(self.max_proposals, bool) or not isinstance(self.max_proposals, int):
+            raise ProfileError(f"max_proposals must be an integer, got {self.max_proposals!r}")
+        for fname, schema in self.body_schema.items():
+            for key, v in schema.items():
+                if isinstance(v, bool) or not isinstance(v, int):
+                    raise ProfileError(f"body_schema[{fname}][{key}] must be an integer, got {v!r}")
 
     def canonical(self) -> Dict[str, Any]:
         # `project_rules` enters the record only when present, so the hashes of profiles released
@@ -132,7 +151,8 @@ class KernelProfile:
         extra = {"profile_sha256": self.sha256()}
         if founder_signature:
             extra["founder_signature"] = founder_signature
-        return json.dumps(self.canonical() | extra, indent=2, sort_keys=True, ensure_ascii=False)
+        return json.dumps(self.canonical() | extra, indent=2, sort_keys=True, ensure_ascii=False,
+                          allow_nan=False)
 
     @classmethod
     def from_json(cls, text: str, *, parent: Optional["KernelProfile"] = None, root: Any = None) -> "KernelProfile":
@@ -142,7 +162,11 @@ class KernelProfile:
           it still tightens that parent (SIK-I10 re-checked at load time);
         - with `root` given, the founder signature over `signing_body()` must verify.
         """
-        d = json.loads(text)
+        def _reject_constant(name: str) -> Any:
+            # PROFILE-NONFINITE-01: NaN/Infinity constants in the JSON text never
+            # become Python floats; the profile is rejected at parse time.
+            raise ProfileError(f"non-finite constant {name} in profile JSON")
+        d = json.loads(text, parse_constant=_reject_constant)
         prof = cls(d["profile_id"], d["system_id"], d["body_schema"], policy_from_dict(d["policy"]),
                    tuple(d["catalogs"]), d["max_proposals"], d["parent_sha256"], tuple(d.get("project_rules", ())))
         check_project_rules(prof.project_rules)

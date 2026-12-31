@@ -12,5 +12,7 @@ from typing import Any
 
 
 def sha256_canonical(obj: Any) -> str:
-    raw = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    # PROFILE-NONFINITE-02: allow_nan=False, so a non-finite value raises instead of
+    # being emitted as the non-standard NaN/Infinity token and hashed as if valid.
+    raw = json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
