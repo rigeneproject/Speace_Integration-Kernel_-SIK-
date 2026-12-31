@@ -60,9 +60,14 @@ ciclo di vita applicabile (§8), non una fase finale.
 ## 5. Evidenza wake
 
 Obbligatoria per i piani automatici che dipendono dal meccanismo di wake.
-Per i nodi esclusivamente manuali: `NOT_APPLICABLE` motivato nel profilo,
-senza impedire l'ammissione tecnica se gli altri requisiti sono
-soddisfatti.
+Per i nodi esclusivamente manuali: classificazione procedurale
+`NOT_APPLICABLE`, motivata nella decisione di fase e conservata nel
+dossier di ammissione (NA2), senza impedire l'ammissione tecnica se gli
+altri requisiti sono soddisfatti. `NOT_APPLICABLE` non è un valore del
+profilo JSON: il profilo resta conforme allo schema vigente (meccanismo
+`human_relay` o `none`, `verified: false`, `evidence: null`), perché il
+validatore accetta solo i meccanismi dichiarati in `WAKE_MECHANISMS`
+(SIK-NAP-ERRATA-01).
 
 L'evidenza è strutturata (meccanismo, `automation_id`, cadenza,
 `prompt_sha256` del corpo effettivo, `verified_on`, `expires_on`,
