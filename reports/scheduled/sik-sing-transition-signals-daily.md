@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-29, run di archiviazione 2026-12-30. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-30, run di archiviazione 2026-12-31. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -2441,4 +2441,225 @@ sintesi settimanale (prossima lunedì).
   flotta/persistenza» con finestra/soglia ex-ante, i campi editor-vs-target
   e budget-stop per claim RSI (coerenti con voci 3 e 5, non applicati a
   SIK), e la serie metabolismo aggiornata solo a esiti nuovi.
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-30 — run serale (finestra: segnali 2026-12-29 → 2026-12-30, con recuperi datati dichiarati)
+
+Nessuno sviluppo materiale ai sensi della soglia di notifica di questo
+registro: nessuna prima evidenza E3+ congiunta §5.2 in un unico sistema
+delimitato, nessuna evidenza E4 per Fase 3, nessun atto intergovernativo
+concreto §12.9, nessuna regressione significativa di un sistema agentico
+esistente. Baseline invariata: Fase 1 avanzata per componenti. La giornata
+aggiunge un run corporeo continuo di 20 ore con denominatore di output ma
+senza conteggio interventi (Xiaomi), un preprint di autoevoluzione con
+selezione e test sullo stesso insieme (Reelvolve) e un annuncio di
+generazione dedicata a carico data center (NRG); il resto è rimando
+deduplicato. Mercoledì: nessuna sintesi settimanale (prossima lunedì
+2027-01-04).
+
+#### 1. Xiaomi-Robotics-2: due robot, 20 ore continue e 3.294 scatole nella fabbrica EV dell'operatore, senza tasso di errore né conteggio interventi (componente persistenza/percezione-azione)
+
+- Sistema delimitato: due robot guidati dal modello embodied
+  Xiaomi-Robotics-2 (VLM + diffusion transformer, pesi unici) alla stazione
+  di piegatura scatole della Xiaomi EV Super Factory, run continuo
+  dichiarato di 20 ore il 2026-12-30; più test dell'operatore su 48 compiti
+  non visti (52/96 prove riuscite, 54,2%) e oltre 200 compiti zero-shot
+  dichiarati; fabbrica dell'operatore stesso, non cliente esterno.
+- Fatto (claim dell'operatore, pagina di lancio 2026-12-30, letto via
+  coperture secondarie concordanti con analisi critica): 3.294 scatole
+  piegate in 20 ore (circa 165/ora per la coppia), correzione in tempo
+  reale di prese disallineate con vista parzialmente occlusa dichiarata;
+  run precedente di novembre circa 2,5× più breve secondo la stessa
+  analisi. Xiaomi **non** pubblica tasso di errore né conteggio degli
+  interventi umani per il run di 20 ore; modello e paper annunciati come
+  open source/API «in arrivo», non ancora rilasciati alla data del run.
+- Natura: industriale/tecnologica, open source annunciato. Direzione:
+  1→2 solo come componente. Assi: persistenza operativa delimitata
+  (20 ore continue su compito singolo, la finestra singola più lunga
+  finora registrata in questo registro per un run corporeo dichiarato
+  senza interruzione), percezione, azione/manipolazione, cognizione/agency
+  (un modello per compiti eterogenei); coordinamento tra i due robot non
+  documentato (stazioni parallele, non cooperazione dimostrata),
+  automodificazione, metabolismo (energia/compute per scatola) e
+  governabilità/revoca assenti.
+- Evidenza: **E1** (auto-report dell'operatore; nessuna verifica
+  indipendente; primaria di lancio non letta integralmente in questo run).
+  Casi negativi: §11.1 (run di lancio nella propria fabbrica ≠ persistenza
+  operativa presso cliente), §11.8 (output senza denominatore di fallimento
+  né interventi: è esattamente il campo che Atlas pubblicava e che qui
+  manca), §11.15 (due robot in parallelo ≠ swarm/emergenza). Rispetto al
+  trial Humanoid–Schaeffler (registrato 2026-12-23, finestra e soglia
+  dichiarate in anticipo, risultati da gennaio 2027) qui la finestra è
+  già trascorsa ma senza protocollo ex-ante pubblico.
+- Fonti: Xiaomi Robotics Research, pagina di lancio Xiaomi-Robotics-2,
+  2026-12-30, via analisi critica Servospace,
+  https://servospace.io/news/xiaomi-robotics-2-robots-fold-3294-boxes-20-hours-ev-factory
+  e coperture concordanti (OmniBrief, China AI Wire, Aileron Daily,
+  2026-12-30).
+- Deduplicazione: assente dai cinque monitoraggi controllati (run
+  2026-12-30) e da questo registro.
+
+#### 2. Reelvolve e LibRSI: autoevoluzione di agenti codice-video e protocollo comune di confronto RSI, con selezione confusa col test (componenti automodificazione)
+
+- Sistemi delimitati: (a) Reelvolve (Tencent Online Video BU e coautori),
+  agente codice-video che rivede istruzioni/tool/workflow scegliendo da sé
+  la granularità della revisione, su benchmark proprio CVRSI-Bench;
+  (b) LibRSI (Nanjing University/Ant Group), libreria che confronta metodi
+  RSI sotto protocollo, budget per round e regola di accettazione fissi.
+  Nessun corpo, nessuna persistenza operativa, nessun deployment.
+- Fatto: (a) preprint arXiv:2612.45391 sottomesso 2026-12-28: punteggio
+  complessivo +7,1% relativo con MiniMax H3 e +6,0% con Seedance 2.5
+  rispetto all'agente iniziale (assoluti 71,7→76,8 e 76,6→81,2 secondo la
+  lettura critica); la recensione avversariale Harness Hub del 2026-12-30
+  rileva che insieme di selezione e insieme di valutazione finale
+  coincidono, valutazione a singola corsa e singolo giudice, e che i costi
+  dichiarati escludono il budget di evoluzione offline. (b) Repository
+  creato 2026-12-28 secondo aggregatore di ricerca: budget fissi per tipo
+  di aggiornamento (128 esempi verificati, fino a 6 ricette, fino a 256
+  esecuzioni) e tracciamento proposta→adozione→tenuta su held-out;
+  primaria non letta in questo run.
+- Natura: scientifica/tecnologica, open source dichiarato per (b).
+  Direzione: 1→2 come componenti di automodificazione, con contro-segnale
+  incorporato per (a): senza held-out separato il guadagno non distingue
+  miglioramento da adattamento al test — la stessa distinzione che Recurva
+  (2026-12-20) e Waiting for Gödel (2026-12-29) pongono al centro.
+  Assi: automodificazione/coevoluzione, governabilità/audit (forte come
+  disegno in (b), debole come misura in (a)), metabolismo solo come budget
+  di round dichiarato in (b) ed escluso dai costi in (a).
+- Evidenza: **E2** per (a) come preprint, con qualità di misura
+  documentata come debole dalla recensione critica citata; **E1** per (b)
+  (solo aggregatore secondario). Casi negativi: §11.8 in entrambi.
+- Fonti: https://arxiv.org/abs/2612.45391v1 (2026-12-28); recensione
+  https://www.harness-hub.org/papers/reelvolve-recursively-self-evolving-code-video-agents
+  (2026-12-30); LibRSI via https://www.mindpattern.ai/e/recursive
+  (sintesi 2026-12-29).
+- Deduplicazione: assenti dai cinque monitoraggi controllati; Cadence,
+  Continual Self-Improvement e MemSP del 2026-12-29 sono preprint diversi,
+  già in formazione (rimando sotto).
+
+#### 3. NRG Texas: 1,2 GW di generazione a gas annunciati contro circa 1 GW di nuovo carico data center, operatività 2029–30 (substrato/metabolismo pianificato)
+
+- Sistema delimitato: non un sistema agentico; due unità a ciclo combinato
+  presso Donie (Texas) annunciate da NRG il 2026-12-30, con PPA di lungo
+  periodo con un cliente cloud/IA non nominato nelle fonti lette; circa
+  1 GW destinato al nuovo carico, 200 MW residui a ERCOT; prima operatività
+  attesa fine 2029, piena capacità contrattuale inizio 2030, subordinata a
+  milestone e accordi fiscali locali.
+- Natura: energetica/economica. Direzione: 1→2 potenziale solo come
+  componente di metabolismo del substrato (generazione dedicata appaiata
+  al carico, in continuità con Amazon–Vistra registrato il 2026-12-22);
+  assi: automanutenzione/metabolismo in forma contrattuale esterna, gli
+  altri assi non coinvolti. Contro-segnale parziale: è capacità
+  pianificata a gas con orizzonte 2029–30, non capacità disponibile; non
+  risponde al deficit PJM già registrato (asta e backstop restano la serie
+  di riferimento, prossimo passo FERC gennaio 2027 secondo le sintesi).
+- Evidenza: **E1** (comunicato dell'emittente riportato da Yahoo Finance e
+  briefing di settore concordanti; primaria non letta integralmente).
+  Fonte: NRG, annuncio 2026-12-30, via
+  https://askthegrid.com/reports/ercot-morning-briefing-e09be7f9/84
+- Limiti e casi negativi §11: annuncio ≠ costruzione né operatività
+  (§11.1); pipeline Tata Power da 3,8 GW annunciata lo stesso giorno in
+  India (29 workstream, 20 operatori) è della stessa natura dichiarativa
+  e non è registrata separatamente.
+- Deduplicazione: assente dai cinque monitoraggi controllati.
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-30: ricircolano entrambe le varianti già scartate in serie —
+  «Geneva Accord: 42 Nations Adopt Unified Compute & Telemetry Standards»,
+  protocollo vincolante sopra 10^27 FLOP in vigore dal 2027-01-01
+  (news.trainwithsky.com, ripubblicato 2026-12-30 14:41 UTC) e «Geneva AI
+  Accord: USA–Cina bandiscono armi letali autonome, UN Resolution 2884,
+  IAIAEA» (global-brief.vercel.app, ripubblicato 2026-12-30 17:32 UTC).
+  Nessun testo depositario, agenzia, governo o ONU a corroborazione;
+  in continuità con gli scarti del 2026-12-20/24/25/26/27/28/29.
+  Classificazione: E0, non atti intergovernativi §12.9 né segnali.
+
+#### Rimandi deduplicati 2026-12-30 (nessuna rinotifica)
+
+- US0 One Action Protocol, Shared Predictive Brain, Cadence, Continual
+  Self-Improvement for Personal Agents, MemSP: già in
+  `speace-macro-formation-signals-daily.md` (2026-12-30, con notifica lì).
+  Implicazione di fase solo in rimando: interconnessione corporea
+  disaccoppiata (strato condiviso congelato, esecuzione locale) e regola
+  di promozione esplicita sono componenti E2 su benchmark/simulazione;
+  Continual Self-Improvement misura +1,73 pp medi con proposer=solver,
+  coerente con la calibrazione RSI di questo registro; nessun sistema
+  distribuito tra operatori con trattato/revoca né E3 congiunto §5.2.
+- Guida coreana di sicurezza per umanoidi (2026-12-29): già registrata qui
+  il 2026-12-29 e oggi anche in `speace-macro-daily-news-report.md`
+  (2026-12-30). Nessuna evidenza nuova; briefing aziende gennaio 2027 già
+  schedato.
+- Aggiornamento causa procuratori generali USA (dichiarazioni giurate di
+  sette ricercatori esaminate da Reuters 2026-12-28; risposte al motivo di
+  ingiunzione dovute oggi e non risultanti depositate all'ora dei run;
+  risposte alla denuncia entro 2027-01-11): già in
+  `speace-macro-daily-news-report.md` e `sik-ggap-g20-consequences-daily.md`
+  (2026-12-30). Restano allegazioni contestate e non verificate
+  indipendentemente: pressione verso verifica con accesso, nessun
+  protocollo §12.9 né decisione del tribunale.
+- Framework «AI Bill of Rights» dei Democratici della Camera USA
+  (2026-12-16, recuperato oggi: revisione governativa obbligatoria e a
+  tempo prima del deployment, regolazione RSI, capacità di
+  pausa/spegnimento; agenda dal 2027-01-03, nessun testo di legge): già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-30). È la controproposta
+  legislativa al modello volontario Accord/FMF sullo stesso oggetto
+  (verifica pre-deployment), ma è framework di partito senza agenzia,
+  soglie o durata: nessun atto intergovernativo §12.9.
+- Chiusure/assorbimenti di piattaforme agentiche cinesi (Tencent Yuanqi e
+  QClaw, Baidu Wenxin AgentBuilder cessa 2026-12-31, Alibaba JVS Claw
+  verso stop 2027-03-08), gateway+registro Tencent rilanciato oggi, AWS
+  Bedrock con harness Codex, Agent Protocol Registry, advisory FastMCP e
+  Pulumi CVE-2026-82515: già in `sik-genai-bot-sites.md` (2026-12-30).
+  Implicazione di fase solo in rimando: la persistenza degli agenti
+  ospitati dipende da finestre di exit/export dei vendor (contro-segnale
+  di persistenza/federazione), e le ricevute di astensione restano bozze,
+  non evidenza E3.
+- KAERI AI Agent Portal on-premises (istituto nucleare coreano, comunicato
+  2026-12-30; agenti custom dei dipendenti condivisi tra colleghi, pilota
+  chiuso di 11 giorni, controlli di permesso/audit non descritti) e prime
+  consegne 1X NEO a friends-and-family: già in `sik-unite-ai-feed-daily.md`
+  (2026-12-30). Deployment istituzionale delimitato e consegne domestiche
+  iniziali: componenti Fase 1 avanzata, nessun ciclo chiuso persistente
+  misurato né implicazione di fase separata.
+- Classificazione gate logici qLDPC, QShell e biocomputer batterico
+  microfluidico McGill (recuperato, peer-reviewed, scopo singolo SSP N=7):
+  già in `b-speace-quantum-bio-news-report.md` (2026-12-30). Componenti di
+  substrato teoriche; il biocomputer cresce dividendosi ma non è wetware
+  neurale né sistema agentico.
+- Zeroth 5.000ª unità M1 (produzione dichiarata >100/giorno, consegne
+  ferme a >2.000 a fine novembre): già in
+  `speace-macro-daily-news-report.md` (2026-12-30). Produzione dichiarata
+  ≠ consegne/uptime, in continuità con la calibrazione Kawasaki/
+  Counterpoint del 2026-12-28.
+- S.6088 (emanazione attesa 2027-01-01 senza firma salvo veto), scadenza
+  FMF/White House Accord domani 2026-12-31 senza conferma primaria di
+  adempimento, bozza di legge IA cinese con testo ancora non pubblicato a
+  sessione NPC in chiusura 2026-12-31, WAICO senza nuovi depositi: già in
+  `sik-ggap-g20-consequences-daily.md` (2026-12-30). Nessun atto §12.9;
+  serie e scadenze già schedati in questo registro.
+- Attacco russo 29–30/12 all'energia ucraina (blackout Kryvyi Rih/Kharkiv)
+  ed Ebola RDC invariato: già in `speace-macro-daily-news-report.md`
+  (2026-12-30) come continuità bellica/sanitaria senza nuova decisione
+  digitale o strumentazione agentica: nessun fenomeno di policrisi nuovo
+  ai criteri di questo registro. N2M-RSI (modello formale, arXiv:2505.02888
+  v3 ricircolato oggi) è teoria senza sistema né misura: non registrato.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. Il giorno sposta di poco la frontiera
+  della persistenza corporea dichiarata (20 ore continue, Xiaomi) ma
+  conferma il collo di bottiglia già diagnosticato: il dato che renderebbe
+  il run valutabile — interventi umani e tasso di errore sulla stessa
+  finestra — è quello non pubblicato, mentre sul lato RSI la misura del
+  giorno (Reelvolve) confonde selezione e test e quella più pulita resta
+  piccola (Continual Self-Improvement +1,73 pp, nei rimandi).
+- Proposta: nessuna nuova; restano a scelta di Roberto la scheda «claim di
+  flotta/persistenza» con finestra/soglia ex-ante e campi interventi/ora
+  ed errore/run (il caso Xiaomi è la calibrazione odierna della loro
+  assenza), i campi editor-vs-target e held-out separato per claim RSI, la
+  riga di controllo «falsi atti §12.9» (applicata qui) e la serie
+  metabolismo aggiornata solo a esiti nuovi (Texas 2027-01-06, FERC/PJM
+  gennaio–marzo 2027, S. 5848 in scadenza oggi).
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
