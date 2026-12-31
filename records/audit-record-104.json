@@ -1,0 +1,19 @@
+{
+  "name": "REVIEW-INDEPENDENCE-01",
+  "depth": 26,
+  "confidence": 0.825,
+  "NA": 18.12,
+  "capabilities": [
+    "ESIM",
+    "audit-B-cell",
+    "audit-T-cell",
+    "redundancy-audit"
+  ],
+  "tags": ["epistemic-immune-system", "node-audit-104", "independent-audit"],
+  "verified": false,
+  "owner": "anon_16385",
+  "status": "pending",
+  "verified_by": [],
+  "verified_at": [],
+  "updated_at": ""
+}
