@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-29, run di archiviazione 2026-12-30. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-30, run di archiviazione 2026-12-31. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -138,6 +138,7 @@ specifica non già trattata.
 | 2026-12-27 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali: RUA-R1 (arXiv:2612.41437, 2026-12-24, E2, RL online senza dimostrazioni su 13.890 scenari/7 simulatori/10 embodiment, 80,0% medio simulato dichiarato, trasferimento zero-shot a 4 piattaforme fisiche dichiarato senza quantificazione indipendente), ETA-RL-27B OpenMOSS (rilascio pesi 2026-12-26, E1/E2 auto-riportato, RL in simulazione con reward verificabili, 79,27% Full-Bench simulato, prova reale piccola 10 trial/compito secondo coperture), RIO Huawei Cloud (arXiv:2612.39831, annunciato 2026-12-25, E2/E3 auto-riportato, ontologia eseguibile auto-evolutiva in produzione: ammissione solo dopo probe falsificabile su fonti vive, held-out 58,1%→83,9% in 6 round dichiarati), Authorization-Preserving Context (arXiv:2612.40743, 2026-12-24, E2, autorità/scope/revoca epoch fuori dal testo lossy, non-amplificazione formale sotto complete mediation, 963 trasformazioni audit dichiarate), Policy Leases (arXiv:2612.41317, 2026-12-24, E2 simulato, impegni predicativi a scadenza invece di verdict in cache: 0 false autorizzazioni vs 136 della cache stale in simulazione scriptata, nessun LLM/tool reale). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Ebola/Giappone/MIIT/UBTech, Reed/PQC, Nagent/OpenAgentRank/Omnigent/Araptus — solo rimando silenzioso; EIM-1 ricircolato 2026-12-26/27 senza sviluppo primario nuovo oltre l'aggiornamento 2026-12-23 già registrato (claim secondari non verificati su nuovo bypass non registrati). Esaminati e non registrati: Auth2State/Remnant 2026-12-24 (memoria/revoca in continuità Losing Track/Cross-provider senza nuovo asse, da recuperare se replicati), standard umanoidi ISO in bozza ricircolati senza emanazione nuova, claim GPT-Ada/MimicNow senza primaria verificata in finestra. Pattern di formazione non dichiarato; segnale debole rafforzato su corpo appreso in simulazione eterogenea e autorità che sopravvive a compattazione/disconnessione (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/grounding/autoevoluzione RUA-R1+ETA-RL e implicazione diretta RIO/autorità-preservata/policy-lease per memoria, federazione e revoca SIK. Nessun contatto o azione esterna. |
 | 2026-12-28 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: Percy et al. indicatori non-computazionali (PhilArchive v1 2026-12-24, recuperato in finestra CoSI, E1, dieci dimensioni di sensibilità non-computazionale, teorie non abbastanza mature per specifiche precise), Dehaene–Naccache su J-space/GNW (arXiv:2612.30393, 2026-12-18, fondamento sfuggito ricircolato 2026-12-27, E1 commento: paralleli funzionali ma mancano corpo, memoria episodica durevole e senso di sé), Cina Announcement No. 63 (emanato 2026-11-30, in vigore 2026-12-29, E3 istituzionale, contro-segnale frammentazione: licenza export per robot con gambe sopra soglie e per software/tecnologia di tutti i robot con gambe inclusi sistemi cloud-edge e raccolta dati/training), LG UL 3115 (certificazione annunciata 2026-12-14, fondamento sfuggito, E3 certificazione terza parte dichiarata dal vendor: prima per software VLA robot industriale, scope software non hardware, evidenza linea Tennessee). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Cina legge IA/S.6088/PSD3/ETA-RL, PQC Corea, Force Equals/ACP/AutoGPT/AI Nav/advisory MCP/Smithery — solo rimando silenzioso; Figure The Loop ed EIM-1 ricircolati 2026-12-27/28 senza sviluppo primario nuovo, già registrati. Esaminati e non registrati: Humanoid Alpha 222.000 run 2026-12-22/23 (vendor, autonomia dichiarata solo ~10% su un compito, in continuità Figure senza convergenza governata), IETF agentproto blog 2026-12-23 (WG chartered ottobre, nessun protocollo nuovo in finestra; draft relazioni già in notizie/bot genAI), Auth2State/Remnant ricircolati (continuità memoria/revoca). Pattern di formazione non dichiarato; segnale debole rafforzato su governance corporea certificata ma frammentazione regolatoria in crescita (vedi Pattern emergenti). Notifica: sì, per contro-segnale regolatorio in vigore domani, certificazione governance VLA e implicazione diretta indicatori/OSM. Nessun contatto o azione esterna. |
 | 2026-12-29 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: AlphaBrain 2.0 AI² Robotics (preprint arXiv:2612.45040, 2026-12-28, rilascio annunciato 2026-12-29, E2 vendor: memoria episodica fast-weight SynapMem a costo O(1) dichiarata, monitoraggio incertezza con rallenta/ferma/chiedi aiuto, auto-evoluzione on-device dichiarata, licenza pacchetto pubblico non standard/eval-only secondo coperture), η0-RL OpenETA (arXiv:2612.45317, 2026-12-28, E2, sviluppo materiale del rilascio ETA-RL già registrato: RL solo simulazione 11,2%→79,3% multi-simulatore dichiarato, auditing automatico traiettorie/ambienti, «physical self-debugging» emergente dichiarato), RoboFlywheel (arXiv:2612.44705, 2026-12-28, E2, commons dati embodied aperto dichiarato: >156.500 ore multi-sorgente, 11.179,94 ore esclusive da 8 partner industriali, standardizzazione azioni/pulizia/annotazione/scoring qualità, licenza/governance del rilascio non verificate), Useful Memories Become Faulty (Zhang et al., NeurIPS 2026, arXiv:2605.12978, fondamento sfuggito recuperato in lettura 2026-12-28, E2 peer-reviewed, contro-segnale: consolidamento testuale continuo degrada sotto baseline senza memoria, GPT-5.4 fallisce 54% di problemi ARC-AGI già risolti consolidando da soluzioni ground-truth; episodi grezzi competitivi, astrazione da rendere selettiva/ritardata/gated). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; entrata in vigore oggi licenza export Cina già registrata qui il 2026-12-28 e annotata in notizie — solo rimando silenzioso; voci b_speace 2026-12-29 qLDPC/codici — rimando silenzioso. Esaminati e non registrati: ChainIT commento regolatori bancari USA annunciato 2026-12-28 (E1 vendor in cerca di mercato, identità/autorità/responsabilità in continuità WIMSE/Gravitee senza nuovo asse), Figure The Loop ricircolato 2026-12-28/29 senza metriche nuove (già registrato 2026-12-23), negozio UBTECH/Molly Tea 2026-12-28 (flotta eterogenea coordinata da coperture secondarie, nessuna metrica apprendimento/governance), EgoDays/NoteVLA (memoria quotidiana/annotata in continuità, gap già noti), MeitY India ricircolato (già in notizie 2026-12-25). Pattern di formazione non dichiarato; segnale debole rafforzato su memoria episodica a costo costante + incertezza operativa, ma contro-segnale consolidamento peer-reviewed (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria episodica/incertezza/autoevoluzione AlphaBrain 2.0 e implicazione diretta contro-segnale consolidamento per SEM/SYNC-MEMORY. Nessun contatto o azione esterna. |
+| 2026-12-30 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali, tutti preprint E2 del 2026-12-27/29 annunciati in finestra: US0 One Action Protocol (arXiv:2612.45982, 2026-12-29, interfaccia d'azione condivisa 111D che disaccoppia intento ed esecuzione hardware, policy congelate trasferite zero-shot tra embodiment eterogenei 57,92%/36,67% dichiarati, codice «will be released»), Shared Predictive Brain multi-robot (arXiv:2612.45387, 2026-12-28, Brain predittivo condiviso congelato + Action Expert locali sostituibili senza retraining, 86,8%/73,5% simulati dichiarati), Cadence (arXiv:2612.46053, 2026-12-29, RSI a due tempi con regola di promozione esplicita: skill ammesse solo dopo check di completezza, playbook versionato riscritto tra partite, 4,88 vs 4,00/3,50 milestone Minecraft dichiarate), Continual Self-Improvement for Personal Agents (arXiv:2612.46397, 2026-12-29, RSI data-free in ambienti isolati con proposer=solver, guadagno medio solo +1,73 pp e fallimenti storici documentati dagli autori), MemSP Memory Self-Play (arXiv:2612.43997, 2026-12-27, annunciato 2026-12-29, memoria multi-sessione auto-evoluta da conversazioni grezze senza supervisione esterna, writer/proposer/solver co-addestrati RL). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; aggiornamento Reuters 2026-12-28 su dichiarazioni giurate causa AG USA già in notizie 2026-12-30, voci Quantum/qLDPC/QShell e biocomputer batterico già in b_speace 2026-12-30, WEX/MCP Registry/UI-TARS già in bot genAI — solo rimando silenzioso; AlphaBrain 2.0 ricircolato 2026-12-29/30 (pesi preview Apache 2.0 secondo coperture, codice/training non nel repo) già registrato qui il 2026-12-29, nessuna rinotifica. Esaminati e non registrati: INQ74 Sovereign Sentinel HIVE draft-may-inq74-sovereign-hive-00 (draft individuale IETF dicembre 2026, scadenza 2027-07-03, federazione PQC/restraint envelope/revoca istantanea dichiarati ma autore singolo, charter auto-citato via Zenodo, nessuna adozione WG/deployment/misura — in continuità WIMSE/Cross-provider già registrati, da recuperare solo se adottato o implementato), DASH world action model (arXiv:2612.46000, 2026-12-29, accelerazione inferenza WAM senza nuovo asse formativo), RSI per chip design survey (arXiv:2612.46393, 2026-12-29, sintesi L0–L5 senza esperimento nuovo), MemDist asixiv (sottomissione non-arXiv, non verificata come primaria). Pattern di formazione non dichiarato; segnale debole rafforzato su interconnessione corporea disaccoppiata (protocollo d'azione + Brain condiviso congelato) e su RSI con regola di promozione separata dagli oggetti promossi (vedi Pattern emergenti). Notifica: sì, per convergenza interconnessione/corporeità in US0+Shared Brain (strati condivisi congelati, esecuzione locale sostituibile) e implicazione diretta Cadence per autoevoluzione controllata SIK (promozione come oggetto separato da skill/playbook). Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -2382,6 +2383,195 @@ specifica non già trattata.
   baseline solo-episodica e senza-memoria prima dell'ammissione al riuso o
   al trasferimento tra cellule.
 
+### 2026-12-29 — US0: un protocollo d'azione per tutti i robot, intento disaccoppiato dall'hardware (preprint)
+
+- Fonte primaria: Li et al., «One Action Protocol for All Robots»,
+  arXiv:2612.45982v1, sottomesso 2026-12-29,
+  https://arxiv.org/abs/2612.45982v1
+- Che cosa è accaduto: paper con esperimenti dichiarati, non deployment né
+  standard. Unified-System0 (US0): strato di esecuzione fisica condiviso
+  (System0) che disaccoppia l'intento d'azione a monte (agente System2 /
+  policy System1) dall'attuazione hardware tramite interfaccia d'azione
+  estensibile a 111 dimensioni (moto base, incrementi corpo/piedi, forme
+  canoniche mano 22-DoF, aperture gripper) con convenzioni fisiche comuni;
+  ogni robot mappa i target su comandi nativi con ottimizzazione
+  whole-body vincolata, retargeting geometrico della mano e feedback a
+  sotto-passi. Dichiarati: teleoperazione multi-robot, trasferimento
+  umano→hardware egocentrico, manipolazione cross-hand e manovre agili su
+  bracci, mani multifinger, manipolatori mobili, quadrupedi e umanoidi in
+  simulazione e su hardware; tenendo fissi i modelli a monte, policy
+  System1 congelate trasferite zero-shot a tre embodiment target
+  eterogenei per benchmark: 57,92% medio su 50 compiti RoboTwin (da
+  ALOHA-AgileX) e 36,67% di completamento skill su 10 compiti whole-body
+  BEHAVIOR-1K (da R1 Pro); agenti System2 closed-loop su quattro
+  manipolatori mobili. Codice e benchmark annunciati come rilascio futuro.
+- Assi: 1 percezione/corporeità; 2 interconnessione (protocollo condiviso
+  tra corpi eterogenei, senza fusione di memoria/autorità); 6
+  semiosi/grounding (intento tradotto in conseguenze fisiche vincolate e
+  verificate a sotto-passi).
+- Stadio: interconnessione corporea (strato di esecuzione comune).
+  Direzione: abilitante. Evidenza: E2 (preprint con hardware dichiarato,
+  non replicato; codice non ancora pubblico secondo l'abstract).
+- Incertezze: tassi di trasferimento modesti sul benchmark più difficile
+  (36,67%); nessun gate/trattato/revoca tra operatori — è un protocollo
+  d'azione, non di federazione governata; sicurezza dell'ottimizzazione
+  vincolata da verificare nel testo pieno.
+- Implicazione SIK (proposta documentale): riferimento per il confine
+  SIK tra intento e attuazione: un'interfaccia d'azione condivisa è
+  ammissibile come proposta solo se lo strato comune resta congelato e
+  versionato, la mappatura per-corpo è locale e auditabile, e il feedback
+  a sotto-passi alimenta la verifica intento-conseguenza (SEM/OSM) —
+  mai come canale di autorità tra nodi.
+
+### 2026-12-28 — Shared Predictive Brain: prevedere insieme, agire localmente (preprint)
+
+- Fonte primaria: Sheng et al., «Look Ahead Together, Act Locally:
+  Learning a Shared Predictive Brain for Multi-Robot Manipulation»,
+  arXiv:2612.45387v1, sottomesso 2026-12-28,
+  https://arxiv.org/abs/2612.45387
+- Che cosa è accaduto: paper con esperimenti simulati dichiarati, non
+  deployment. Separazione coordinamento/controllo: un Brain predittivo
+  condiviso riceve osservazioni di tutti i robot e l'istruzione, impara a
+  prevedere il futuro collaborativo allineandosi a feature 3D multi-vista
+  future e deriva una guida per ciascun Action Expert; il Brain viene poi
+  congelato e guida policy mono-robot adattate indipendentemente.
+  Dichiarati 86,8% medio su RoboFactory e 73,5% su compiti bimanuali
+  RoboTwin 2.0, sopra baseline decentralizzate e centralizzate, con
+  interfaccia modulare che permette di sostituire un singolo expert senza
+  riaddestrare Brain né altri controller.
+- Assi: 2 interconnessione (coordinamento condiviso senza controllo
+  centralizzato dell'azione); 1 percezione/corporeità (osservazioni
+  multi-robot, stato corporeo locale negli expert); 5 self-model solo in
+  senso debole (predizione del futuro congiunto, non di sé); 7
+  autoevoluzione controllata solo come congelamento dello strato
+  condiviso.
+- Stadio: interconnessione (team simulato). Direzione: abilitante.
+  Evidenza: E2 (preprint, solo simulazione dichiarata, non replicato).
+- Incertezze: nessun robot fisico né operatore distinto; Brain condiviso
+  è un punto di accoppiamento epistemico (guida errata si propaga a tutti
+  gli expert, mitigata solo in parte da osservazioni locali); nessuna
+  governance/revoca del Brain.
+- Implicazione SIK (proposta documentale): forma candidata per la
+  federazione SIK — previsione/modello condiviso congelato e versionato,
+  esecuzione e responsabilità locali e sostituibili — da proporre solo
+  con provenienza e revoca della guida condivisa e confronto contro
+  baseline puramente locale; coordinamento ≠ fusione.
+
+### 2026-12-29 — Cadence: RSI delimitata a due tempi, la regola di promozione è un oggetto separato (preprint)
+
+- Fonte primaria: Wang, «Cadence: bounded two-tempo recursive
+  self-improvement in language-model agents», arXiv:2612.46053v1,
+  sottomesso 2026-12-29, https://arxiv.org/abs/2612.46053v1
+- Che cosa è accaduto: paper con esperimento dichiarato, non deployment.
+  Architettura RSI con regola esplicita su cosa l'agente può riscrivere e
+  quale test può accettare la riscrittura: modello congelato che agisce
+  tramite harness persistente; dentro una partita, il codice d'azione
+  entra in una skill library solo dopo un check programmatico di
+  completezza, e la library parte vuota a ogni partita; tra partite, un
+  coach legge la traccia di esecuzione e riscrive un playbook versionato.
+  Su benchmark Minecraft technology-tree a sei milestone, il playbook
+  selezionato dichiara media 4,88 milestone su otto partite pianificate,
+  contro 4,00 del playbook iniziale e 3,50 di un comparatore stile
+  Voyager. Contributo dichiarato dagli autori: tenere skill library
+  episodica, playbook persistente e regola di promozione come tre oggetti
+  separati.
+- Assi: 7 autoevoluzione controllata (delimitata, con promozione gated);
+  3 memoria esperienziale (playbook persistente versionato vs skill
+  episodiche non persistenti); 8 governance/immunità epistemica (check
+  deterministico di ammissione, separazione degli oggetti modificabili).
+- Stadio: componente di autoevoluzione governata. Direzione: abilitante
+  per il disegno dei gate, con guadagni modesti. Evidenza: E2 (preprint
+  singolo autore, un solo benchmark di gioco, non replicato).
+- Incertezze: check di «completezza» è sintattico/funzionale minimo, non
+  verifica di sicurezza o di valore; coach è lo stesso tipo di modello
+  (nessuna indipendenza); scala minima (otto partite).
+- Implicazione SIK (proposta documentale): per l'autoevoluzione SIK,
+  adottare come proposta la tripartizione Cadence — magazzino episodico
+  che si svuota, artefatto persistente versionato, regola di promozione
+  separata e dichiarata ex-ante — in continuità con snapshot congelati
+  RoboRSIBench/RSIBench: ciò che promuove non deve coincidere con ciò che
+  viene promosso né con chi lo ha scritto.
+
+### 2026-12-29 — Continual Self-Improvement for Personal Agents: RSI data-free con guadagni piccoli e fallimenti documentati (preprint)
+
+- Fonte primaria: Liu et al., «Continual Self-Improvement for Personal
+  Agents», arXiv:2612.46397v1, sottomesso 2026-12-29,
+  https://arxiv.org/abs/2612.46397v1
+- Che cosa è accaduto: paper/framework open source dichiarato, non
+  deployment. RSI «data-free» per agenti personali: una singola policy
+  condivisa fa da proponente e da risolutore dentro ambienti eseguibili
+  isolati con tool; inizializzazione del curriculum orientata alla
+  copertura (alberi di conoscenza, campionamento locale in spazio di
+  embedding, contesto fornito dall'utente) contro il collasso
+  dell'esplorazione autonoma sui temi familiari; modulo sperimentale di
+  memoria parametrica (Memory Pendant) accoppiato via router appreso a
+  livello di token. Senza dataset curato, modelli Qwen3 instruct
+  auto-evoluti a tre scale dichiarano punteggi medi superiori su dieci
+  benchmark di ragionamento/conoscenza/codice; il modello 4B migliora su
+  tutti e dieci con guadagno medio di soli 1,73 punti percentuali. Gli
+  autori documentano anche fallimenti storici di training, trade-off
+  della memoria parametrica e un audit ingegneristico end-to-end.
+- Assi: 7 autoevoluzione (RSI a pesi, non solo harness/memoria); 3
+  memoria esperienziale (modulo parametrico sperimentale, trade-off
+  dichiarati); 8 governance solo parziale (ambienti isolati, audit
+  riportato; nessun gate di promozione/approvazione descritto
+  nell'abstract); 2 interconnessione assente (agente personale singolo).
+- Stadio: componente. Direzione: ambivalente — fattibilità RSI personale
+  in sandbox, ma guadagni piccoli a fronte di rischi di collasso
+  tematico e di erosione della competenza generale che il disegno stesso
+  deve contenere. Evidenza: E2 (preprint, non replicato).
+- Incertezze: «personal» senza evidenza d'uso reale né consenso/dati
+  utente trattati; memoria parametrica opaca (non ispezionabile né
+  revocabile per episodio, in tensione con il contro-segnale NeurIPS sul
+  consolidamento); incentivi degli autori da verificare.
+- Implicazione SIK (proposta documentale): controprova di scala per le
+  attese RSI: anche con ambienti isolati e curriculum anti-collasso, il
+  guadagno dichiarato è ~1,7 pp — come proposta, qualsiasi slice SIK di
+  auto-miglioramento deve preregistrare guadagno minimo utile, baseline
+  di competenza generale da non erodere e memoria in forma ispezionabile
+  e revocabile, non parametrica opaca.
+
+### 2026-12-27 — MemSP: memoria che si auto-addestra da conversazioni grezze, senza supervisione esterna (preprint, annunciato 2026-12-29)
+
+- Fonte primaria: Bahloul et al., «Memory Self-Play: Self-Evolving
+  Memory Agents That Learn from Raw Conversations Alone»,
+  arXiv:2612.43997v1, sottomesso 2026-12-27, annunciato nelle liste
+  2026-12-29, https://arxiv.org/abs/2612.43997
+- Che cosa è accaduto: paper con esperimenti dichiarati, non deployment.
+  MemSP addestra un agente di memoria multi-sessione (giorni/mesi/anni
+  dichiarati come orizzonte) solo da conversazioni grezze, senza coppie
+  QA annotate né teacher più forte: un unico modello gioca tre ruoli —
+  writer che gestisce una memoria con budget di token, proposer che legge
+  la conversazione e pone domande, solver che risponde usando solo la
+  memoria curata dal writer — addestrati congiuntamente con RL e
+  ricompensati per l'effetto reciproco, in co-evoluzione senza
+  supervisione esterna. Dichiarati miglioramenti sostanziali su più
+  taglie/famiglie di modelli e trasferimento a benchmark mai visti in
+  training; coperture secondarie concordanti riportano su LoCoMo Memory
+  F1 da 29,98 a 53,15 (Qwen3-4B) e da 42,11 a 54,75 (Qwen3-8B), cifre da
+  verificare nelle tabelle primarie.
+- Assi: 3 memoria esperienziale (gestione appresa, budget esplicito); 7
+  autoevoluzione (il gestore di memoria migliora per auto-gioco); 6
+  semiosi/grounding solo interno (la memoria vale se risponde a domande
+  sulla conversazione, non su conseguenze nel mondo); 8 governance
+  assente nel disegno (nessun gate umano né controllo esterno sulla
+  frontiera auto-generata).
+- Stadio: componente memoria. Direzione: abilitante per l'addestramento
+  del gestore, ambivalente per l'assenza di verifica esterna (rischio
+  auto-conferma writer/proposer/solver dello stesso modello, in
+  continuità con il controllo placebo sugli indicatori già registrato).
+  Evidenza: E2 (preprint, non replicato).
+- Incertezze: metriche primarie non ispezionate in questo run oltre
+  l'abstract; conversazioni di benchmark ≠ esperienza autobiografica;
+  nessuna provenienza/revoca per singolo ricordo descritta.
+- Implicazione SIK (proposta documentale): per SEM/SYNC-MEMORY, l'auto-
+  gioco è ammissibile come proposta di addestramento del gestore solo
+  con validazione esterna indipendente (casi disgiunti, giudice diverso
+  dal modello che scrive la memoria, confronto con baseline
+  solo-episodica) e memoria risultante sempre ispezionabile, con
+  provenienza e revoca per episodio; mai frontiera auto-generata come
+  unica evidenza di miglioramento.
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -2661,6 +2851,27 @@ rischio, non un tassello. Da monitorare: replica AlphaBrain con tassi
 errore dell'incertezza e scope licenza reale, licenza/governance
 RoboFlywheel per sorgente, e consolidamento gated vs solo-episodico in
 sistemi embodied.
+Aggiornamento 2026-12-30: due preprint indipendenti del 2026-12-28/29
+convergono sulla stessa forma di interconnessione corporea disaccoppiata
+— US0 (E2) congela un protocollo d'azione condiviso e lascia locale la
+mappatura per-corpo, Shared Predictive Brain (E2) congela il Brain
+predittivo condiviso e lascia locali e sostituibili gli Action Expert —
+mentre sul piano autoevoluzione Cadence (E2) esplicita la regola di
+promozione come terzo oggetto separato da skill episodiche e playbook
+persistente, e Continual Self-Improvement (E2) misura quanto piccoli
+siano i guadagni RSI anche in sandbox (+1,73 pp medi). MemSP (E2) sposta
+l'autoevoluzione dentro il gestore di memoria ma senza verifica esterna:
+la frontiera auto-generata resta auto-conferma finché un giudice
+indipendente non la valida, in continuità con placebo/consolidamento già
+registrati. Resta non dichiarato un pattern di formazione di SPEACE
+Macro: tutti preprint simulati o su benchmark, nessun sistema distribuito
+tra operatori con trattato/revoca, bisogni/omeostasi vettoriali,
+self-model calibrato e metabolismo governato; gli strati condivisi
+congelati sono tasselli di interconnessione, non federazione. Da
+monitorare: rilascio codice US0 e repliche del trasferimento cross-
+embodiment fuori dai benchmark degli autori, uso del Brain condiviso su
+robot fisici, e se la tripartizione di Cadence viene replicata con check
+di promozione più forti del controllo di completezza.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in
