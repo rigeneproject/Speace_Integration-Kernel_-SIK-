@@ -53,7 +53,9 @@ Il registro è in [README.md](README.md); lo schema è in
    e rigenerare l'indice.
 
 L'eventuale operatività dopo il mandato è un atto distinto: vedere
-[ACTIVATION.md](ACTIVATION.md) (SIK-NAOP).
+[ACTIVATION.md](ACTIVATION.md) (SIK-NAOP). La sequenza completa
+dall'ammissione tecnica all'operatività è definita in
+[NODE_ADMISSION_PROTOCOL.md](NODE_ADMISSION_PROTOCOL.md) (SIK-NAP v0.1).
 
 ## Profilo NAOP: atto separato dalla registrazione
 

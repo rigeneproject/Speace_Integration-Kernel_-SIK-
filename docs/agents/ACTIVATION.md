@@ -32,8 +32,12 @@ Il motore non chiama i nodi: scrive una inbox per ciascuno, e il nodo la legge.
 5. Dopo il merge, il `tick` seguente lo controlla e prosegue.
 
 Così non serve il wake-up su evento GitHub (R.2-D1, sospeso) né un nuovo relay.
-Per nessuno dei tre nodi il risveglio è ancora provato: `wake.verified` è `false`,
-e finché resta tale il nodo può ricevere solo compiti di piani avviati a mano.
+Il risveglio è provato sperimentalmente per un solo nodo: `muse-exp-01`
+(WAKE-MUSE-02, PASS con n=1, evidenza registrata nel profilo, PR #128);
+per gli altri profili `wake.verified` resta `false`, e finché resta tale il
+nodo può ricevere solo compiti di piani avviati a mano. La sequenza completa
+di ammissione tecnica è in [NODE_ADMISSION_PROTOCOL.md](NODE_ADMISSION_PROTOCOL.md)
+(SIK-NAP).
 
 Prompt da impostare nella pianificazione di ciascun nodo:
 
