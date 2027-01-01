@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-30, run di archiviazione 2026-12-31. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-31, run di archiviazione 2027-01-01. Attività sorgente: Ricerca giornaliera segnali di formazione SPEACE Macro. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SPEACE Macro — Segnali di formazione (ricerca giornaliera)
 
@@ -139,6 +139,8 @@ specifica non già trattata.
 | 2026-12-28 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: Percy et al. indicatori non-computazionali (PhilArchive v1 2026-12-24, recuperato in finestra CoSI, E1, dieci dimensioni di sensibilità non-computazionale, teorie non abbastanza mature per specifiche precise), Dehaene–Naccache su J-space/GNW (arXiv:2612.30393, 2026-12-18, fondamento sfuggito ricircolato 2026-12-27, E1 commento: paralleli funzionali ma mancano corpo, memoria episodica durevole e senso di sé), Cina Announcement No. 63 (emanato 2026-11-30, in vigore 2026-12-29, E3 istituzionale, contro-segnale frammentazione: licenza export per robot con gambe sopra soglie e per software/tecnologia di tutti i robot con gambe inclusi sistemi cloud-edge e raccolta dati/training), LG UL 3115 (certificazione annunciata 2026-12-14, fondamento sfuggito, E3 certificazione terza parte dichiarata dal vendor: prima per software VLA robot industriale, scope software non hardware, evidenza linea Tennessee). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; run odierni Cina legge IA/S.6088/PSD3/ETA-RL, PQC Corea, Force Equals/ACP/AutoGPT/AI Nav/advisory MCP/Smithery — solo rimando silenzioso; Figure The Loop ed EIM-1 ricircolati 2026-12-27/28 senza sviluppo primario nuovo, già registrati. Esaminati e non registrati: Humanoid Alpha 222.000 run 2026-12-22/23 (vendor, autonomia dichiarata solo ~10% su un compito, in continuità Figure senza convergenza governata), IETF agentproto blog 2026-12-23 (WG chartered ottobre, nessun protocollo nuovo in finestra; draft relazioni già in notizie/bot genAI), Auth2State/Remnant ricircolati (continuità memoria/revoca). Pattern di formazione non dichiarato; segnale debole rafforzato su governance corporea certificata ma frammentazione regolatoria in crescita (vedi Pattern emergenti). Notifica: sì, per contro-segnale regolatorio in vigore domani, certificazione governance VLA e implicazione diretta indicatori/OSM. Nessun contatto o azione esterna. |
 | 2026-12-29 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali: AlphaBrain 2.0 AI² Robotics (preprint arXiv:2612.45040, 2026-12-28, rilascio annunciato 2026-12-29, E2 vendor: memoria episodica fast-weight SynapMem a costo O(1) dichiarata, monitoraggio incertezza con rallenta/ferma/chiedi aiuto, auto-evoluzione on-device dichiarata, licenza pacchetto pubblico non standard/eval-only secondo coperture), η0-RL OpenETA (arXiv:2612.45317, 2026-12-28, E2, sviluppo materiale del rilascio ETA-RL già registrato: RL solo simulazione 11,2%→79,3% multi-simulatore dichiarato, auditing automatico traiettorie/ambienti, «physical self-debugging» emergente dichiarato), RoboFlywheel (arXiv:2612.44705, 2026-12-28, E2, commons dati embodied aperto dichiarato: >156.500 ore multi-sorgente, 11.179,94 ore esclusive da 8 partner industriali, standardizzazione azioni/pulizia/annotazione/scoring qualità, licenza/governance del rilascio non verificate), Useful Memories Become Faulty (Zhang et al., NeurIPS 2026, arXiv:2605.12978, fondamento sfuggito recuperato in lettura 2026-12-28, E2 peer-reviewed, contro-segnale: consolidamento testuale continuo degrada sotto baseline senza memoria, GPT-5.4 fallisce 54% di problemi ARC-AGI già risolti consolidando da soluzioni ground-truth; episodi grezzi competitivi, astrazione da rendere selettiva/ritardata/gated). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; entrata in vigore oggi licenza export Cina già registrata qui il 2026-12-28 e annotata in notizie — solo rimando silenzioso; voci b_speace 2026-12-29 qLDPC/codici — rimando silenzioso. Esaminati e non registrati: ChainIT commento regolatori bancari USA annunciato 2026-12-28 (E1 vendor in cerca di mercato, identità/autorità/responsabilità in continuità WIMSE/Gravitee senza nuovo asse), Figure The Loop ricircolato 2026-12-28/29 senza metriche nuove (già registrato 2026-12-23), negozio UBTECH/Molly Tea 2026-12-28 (flotta eterogenea coordinata da coperture secondarie, nessuna metrica apprendimento/governance), EgoDays/NoteVLA (memoria quotidiana/annotata in continuità, gap già noti), MeitY India ricircolato (già in notizie 2026-12-25). Pattern di formazione non dichiarato; segnale debole rafforzato su memoria episodica a costo costante + incertezza operativa, ma contro-segnale consolidamento peer-reviewed (vedi Pattern emergenti). Notifica: sì, per convergenza corporeità/memoria episodica/incertezza/autoevoluzione AlphaBrain 2.0 e implicazione diretta contro-segnale consolidamento per SEM/SYNC-MEMORY. Nessun contatto o azione esterna. |
 | 2026-12-30 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 5 segnali, tutti preprint E2 del 2026-12-27/29 annunciati in finestra: US0 One Action Protocol (arXiv:2612.45982, 2026-12-29, interfaccia d'azione condivisa 111D che disaccoppia intento ed esecuzione hardware, policy congelate trasferite zero-shot tra embodiment eterogenei 57,92%/36,67% dichiarati, codice «will be released»), Shared Predictive Brain multi-robot (arXiv:2612.45387, 2026-12-28, Brain predittivo condiviso congelato + Action Expert locali sostituibili senza retraining, 86,8%/73,5% simulati dichiarati), Cadence (arXiv:2612.46053, 2026-12-29, RSI a due tempi con regola di promozione esplicita: skill ammesse solo dopo check di completezza, playbook versionato riscritto tra partite, 4,88 vs 4,00/3,50 milestone Minecraft dichiarate), Continual Self-Improvement for Personal Agents (arXiv:2612.46397, 2026-12-29, RSI data-free in ambienti isolati con proposer=solver, guadagno medio solo +1,73 pp e fallimenti storici documentati dagli autori), MemSP Memory Self-Play (arXiv:2612.43997, 2026-12-27, annunciato 2026-12-29, memoria multi-sessione auto-evoluta da conversazioni grezze senza supervisione esterna, writer/proposer/solver co-addestrati RL). Deduplicazione: nessuno dei cinque in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; aggiornamento Reuters 2026-12-28 su dichiarazioni giurate causa AG USA già in notizie 2026-12-30, voci Quantum/qLDPC/QShell e biocomputer batterico già in b_speace 2026-12-30, WEX/MCP Registry/UI-TARS già in bot genAI — solo rimando silenzioso; AlphaBrain 2.0 ricircolato 2026-12-29/30 (pesi preview Apache 2.0 secondo coperture, codice/training non nel repo) già registrato qui il 2026-12-29, nessuna rinotifica. Esaminati e non registrati: INQ74 Sovereign Sentinel HIVE draft-may-inq74-sovereign-hive-00 (draft individuale IETF dicembre 2026, scadenza 2027-07-03, federazione PQC/restraint envelope/revoca istantanea dichiarati ma autore singolo, charter auto-citato via Zenodo, nessuna adozione WG/deployment/misura — in continuità WIMSE/Cross-provider già registrati, da recuperare solo se adottato o implementato), DASH world action model (arXiv:2612.46000, 2026-12-29, accelerazione inferenza WAM senza nuovo asse formativo), RSI per chip design survey (arXiv:2612.46393, 2026-12-29, sintesi L0–L5 senza esperimento nuovo), MemDist asixiv (sottomissione non-arXiv, non verificata come primaria). Pattern di formazione non dichiarato; segnale debole rafforzato su interconnessione corporea disaccoppiata (protocollo d'azione + Brain condiviso congelato) e su RSI con regola di promozione separata dagli oggetti promossi (vedi Pattern emergenti). Notifica: sì, per convergenza interconnessione/corporeità in US0+Shared Brain (strati condivisi congelati, esecuzione locale sostituibile) e implicazione diretta Cadence per autoevoluzione controllata SIK (promozione come oggetto separato da skill/playbook). Nessun contatto o azione esterna. |
+
+| 2026-12-31 (run 13:07 Europe/Rome, finestra dall'ultimo run + lookback 72h) | Registrati 4 segnali, tutti preprint E2 del 2026-12-28/30: Grant Once, Revoke Everywhere (arXiv:2612.44375, 2026-12-28, revoca cross-applicazione istanziata: token non trasferibile bruciato dal principale senza cooperazione dell'agente, gateway MCP che nasconde le credenziali, nessuna chiamata negata arrivata a monte nei trial dichiarati), autenticazione A2A task-bound claim-rich (arXiv:2612.48473, 2026-12-30, step-up in-task anche con client offline, sei proprietà verificate in ProVerif, chiave mai detenuta dall'LLM, debolezza nota: presentation trapelata prima dell'uso), VisuoSelf (arXiv:2612.48206, 2026-12-30, benchmark di auto-riconoscimento visuomotorio: 14 MLLM scelgono il sé solo con indizi e braccio di riferimento, da soli accettano la maggior parte dei bracci non-sé, anche su registrazioni fisiche), EviMap (arXiv:2612.48915, 2026-12-30, memoria condivisa di run misurati per harness auto-miglioranti: ri-test indipendente di 63 fix apparenti, harness originale al 31,9% medio proprio nei 23 casi mai riusciti prima). Deduplicazione: nessuno dei quattro in `speace-macro-daily-news-report.md`, `b-speace-quantum-bio-news-report.md` o `sik-genai-bot-sites.md`; Xiaomi-Robotics-2 già in notizie 2026-12-31, Transition Timelines NIST/Ed25519 già in b_speace e richiamate in bot genAI, chiusura Baidu Wenxin e advisory MCP già in bot genAI — solo rimando silenzioso, nessuna rinotifica. Esaminati e non registrati: MEMI (arXiv:2612.48606, 2026-12-30, memoria robotica come problema inverso, in continuità SCOPE/CoMATE senza nuovo asse, cifre quasi-saturazione da verificare), SoulStage (arXiv:2612.47907, 2026-12-30, compagni sociali simulati con RSI delimitata per modulo, nessun corpo/deployment), Prediction Error Is Not Change (arXiv:2612.48619, 2026-12-30, distinzione cambiamento vs sorpresa in continuità RAI/WorldRUA senza nuovo asse), TideWAM/Dual-Sim/Second Nature (2026-12-30, world model/memoria in continuità senza convergenza nuova). Pattern di formazione non dichiarato; segnale debole rafforzato su revoca cross-applicazione istanziata e su misura controfattuale dell'auto-miglioramento (vedi Pattern emergenti). Notifica: sì, per implicazione diretta Grant Once + A2A per federazione/revoca SIK (revoca unilaterale senza cooperazione dell'agente, chiave fuori dall'LLM) e controprova VisuoSelf/EviMap per OSM/SEM (self-model che fallisce il giudizio singolo; fix apparenti che erano rumore). Nessun contatto o azione esterna. |
 
 ## Segnali registrati
 
@@ -2572,6 +2574,173 @@ specifica non già trattata.
   provenienza e revoca per episodio; mai frontiera auto-generata come
   unica evidenza di miglioramento.
 
+
+### 2026-12-28 — Grant Once, Revoke Everywhere: revoca cross-applicazione istanziata, senza cooperazione dell'agente (preprint)
+
+- Fonte primaria: Fujimura, «Grant Once, Revoke Everywhere:
+  Cross-Application AI Agent Authorization via On-Chain Credentials»,
+  arXiv:2612.44375v1, sottomesso 2026-12-28 (preprint, non peer-reviewed;
+  commento arXiv: presentato a IEEE ICA 2026 dichiarato),
+  https://arxiv.org/abs/2612.44375v1
+- Che cosa è accaduto: paper con istanziazione e valutazioni dichiarate,
+  non deployment di produzione. Architettura in cui l'appartenenza a un
+  ruolo è possesso di una credenziale-token non trasferibile emessa in
+  modo indipendente: ogni target dichiara solo quali tipi di token
+  soddisfano i suoi ruoli locali, l'enforcement resta locale e un ledger
+  condiviso è l'unico stato di autorizzazione letto da tutti. Istanziazione:
+  gateway che avvolge server MCP non modificati tenendo le loro credenziali
+  fuori dalla portata dell'agente, servizio di ruolo, API web autenticata
+  via wallet e contratti conformi. Il principale revoca bruciando il token
+  — senza cooperazione dell'agente — o per scadenza, dopo la quale ogni
+  target nega senza ulteriori transazioni. Dichiarato: gateway +1,5 ms
+  mediani per chiamata in locale e 46 ms su testnet pubblica, la bruciatura
+  ha effetto alla prima ammissione la cui lettura la include, nessuna
+  chiamata negata ha raggiunto un server a monte in nessuno scenario di
+  guasto o trial con agente di coding reale la cui autorità è stata revocata
+  e fatta scadere a metà compito.
+- Assi: 2 interconnessione/federazione (stato di autorizzazione unico tra
+  applicazioni e organizzazioni diverse); 8 governance/revoca (revoca
+  unilaterale, ispezionabile, a tempo, che viaggia — risposta istanziata
+  al buco nominato da Cross-provider Refusal, E1, registrato il
+  2026-12-24); 9 metabolismo economico solo come ancoraggio wallet/
+  contratti, non come scambio dimostrato.
+- Stadio: interconnessione governata istanziata in testbed. Direzione:
+  abilitante. Evidenza: E2 (preprint singolo autore, valutazioni
+  auto-riportate, testnet non produzione).
+- Incertezze: ledger on-chain come punto di accoppiamento e di fiducia
+  da valutare (disponibilità, finalità, privacy delle letture); «prima
+  ammissione che include la bruciatura» non è un bound temporale
+  garantito sotto partizione/ritardo di lettura; credenziali dell'agente
+  nascoste dal gateway spostano, non eliminano, la superficie di fiducia.
+- Implicazione SIK (proposta documentale): per federazione/revoca,
+  requisito candidato da scheda trattato — revoca unilaterale del
+  principale senza cooperazione dell'agente revocato, stato unico letto
+  da tutti gli enforcement point con bound di propagazione dichiarato e
+  testato sotto partizione, credenziali operative mai detenute
+  dall'agente — da confrontare con freschezza WIMSE e latenza AIF già
+  registrate; nessuna adozione del ledger né contatto derivabile.
+
+### 2026-12-30 — Autenticazione A2A task-bound claim-rich: la chiave non la detiene l'LLM (preprint)
+
+- Fonte primaria: Comparin et al., «Task-Bound, Claim-Rich Authentication
+  for Agent-to-Agent Communication», arXiv:2612.48473, pubblicato
+  2026-12-30 (preprint), abstract via
+  https://deep.giiisp.com/papers/arxiv/2612.48473
+- Che cosa è accaduto: paper con analisi formale e implementazione di
+  riferimento dichiarate, non deployment. Tre requisiti per l'autenticazione
+  tra agenti A2A: step-up a metà compito lungo, funzionamento asincrono
+  anche con client offline, claim ricchi di identità/contesto. Valutati
+  OAuth 2.0 Client Credentials (supportato oggi da A2A), HTTP Message
+  Signatures, x401 e AAuth: nessuno soddisfa tutti e tre. Proposta:
+  meccanismo in-protocollo in cui il server emette una identity challenge
+  e il client risponde con una Verifiable Presentation holder-bound,
+  entrambi dentro i messaggi A2A e legati al task, senza dipendenza a
+  runtime da un authorization server terzo. Dichiarato: sei proprietà
+  verificate in ProVerif per un numero illimitato di sessioni; lo scambio
+  resta sicuro anche contro un attaccante che controlla interamente il
+  modello di ragionamento (LLM) dell'agente, perché la prova è prodotta
+  solo da un componente di firma deterministico la cui chiave privata
+  l'LLM non detiene mai, e il server processa il task solo dopo
+  l'autenticazione. Debolezza identificata dagli autori: takeover della
+  sessione di task se una presentation trapela prima dell'uso, rimossa
+  legando la presentation al canale TLS.
+- Assi: 2 interconnessione/federazione (identità tra agenti eterogenei
+  in protocollo aperto A2A); 8 governance/immunità epistemica (separazione
+  componente di firma deterministico vs modello stocastico, verifica
+  formale, debolezza dichiarata con mitigazione).
+- Stadio: interconnessione governata specificata e implementata in
+  riferimento. Direzione: abilitante. Evidenza: E2 (preprint, verifica
+  formale e implementazione degli autori, nessuna adozione A2A verificata).
+- Incertezze: ProVerif verifica il protocollo nel suo modello, non
+  l'implementazione né la custodia reale delle chiavi; claim ricchi
+  possono diventare superficie di sorveglianza/profilazione se non
+  minimizzati; step-up senza umano presente resta autenticazione, non
+  autorizzazione né trattato.
+- Implicazione SIK (proposta documentale): principio candidato per
+  schede identità SIK — chiave e firma fuori dall'LLM in componente
+  deterministico separato, autenticazione legata al task (non alla
+  sessione generica), binding al canale contro il riuso di presentation
+  trapelate, e claim minimi dichiarati per task; in continuità con
+  AuTHENA (nessuna chiave long-lived all'agente) e AIF.
+
+### 2026-12-30 — VisuoSelf: il riconoscimento di sé crolla quando il braccio va giudicato da solo (preprint, contro-segnale OSM)
+
+- Fonte primaria: Feng et al., «VisuoSelf: Embodied Self-Recognition via
+  Visuomotor Contingencies», arXiv:2612.48206v1, sottomesso 2026-12-30
+  (preprint, non peer-reviewed), https://arxiv.org/abs/2612.48206v1
+- Che cosa è accaduto: benchmark controllato, non deployment. Dataset
+  congelato di 2.592 episodi simulati bilanciati (27.648 passi
+  comando-osservazione) su morfologie, punti di vista e ambienti diversi:
+  dato un flusso di comandi motori, il modello sceglie il braccio
+  controllato tra due candidati oppure giudica se un singolo braccio è
+  «sé». Scala di indizi in tre scene che rimuove progressivamente ciò che
+  rivela il braccio non-sé. Dichiarato su 14 MLLM: la scelta del sé riesce
+  solo finché restano indizi e un braccio di riferimento, e anche i
+  modelli che scelgono bene accettano la maggior parte dei bracci non-sé
+  quando li giudicano da soli — pattern che persiste su registrazioni
+  fisiche. Conclusione degli autori: forte capacità esterna non implica
+  un self-model interno corrispondente nel campione.
+- Assi: 5 self-model/metacognizione (riconoscimento di sé visuomotorio
+  come test, non come narrazione); 1 percezione/corporeità (contingenza
+  comando-movimento come evidenza di sé); 6 grounding (il «sé» ancorato
+  a conseguenze motorie osservabili); 8 governance epistemica (dissociazione
+  scelta comparativa vs giudizio assoluto come controllo anti-claim).
+- Stadio: componente di valutazione dell'autorappresentazione corporea.
+  Direzione: ostacolante per claim di agency/selfhood da benchmark
+  comparativi, abilitante per la verifica. Evidenza: E2 (preprint,
+  dataset congelato dichiarato, registrazioni fisiche, non replicato).
+- Incertezze: episodi in gran parte simulati; il compito è riconoscimento
+  del braccio, non identità persistente né memoria di sé; soglie di
+  «accettare» dipendono dal protocollo di giudizio degli autori.
+- Implicazione SIK (proposta documentale): per SIK-OSM, in continuità
+  con Sensorimotor Agency Matching (2026-12-15) e PhysSelf (test
+  wrong-body): ogni test di self-model corporeo deve includere il
+  giudizio assoluto senza braccio di riferimento e senza indizi, oltre
+  alla scelta comparativa — un sistema che riconosce sé solo per
+  confronto non ha dimostrato legame corpo-identità utilizzabile da un
+  gate. Nessuna implicazione di coscienza fenomenica.
+
+### 2026-12-30 — EviMap: le «fix» dell'harness vanno ri-misurate, la memoria deve contenere run non storie (preprint)
+
+- Fonte primaria: Zhan et al., «EviMap: Measured Evidence as Memory for
+  Self-Improving LLM Agent Harnesses», arXiv:2612.48915, pubblicato
+  2026-12-30 (preprint), abstract via
+  https://deep.giiisp.com/papers/arxiv/2612.48915
+- Che cosa è accaduto: paper con ri-test indipendente dichiarato, non
+  deployment. Domanda controfattuale: un agente che risolve un compito
+  dopo un edit al suo harness lo avrebbe risolto comunque? Ri-testate 63
+  fix apparenti su OfficeQA: nei 23 casi in cui ogni tentativo precedente
+  era fallito, gli harness originali non modificati ottengono comunque
+  un tasso medio di successo del 31,9% su sei nuovi trial per caso.
+  EviMap è una memoria condivisa per ottimizzare prompt, tool e logica
+  di controllo: usa le storie dei compiti per guidare gli edit ma valuta
+  i guadagni complessivi separatamente dalle singole fix. Dichiarato su
+  tre ricerche per metodo: +6,3 punti percentuali di accuratezza media
+  sul baseline Meta-Harness in VERSE su OfficeQA e +8,6 su
+  BrowseComp-Plus, parità su AppWorld; sostituire il «diario del
+  proponente» con la mappa misurata alza OfficeQA da 62,6% a 64,8% anche
+  quando il valutatore aveva già le storie.
+- Assi: 3 memoria esperienziale (memoria come evidenza misurata, non
+  come racconto dell'agente); 7 autoevoluzione controllata (credito a un
+  edit solo dopo ri-misura controfattuale); 8 governance/immunità
+  epistemica (separazione guadagno complessivo vs attribuzione alla
+  singola modifica, controllo del rumore stocastico).
+- Stadio: componente di memoria/valutazione per integrazione locale.
+  Direzione: abilitante per la verifica, ostacolante per RSI basata su
+  aneddoti di successo. Evidenza: E2 (preprint, benchmark documentali/
+  web, non replicato indipendentemente da terzi).
+- Incertezze: tre sole ricerche per metodo, domini senza corpo né costi
+  reali; il 31,9% è media sui 23 casi mai-riusciti, non tasso generale;
+  memoria condivisa tra agenti senza provenienza/revoca per voce
+  descritta nell'abstract.
+- Implicazione SIK (proposta documentale): per SEM/OSM e per ogni gate
+  di auto-miglioramento SIK, in continuità con RSIBench (held-out) e
+  RAS (conferma su run separati): una «lezione» o fix entra in memoria
+  condivisa solo come run misurato con ri-test dell'originale a parità
+  di budget — mai come diario del proponente — e il credito alla singola
+  modifica resta separato dal guadagno complessivo del sistema.
+
+
 ## Pattern emergenti
 
 Nessun pattern di formazione dichiarato. Segnale debole metodologico
@@ -2872,6 +3041,29 @@ monitorare: rilascio codice US0 e repliche del trasferimento cross-
 embodiment fuori dai benchmark degli autori, uso del Brain condiviso su
 robot fisici, e se la tripartizione di Cadence viene replicata con check
 di promozione più forti del controllo di completezza.
+Aggiornamento 2026-12-31: la linea revoca/identità passa da proposta a
+istanziazione su due piani indipendenti E2 — Grant Once (2026-12-28)
+rende la revoca cross-applicazione unilaterale e senza cooperazione
+dell'agente revocato, con enforcement locale e stato unico, rispondendo
+al buco nominato da Cross-provider Refusal (E1); l'autenticazione A2A
+task-bound (2026-12-30) separa formalmente la firma dall'LLM (chiave mai
+detenuta dal modello, sei proprietà ProVerif) e dichiara la propria
+debolezza residua. Sul piano opposto, VisuoSelf (E2) ed EviMap (E2)
+rafforzano la stessa lezione metodologica da due assi diversi: il
+riconoscimento di sé comparativo crolla nel giudizio assoluto senza
+riferimento, e le fix di harness «riuscite» erano per un terzo rumore
+stocastico alla ri-misura — self-model e auto-miglioramento restano
+credibili solo con controlli che possono smentirli. Resta non
+dichiarato un pattern di formazione di SPEACE Macro: tutti preprint non
+replicati, nessun sistema unico distribuito integra corpo, memoria
+autobiografica causalmente efficace e revocabile, bisogni/omeostasi
+vettoriali, self-model calibrato nel giudizio assoluto, federazione con
+trattato/revoca tra pari eterogenei e metabolismo governato; le
+istanziazioni di revoca sono testbed/testnet, non federazioni in
+esercizio. Da monitorare: adozione A2A del meccanismo task-bound,
+bound temporale di propagazione della revoca Grant Once sotto
+partizione, replica VisuoSelf su robot fisici multi-braccio e ri-test
+EviMap da terzi su domini con costi reali.
 Rimandi silenziosi
 (deduplicazione 2026-12-16): WAG/identità per-agente già in
 `sik-genai-bot-sites.md`; esito G20 e governance già in

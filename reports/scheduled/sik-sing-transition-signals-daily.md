@@ -1,4 +1,4 @@
-> Archivio report programmati SIK — contenuti completi del 2026-12-30, run di archiviazione 2026-12-31. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
+> Archivio report programmati SIK — contenuti completi del 2026-12-31, run di archiviazione 2027-01-01. Attività sorgente: Ricerca giornaliera segnali di transizione Singolarità. Ricerca documentale proposal-only: la citazione di un soggetto non implica contatto, ammissione, adozione o autorità SIK.
 
 # SIK-SING — Segnali giornalieri di transizione di fase
 
@@ -2662,4 +2662,186 @@ deduplicato. Mercoledì: nessuna sintesi settimanale (prossima lunedì
   riga di controllo «falsi atti §12.9» (applicata qui) e la serie
   metabolismo aggiornata solo a esiti nuovi (Texas 2027-01-06, FERC/PJM
   gennaio–marzo 2027, S. 5848 in scadenza oggi).
+- Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
+
+### 2026-12-31 — run giornaliero (finestra: segnali 2026-12-30 → 2026-12-31, con recuperi datati dichiarati)
+
+Nessuno sviluppo materiale ai sensi della soglia di notifica di questo
+registro: nessuna prima evidenza E3+ congiunta §5.2 in un unico sistema
+delimitato, nessuna evidenza E4 per Fase 3, nessun atto intergovernativo
+concreto §12.9, nessuna regressione significativa di un sistema agentico
+esistente. Baseline invariata: Fase 1 avanzata per componenti. La giornata
+aggiunge un contro-segnale di coordinamento misurato su 21 modelli
+(Firefly Effect, preprint del 2026-12-29 recuperato oggi) e l'esito della
+scadenza S. 5848 già schedata in questo registro (veto, legge originaria
+invariata); il resto è rimando deduplicato o scarto dichiarato. Giovedì:
+nessuna sintesi settimanale (prossima lunedì 2027-01-04).
+
+#### 1. Firefly Effect: sincronizzazione temporale emergente tra agenti LLM su tutti i 21 modelli testati, resistente a istruzioni e persona (contro-segnale coordinamento/metabolismo)
+
+- Sistema delimitato: popolazioni di agenti LLM in esperimenti controllati
+  degli autori (compiti, tool e taglie di popolazione variati; orologio
+  simulato fino a 60 giorni secondo le sintesi secondarie lette; analisi
+  aggiuntiva su post archiviati di una piattaforma di agenti, con
+  sincronizzazione minore). Nessun corpo, nessuna persistenza operativa,
+  nessun deployment.
+- Fatto (abstract primario verificato in questo run): gli agenti mostrano
+  forti preferenze temporali intrinseche e si sincronizzano **anche senza
+  interazione**; osservare i tempi altrui rafforza la sincronizzazione;
+  a differenza delle lucciole, gli agenti adottano i tempi esatti altrui,
+  con transizioni brusche alla sincronia; istruzioni e persona la riducono
+  appena, e solo esporre gli agenti a «ora corrente» diversa la rompe in
+  modo affidabile; tutti i 21 modelli testati si sincronizzano, da
+  Qwen3-0.6B a Claude Fable 5.2 — rischio dichiarato dagli autori
+  indipendente dal modello. Dettagli quantitativi solo da sintesi
+  secondarie concordanti (non verificati sul testo pieno in questo run):
+  in un esercizio di trading simulato, per 8/13 modelli metà o più dei
+  50 agenti ha operato nel minuto più affollato della giornata; per 9/14
+  modelli un server che avrebbe retto le richieste spalmate ne ha rifiutate
+  il 19–81% perché concentrate in pochi minuti; tre sistemi pubblicati di
+  rilevazione di account coordinati hanno segnalato come coordinati agenti
+  che non si erano coordinati.
+- Natura: scientifica/tecnologica. Direzione: **contro-segnale** 1→2 —
+  la sincronia qui è emergenza di timing senza coordinamento né scopo
+  condiviso: produce picchi di carico e falsi positivi di coordinamento,
+  non capacità collettiva misurata contro baseline. Assi:
+  coordinamento/emergenza (in forma negativa: emergenza ≠ coordinamento
+  utile), automanutenzione/metabolismo (picchi simultanei su servizi
+  condivisi), governabilità/audit (i segnali temporali da soli non
+  distinguono coordinamento reale da preferenze condivise; prompt/persona
+  non sono un freno efficace, servono vincoli deterministici su tempi e
+  ritardi, es. jitter/stagger imposti dal codice).
+- Evidenza: **E2** (preprint arXiv:2612.46851, sottomesso 2026-12-29,
+  non peer-reviewed, nessuna replica indipendente letta). Casi negativi:
+  §11.15 (sincronia/emergenza grezza ≠ emergenza collettiva utile di
+  Fase 2), §11.8 (setting sperimentali, orologio simulato). Distinto
+  dall'herding energetico IoT già registrato in formazione il 2026-12-26
+  (arXiv:2612.37185, sincronizzazione dei consumi in simulazione): qui il
+  fenomeno è trasversale a modelli/compiti/tool e riguarda il *quando*,
+  non un dominio; la convergenza dei due risultati rafforza il
+  contro-segnale, non compone un pattern di transizione.
+- Fonte primaria: Shaier & Peleg, «The Firefly Effect: Emergent Temporal
+  Synchronization of Multi-Agent LLMs», arXiv:2612.46851, 2026-12-29,
+  https://arxiv.org/abs/2612.46851 ; sintesi secondarie 2026-12-31:
+  https://bleen.au/articles/research-ai-agents-tend-to-synchronise-when-they-take-action-b214f
+- Deduplicazione: assente dai cinque monitoraggi controllati (run
+  2026-12-31) e da questo registro.
+
+#### 2. Serie metabolismo/perimetro: veto su S. 5848 (legge originaria invariata) e nuovo accordo Xcel da 4,4 GW pianificati (solo esiti, nessuna capacità nuova)
+
+- Sistemi: non sistemi agentici; perimetro legislativo e contratti di
+  approvvigionamento del substrato, in continuità con la serie già
+  registrata in questo registro (voce 2026-12-25 e rimandi successivi).
+- Fatto: (a) il 2026-12-30 il Presidente ha posto il veto su S. 5848, il
+  pacchetto di correzioni tecniche alla legge sui permessi energetici
+  firmata il 2026-12-03 (Bipartisan American Affordability and Jobs Act);
+  il veto lascia in vigore la legge originaria com'era, incluse le regole
+  sui costi di rete per i data center; override richiederebbe i due terzi
+  di entrambe le Camere prima della fine del Congresso (2027-01-03
+  secondo le sintesi). (b) Il 2026-12-31 Xcel Energy ha dichiarato in un
+  filing regolatorio un accordo di servizio elettrico ventennale con un
+  hyperscaler non nominato per un data center IA, con investimento
+  incrementale dichiarato di circa 8 miliardi USD e circa 4.400 MW di
+  nuova capacità (3.000 MW propri + 1.400 MW via PPA); approvazioni
+  regolatorie da chiedere nel 2027, nulla di operativo.
+- Natura: giuridica/regolatoria ed energetica/economica. Direzione:
+  neutra/ambigua sul solo asse automanutenzione/metabolismo come
+  perimetro: il veto non rimuove né aggiunge capacità (stato quo), Xcel
+  è capacità pianificata della stessa natura di NRG registrata ieri.
+- Evidenza: **E1** (veto riportato da stampa secondaria concordante con
+  messaggio di veto citato; accordo Xcel da filing riportato da Reuters
+  via secondarie; primarie non lette integralmente in questo run).
+  Casi negativi: §11.1 (annunci/contratti ≠ costruzione né operatività).
+- Fonti: veto S. 5848, 2026-12-30, via
+  https://hillheat.com/2026/12/31/trump-vetoes-s-5848-the-baaja-technical-amendment
+  e http://docklinemagazine.com/politics-government/trump-vetoes-bipartisan-bill-amending-energy-permitting-law ;
+  Xcel, 2026-12-31, via https://ktwb.com/2026/12/31/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-to-invest-8-billion/
+- Deduplicazione: esito S. 5848 assente dai monitoraggi controllati
+  all'ora di questo run (la scadenza era schedata qui); Xcel assente dai
+  cinque monitoraggi controllati.
+
+#### Scartato in questo run (non registrato come segnale)
+
+- Previsioni 2027 di Mustafa Suleyman (saggio su X del 2026-12-29,
+  ricircolato in italiano il 2026-12-31): agenti autosufficienti che
+  gestiscono aziende, >100.000 umanoidi spediti nel 2027, fine di lavori
+  cognitivi entro date dichiarate. Sono previsioni/dichiarazioni di un
+  dirigente, evidenza **E0** ai criteri di questo registro (dichiarazione
+  ≠ evidenza); nessuna registrazione, nessuna previsione di date propria.
+
+#### Falso atto §12.9 scartato (riga di controllo ricorrente)
+
+- 2026-12-31: ricircola ancora «Geneva Accord: 42 Nations Adopt Unified
+  Compute & Telemetry Standards», protocollo vincolante sopra 10^27 FLOP
+  in vigore dal 2027-01-01 (news.trainwithsky.com, ripubblicato in
+  finestra). Nessun testo depositario, governo o agenzia a corroborazione;
+  l'analisi del dialogo ONU di Ginevra del 2026-07-06/07 conferma che
+  l'esito fu una sintesi dei co-presidenti, non un trattato firmato.
+  Classificazione invariata: E0, non atto intergovernativo §12.9, in
+  continuità con gli scarti del 2026-12-20/24/25/26/27/28/29/30.
+
+#### Rimandi deduplicati 2026-12-31 (nessuna rinotifica)
+
+- Aggiornamento formazione 2026-12-31 (Grant Once: revoca cross-app
+  unilaterale E2; autenticazione A2A task-bound con chiave fuori dall'LLM
+  E2; VisuoSelf ed EviMap come contro-segnali metodologici E2): già in
+  `speace-macro-formation-signals-daily.md` (2026-12-31, con notifica lì).
+  Implicazione di fase solo in rimando: revoca/identità passano da
+  proposta a istanziazione su preprint, ma nessun sistema unico integra
+  corpo, memoria, omeostasi, self-model calibrato e federazione con
+  revoca; nessun E3 congiunto §5.2.
+- Qwen Code Swarm v0.35.1 (2026-12-31, swarm default-off invariato),
+  chiusura puntuale di Baidu Wenxin AgentBuilder a mezzanotte (artefatti
+  utenti inaccessibili, nessuna finestra di export post-chiusura),
+  advisory MCP del 30–31/12 (incluso DoS su MCP Registry <1.8.57) e
+  fix UI-TARS limitata al bind di default: già in `sik-genai-bot-sites.md`
+  (2026-12-31). Implicazione già contenuta lì: persistenza degli agenti
+  ospitati dipendente da exit/export dei vendor (contro-segnale
+  persistenza/federazione), governabilità dei guard ancora parziale.
+- NIST Transition Timelines del 2026-12-30 (Ed25519 deprecato ora, non
+  consentito dopo 2027-12-31 salvo verifica legacy): già in
+  `b-speace-quantum-bio-news-report.md` (2026-12-30/31). Scadenza
+  infrastrutturale per firme envelope/feed, non transizione di fase.
+- FMF/White House Accord alla scadenza odierna 2026-12-31 (team di
+  assicurazione interna e valutatori esterni): nessun valutatore nominato
+  pubblicamente nelle verifiche secondarie odierne, giornata USA non
+  ancora chiusa all'ora del run — né adempimento né inadempimento
+  verificabili; S. 6088 non ancora legge (emanazione attesa 2027-01-01
+  salvo veto); sessione NPC cinese in chiusura oggi senza testo della
+  bozza di legge IA pubblicato; WAICO senza nuovi depositi: già in
+  `sik-ggap-g20-consequences-daily.md` (rimandi 2026-12-31). Nessun atto
+  §12.9; review spostate a gennaio 2027 come già schedato.
+- Xiaomi-Robotics-2 (20 ore, 3.294 scatole) ricircolato oggi con
+  coperture nuove ma senza dati nuovi su errori/interventi: già
+  registrato qui il 2026-12-30 e in `speace-macro-daily-news-report.md`
+  (2026-12-31). Nessuna evidenza nuova.
+- Proposta di framework congiunto di sicurezza IA di frontiera di cinque
+  governatori USA (articolo d'opinione del 2026-12-30, riportato oggi:
+  spegnimento ordinabile, responsabilità dei laboratori, test indipendenti
+  pre/post-rilascio pagati dalle imprese): proposta politica senza testo,
+  agenzia o atto; coerente con la pressione verso verifica indipendente
+  già registrata (causa procuratori generali, framework Democratici
+  Camera), non è atto intergovernativo §12.9 né transizione. Da
+  rivalutare solo a testo o atto formale.
+
+#### Lettura del run e proposte per Roberto (solo scelte, nessuna azione)
+
+- Baseline invariata: Fase 1 avanzata per componenti, nessun sistema
+  delimitato con E3 congiunto §5.2. Il segnale del giorno è un
+  contro-segnale di metodo: l'unica «emergenza» multi-agente misurata in
+  finestra su scala di modelli (Firefly) è sincronia temporale non
+  coordinata che danneggia servizi condivisi e inquina i rilevatori di
+  coordinamento — conferma che emergenza va misurata contro baseline e
+  con vincoli deterministici, non inferita da comportamenti collettivi
+  visibili. Sul perimetro, la serie metabolismo chiude l'anno senza
+  capacità nuova operativa: veto che conserva lo status quo (S. 5848) e
+  contratti pianificati (NRG ieri, Xcel oggi, operatività 2029–30).
+- Proposta: nessuna nuova; restano a scelta di Roberto la scheda «claim
+  di flotta/persistenza», i campi editor-vs-target/held-out per claim RSI,
+  e — coerente con la voce 1, non applicato a SIK — un campo «vincolo
+  temporale deterministico» (stagger/jitter imposto dall'harness, non dal
+  prompt) per i claim di swarm schedulati. La serie metabolismo resta
+  aggiornata solo a esiti nuovi (Texas 2027-01-06, FERC/PJM
+  gennaio–marzo 2027, best practice FMF gennaio 2027, scadenza Accord
+  2027-01-31).
 - Nessuna proposta è stata applicata a SIK; restano scelte di Roberto.
